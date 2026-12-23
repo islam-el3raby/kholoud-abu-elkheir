@@ -1415,6 +1415,25 @@ main:not(.hidden){animation:viewIn .5s ease both}
   box-shadow:inset 0 0 0 3px rgba(233,161,59,.75)}
 .student-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.photo-panel-grid{grid-template-columns:1fr}.photo-crop{width:240px;height:240px}}
+
+/* ---------- الحصص التفاعلية جوه حساب الأستاذة ---------- */
+.b-interactive{background:#e6f7f2;color:#075e55;border:1.5px solid #8fd0c2}
+.b-pdf{background:#fff3d6;color:#7a5200;border:1.5px solid #f4c95d}
+.ix-hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0a4f4b,#12837c 58%,#e8734a);color:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 16px 34px rgba(10,79,75,.25)}
+.ix-hero h3{color:#fff;margin:0 0 6px}.ix-hero p{margin:0;opacity:.95;line-height:1.8}
+.ix-hero .ix-bird{font-size:54px;line-height:1;flex:0 0 auto}
+.ix-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.ix-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.ix-linkbox{display:none;background:#fff;border:2px dashed var(--amber);border-radius:20px;padding:16px;margin:14px 0}
+.ix-linkbox.show{display:block}
+.ix-linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ix-linkrow input{flex:1 1 320px;direction:ltr;text-align:left;font-weight:700}
+.ix-frame-wrap{background:#fff;border:3px solid #bfe6dd;border-radius:26px;overflow:hidden;box-shadow:0 20px 44px rgba(10,79,75,.16)}
+.ix-frame-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(120deg,#eefaf5,#fff7e8);border-bottom:2px solid #dcefe8}
+.ix-frame-head b{color:var(--teal);font-family:Cairo,sans-serif}
+#ix-frame{display:block;width:100%;height:min(980px,calc(100vh - 120px));min-height:720px;border:0;background:#fdf6e9}
+.ix-empty{padding:34px 20px;text-align:center;color:var(--muted);font-weight:800;line-height:1.9}
+@media(max-width:760px){.ix-hero{flex-direction:column;text-align:center}#ix-frame{height:calc(100vh - 86px);min-height:640px}.ix-actions .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1827,6 +1846,7 @@ main:not(.hidden){animation:viewIn .5s ease both}
       <button type="button" data-tab="subs"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span>الاشتراكات</span></button>
       <button type="button" data-tab="progress"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/><path d="M4 8l6-3 5 4 5-5"/></svg><span>خريطة التقدم</span></button>
       <button type="button" data-tab="materials"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>المنهج والماتيريال</span></button>
+      <button type="button" data-tab="interactive"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="m10 8 5 3-5 3z"/><path d="M8 21h8"/></svg><span>الحصص التفاعلية</span></button>
       <button type="button" data-tab="profile"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.6 4-5.4 7.5-5.4s6.5 1.8 7.5 5.4"/><path d="M17.5 3.5h.01M20 6.5h.01"/></svg><span>صورة الأستاذة خلود</span></button>
       <button type="button" data-tab="worksheets"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg><span>أوراق العمل</span></button>
     </nav>
@@ -2142,7 +2162,7 @@ main:not(.hidden){animation:viewIn .5s ease both}
           <div class="noor-book-head">
             <span class="noor-book-icon" aria-hidden="true">ن</span>
             <h4>كتاب نور البيان — نسختك الخاصة</h4>
-            <span class="badge b-new">PDF · في مخزنك الخاص</span>
+            <span class="badge b-pdf">PDF</span><span class="badge b-new">في مخزنك الخاص</span>
           </div>
           <p class="noor-book-note">النسخة دي لاستخدامك الشخصي في التدريس جوه حسابك بس، مش للنشر أو الإرسال العام.</p>
           <div class="noor-book-actions">
@@ -2165,6 +2185,12 @@ main:not(.hidden){animation:viewIn .5s ease both}
       <div id="mat-curriculum"></div>
 
       <h4>ماتيريال جاهزة باسمها</h4>
+      <p class="meta" style="color:var(--muted);margin-bottom:12px"><span class="badge b-interactive">تفاعلي</span> يشتغل جوه حسابك في «الحصص التفاعلية» · <span class="badge b-pdf">PDF</span> نماذج محفوظة للطباعة والإرسال.</p>
+      <article class="mat-card" style="margin-bottom:16px"><b>رحلة عصفور الحديقة التفاعلية — حروف وأصوات وسبورة مشتركة</b>
+        <div class="badges"><span class="badge b-mode">عربي</span><span class="badge b-interactive">تفاعلي</span><span class="badge b-ok">جوه حساب الأستاذة خلود</span></div>
+        <p class="meta">جلسة حية وواجب تفاعلي وتحديد مستوى، والصوت العربي والنجوم والكتابة المشتركة من مكان واحد.</p>
+        <div class="mat-actions"><button type="button" class="btn btn-teal btn-sm" data-open-interactive>فتح جوه حسابي</button></div>
+      </article>
       <p class="meta" style="color:var(--muted);margin-bottom:14px">كل اللي اتعمل باسم الأستاذة خلود أبو الخير من أول يوم، منظم بالمادة والمستوى: النماذج المبرندة وحزمة «ما بعد الحروف» كاملة، جاهزة للفتح والإرسال والتعيين لطالب. وأوراق الحصة وواجب البطل بيتعملوا من مولّد أوراق العمل، وبطاقة التقدم وتقرير ولي الأمر من تبويباتهم في الداشبورد.</p>
       <div id="ready-materials-list"></div>
 
@@ -2195,6 +2221,57 @@ main:not(.hidden){animation:viewIn .5s ease both}
       </form>
       <h4>ملفاتي</h4>
       <div id="materials-list"></div>
+      </div>
+    </section>
+
+
+    <!-- الحصص التفاعلية جوه حساب الأستاذة -->
+    <section class="panel hidden" data-panel="interactive">
+      <div class="ix-hero">
+        <span class="ix-bird" aria-hidden="true">🐦</span>
+        <div>
+          <h3>الحصص التفاعلية</h3>
+          <p>رحلة عصفور الحديقة جوه حسابك يا أستاذة خلود، من غير ما تخرجي من الأكاديمية. اختاري الطالب والمحطة، ابدئي جلسة حية أو ابعتي واجبًا تفاعليًا أو تحديد مستوى، ولينك الطالب يفضل شغال للإرسال.</p>
+        </div>
+        <span class="badge b-interactive">تفاعلي</span>
+      </div>
+      <div class="ix-controls">
+        <div class="field"><label for="ix-student">الطالب</label><select id="ix-student"></select></div>
+        <div class="field"><label for="ix-module">المحطة التفاعلية</label>
+          <select id="ix-module">
+            <option value="letters">الحروف والأصوات</option>
+            <option value="harakat">الحركات القصيرة</option>
+            <option value="madd">المدود</option>
+            <option value="sukoon">السكون</option>
+            <option value="tanween">التنوين</option>
+            <option value="shadda">الشدة واللام</option>
+            <option value="story">قراءة قصة</option>
+            <option value="imlaa">إملاء البطل</option>
+          </select></div>
+      </div>
+      <div class="ix-actions">
+        <button type="button" class="btn btn-coral" id="ix-live">▶ بدء جلسة حية مع الطالب</button>
+        <button type="button" class="btn btn-teal" id="ix-homework">⭐ واجب تفاعلي</button>
+        <button type="button" class="btn btn-ghost" id="ix-placement">🔎 تحديد مستوى تفاعلي</button>
+        <button type="button" class="btn btn-ghost" id="ix-open">فتح الرحلة جوه حسابي</button>
+      </div>
+      <p class="meta" id="ix-status" aria-live="polite">اختاري طالبًا وبعدين دوسي نوع النشاط، وهيفتح هنا جوه داشبوردك.</p>
+      <div class="ix-linkbox" id="ix-linkbox">
+        <b id="ix-link-title">لينك الطالب جاهز للإرسال</b>
+        <p class="meta" id="ix-link-note">ابعتِي اللينك ده للطالب أو ولي الأمر، وانتِ كمّلي من هنا جوه حسابك.</p>
+        <div class="ix-linkrow">
+          <input type="text" id="ix-student-link" readonly aria-label="لينك الطالب التفاعلي">
+          <button type="button" class="btn btn-teal btn-sm" id="ix-copy-link">نسخ اللينك</button>
+          <a class="btn btn-wa btn-sm" id="ix-wa-link" target="_blank" rel="noopener" href="#">إرسال واتساب</a>
+        </div>
+      </div>
+      <div class="ix-frame-wrap">
+        <div class="ix-frame-head">
+          <b>🐦 رحلة عصفور الحديقة التفاعلية</b>
+          <span class="badge b-interactive">جوه حساب الأستاذة خلود</span>
+        </div>
+        <div class="ix-empty" id="ix-empty">النشاط التفاعلي هيظهر هنا بعد ما تختاري الطالب ونوع النشاط.</div>
+        <iframe id="ix-frame" class="hidden" title="الحصص التفاعلية — رحلة عصفور الحديقة" loading="lazy" allow="microphone; camera; autoplay; fullscreen" allowfullscreen></iframe>
       </div>
     </section>
 
@@ -2898,7 +2975,7 @@ function activeStudents(){ return DB.students.filter(s => s.active !== false); }
 
 function renderAll(){
   renderStats(); renderInsights(); renderAlerts(); renderApps(); renderStudents(); renderToday();
-  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor(); renderPlacement();
+  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor(); renderPlacement(); renderInteractiveStudents();
 }
 function renderStats(){
   const today = new Date().getDay();
@@ -3537,6 +3614,9 @@ function renderStudents(){
       (s.placement_classification ? '<p class="meta">تصنيف تحديد المستوى: <b>' + esc(s.placement_classification) + "</b></p>" : "") +
       '<div class="row-actions">' + codeHtml +
       '<button type="button" class="btn btn-teal btn-sm" data-st-act="placement" data-id="' + s.id + '">اختبارات تحديد المستوى</button>' +
+      '<button type="button" class="btn btn-coral btn-sm" data-st-act="interactive-live" data-id="' + s.id + '">▶ جلسة حية تفاعلية</button>' +
+      '<button type="button" class="btn btn-teal btn-sm" data-st-act="interactive-homework" data-id="' + s.id + '">⭐ واجب تفاعلي</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-st-act="interactive-placement" data-id="' + s.id + '">🔎 تحديد مستوى تفاعلي</button>' +
       (s.meet_link ? '<a class="btn btn-teal btn-sm" target="_blank" rel="noopener" href="' + esc(s.meet_link) + '">دخول Google Meet</a>' : "") +
       '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
         esc(waLink(s.parent_whatsapp, "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير بخصوص " + s.name)) + '">واتساب</a>' +
@@ -3557,6 +3637,9 @@ $("#students-list").addEventListener("click", async (e) => {
   const btn = e.target.closest("[data-st-act]"); if(!btn) return;
   const s = DB.students.find(x => String(x.id) === String(btn.dataset.id)); if(!s) return;
   if(btn.dataset.stAct === "placement"){ openPlacement("student:" + s.id); return; }
+  if(btn.dataset.stAct === "interactive-live"){ openInteractiveForStudent(s, "live"); return; }
+  if(btn.dataset.stAct === "interactive-homework"){ openInteractiveForStudent(s, "homework"); return; }
+  if(btn.dataset.stAct === "interactive-placement"){ openInteractiveForStudent(s, "placement"); return; }
   if(btn.dataset.stAct === "edit"){
     $("#st-id").value = s.id; $("#st-name").value = s.name || "";
     $("#st-gender").value = s.gender || "boy";
@@ -3972,6 +4055,147 @@ $("#cert-print").addEventListener("click", () => {
 });
 $("#cert-close").addEventListener("click", () => $("#certificate-wrap").classList.add("hidden"));
 
+
+/* ---------- الحصص التفاعلية جوه حساب الأستاذة خلود ---------- */
+function interactiveUrl(params){
+  const url = new URL("interactive/", SITE_URL);
+  Object.keys(params || {}).forEach(k => {
+    if(params[k] !== undefined && params[k] !== null && params[k] !== "")
+      url.searchParams.set(k, params[k]);
+  });
+  return url.toString();
+}
+function interactiveFrameUrl(params){
+  /* جوه الداشبورد: نفس مجلد interactive المنشور جنب المنصة */
+  const url = new URL("interactive/", window.location.href);
+  Object.keys(params || {}).forEach(k => {
+    if(params[k] !== undefined && params[k] !== null && params[k] !== "")
+      url.searchParams.set(k, params[k]);
+  });
+  return url.toString();
+}
+function makeInteractiveSessionCode(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for(let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+function renderInteractiveStudents(){
+  const sel = $("#ix-student"); if(!sel) return;
+  const current = sel.value;
+  const students = activeStudents();
+  sel.innerHTML = students.length
+    ? students.map(st => '<option value="' + st.id + '">' + esc(st.name) + "</option>").join("")
+    : '<option value="">— ضيفي طالب الأول من «طلابي» —</option>';
+  if(current && students.some(st => String(st.id) === String(current))) sel.value = current;
+}
+function showInteractiveLink(student, title, link, message){
+  $("#ix-link-title").textContent = title;
+  $("#ix-student-link").value = link;
+  $("#ix-linkbox").classList.add("show");
+  const wa = $("#ix-wa-link");
+  wa.href = student && student.parent_whatsapp ? waLink(student.parent_whatsapp, message) : "#";
+  wa.classList.toggle("hidden", !(student && student.parent_whatsapp));
+}
+async function openInteractiveForStudent(student, kind){
+  if(!student || !student.id){ toast("ضيفي طالب الأول من تبويب «طلابي».", true); return; }
+  renderInteractiveStudents();
+  $("#ix-student").value = student.id;
+  const moduleId = ($("#ix-module") && $("#ix-module").value) || "letters";
+  const code = parentCodeOf(student.id);
+  if((kind === "homework" || kind === "placement") && !code){
+    toast("اعملي كود ولي أمر لـ " + student.name + " الأول من كارت الطالب، عشان نتيجة النشاط توصلك أوتوماتيك.", true);
+    goTab("students");
+    return;
+  }
+  let frameParams, studentParams, title, status, message;
+  if(kind === "live"){
+    const session = makeInteractiveSessionCode();
+    frameParams = { session: session, role: "teacher", code: code || "", module: moduleId };
+    studentParams = { session: session, role: "student", code: code || "", module: moduleId };
+    title = "لينك جلسة " + student.name + " الحية جاهز";
+    status = "الجلسة الحية بدأت جوه حسابك مع " + student.name + " — ابعتي له اللينك وكملوا على نفس النشاط.";
+    message = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير 🌸\nحصة " + student.name +
+      " الحية التفاعلية جاهزة، يدخل من اللينك ده:\n" + interactiveUrl(studentParams);
+  }else if(kind === "homework"){
+    frameParams = { mode: "homework", code: code, module: moduleId };
+    studentParams = frameParams;
+    title = "لينك واجب " + student.name + " التفاعلي جاهز";
+    status = "الواجب التفاعلي مفتوح جوه حسابك، ونتيجة " + student.name + " هتوصلك أوتوماتيك لما يخلص.";
+    message = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير 🌸\nده واجب " + student.name +
+      " التفاعلي، يحله من اللينك ده ونجومه هتوصلني لوحدها:\n" + interactiveUrl(studentParams);
+    if(sb && currentUser){
+      try{
+        await sb.from("homework_assignments").insert({
+          student_id: student.id, module_id: moduleId,
+          title: "واجب تفاعلي: رحلة عصفور الحديقة", status: "assigned"
+        });
+      }catch(e){ /* النتيجة تصل حتى لو التعيين لم يُحفظ */ }
+    }
+  }else if(kind === "placement"){
+    frameParams = { mode: "placement", code: code, module: "journey" };
+    studentParams = frameParams;
+    title = "لينك تحديد مستوى " + student.name + " جاهز";
+    status = "تحديد المستوى التفاعلي مفتوح جوه حسابك، ونتيجة " + student.name + " هتتسجل على سجله.";
+    message = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير 🌸\nده نشاط تحديد مستوى " + student.name +
+      " التفاعلي:\n" + interactiveUrl(studentParams);
+  }else{
+    frameParams = { code: code || "", module: moduleId };
+    studentParams = frameParams;
+    title = "لينك رحلة " + student.name + " التفاعلية";
+    status = "رحلة عصفور الحديقة مفتوحة جوه حسابك مع " + student.name + ".";
+    message = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير 🌸\nرحلة " + student.name +
+      " التفاعلية:\n" + interactiveUrl(studentParams);
+  }
+  const frame = $("#ix-frame");
+  frame.src = interactiveFrameUrl(frameParams);
+  frame.classList.remove("hidden");
+  $("#ix-empty").classList.add("hidden");
+  $("#ix-status").textContent = status;
+  showInteractiveLink(student, title, interactiveUrl(studentParams), message);
+  goTab("interactive");
+  setTimeout(() => frame.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+}
+function selectedInteractiveStudent(){
+  const id = $("#ix-student") && $("#ix-student").value;
+  return DB.students.find(st => String(st.id) === String(id)) || null;
+}
+["live", "homework", "placement"].forEach(kind => {
+  const btn = $("#ix-" + kind);
+  if(btn) btn.addEventListener("click", () => {
+    const student = selectedInteractiveStudent();
+    if(!student){ toast("اختاري طالب الأول، أو ضيفيه من «طلابي».", true); return; }
+    openInteractiveForStudent(student, kind);
+  });
+});
+const ixOpen = $("#ix-open");
+if(ixOpen) ixOpen.addEventListener("click", () => {
+  const student = selectedInteractiveStudent();
+  if(student) openInteractiveForStudent(student, "journey");
+  else{
+    const frame = $("#ix-frame");
+    frame.src = interactiveFrameUrl({ module: $("#ix-module").value });
+    frame.classList.remove("hidden");
+    $("#ix-empty").classList.add("hidden");
+    $("#ix-status").textContent = "رحلة عصفور الحديقة مفتوحة جوه حسابك يا أستاذة خلود.";
+  }
+});
+const ixCopy = $("#ix-copy-link");
+if(ixCopy) ixCopy.addEventListener("click", async () => {
+  const input = $("#ix-student-link");
+  if(!input.value) return;
+  try{ await navigator.clipboard.writeText(input.value); toast("اتنسخ لينك الطالب، ابعتيه له 💚"); }
+  catch(e){ input.select(); document.execCommand("copy"); toast("اتنسخ لينك الطالب، ابعتيه له 💚"); }
+});
+document.addEventListener("click", (e) => {
+  if(e.target.closest("[data-open-interactive]")){
+    goTab("interactive");
+    const student = selectedInteractiveStudent();
+    if(student) openInteractiveForStudent(student, "journey");
+  }
+});
+renderInteractiveStudents();
+
 /* ---------- المنهج والماتيريال ---------- */
 const KIND_LABEL = { lesson: "درس", worksheet: "ورقة عمل", homework: "واجب", assessment: "تقييم",
   report: "تقرير ولي أمر", certificate: "شهادة", card: "بطاقة متابعة", story: "قصة", pack: "حزمة كاملة" };
@@ -4055,6 +4279,7 @@ function materialCard(m, studentOpts, withDelete){
   return '<article class="mat-card"><b>' + esc(m.title) + "</b>" +
     '<div class="badges"><span class="badge b-mode">' + esc(SUBJECT_LABEL[m.subject] || "عربي") + "</span>" +
     '<span class="badge b-new">' + esc(KIND_LABEL[m.kind] || m.kind || "ماتيريال") + "</span>" +
+    '<span class="badge b-pdf">PDF</span>' +
     (m.ready ? '<span class="badge b-ok">جاهزة باسمها</span>' : "") + "</div>" +
     '<p class="meta">المستوى: ' + esc(m.stage || "") + "</p>" +
     (m.created_at ? '<p class="meta">اترفع: ' + esc(fmtDate(m.created_at)) + "</p>" : "") +
@@ -4161,7 +4386,7 @@ function renderMaterials(){
   box.innerHTML = '<div class="mat-grid">' + foundMaterials.map(m =>
     '<article class="mat-card"><b>' + esc(m.title) + "</b>" +
     '<div class="badges"><span class="badge b-mode">' + esc(SUBJECT_LABEL[m.subject] || "عربي") + "</span>" +
-    '<span class="badge b-new">' + esc(KIND_LABEL[m.kind] || m.kind || "ماتيريال") + "</span></div>" +
+    '<span class="badge b-new">' + esc(KIND_LABEL[m.kind] || m.kind || "ماتيريال") + '</span><span class="badge b-pdf">PDF</span></div>' +
     '<p class="meta">' + esc(m.stage || "") + "</p>" +
     '<p class="meta">اترفع: ' + esc(fmtDate(m.created_at)) + "</p>" +
     '<label class="meta" style="display:block;margin-top:10px">الطالب</label>' +
