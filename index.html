@@ -256,6 +256,26 @@ footer p{font-size:15px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14.5px;margin-bottom:18px}
 .legend i{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-inline-end:5px}
 
+/* ---------- materials ---------- */
+.track-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:560px){.track-pick{grid-template-columns:1fr}}
+.track-card{text-align:start;border:2px solid var(--line);border-radius:18px;background:#fff;
+  padding:18px;cursor:pointer;font-family:inherit}
+.track-card .t-icon{width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;font-family:Amiri,serif;font-size:28px;margin-bottom:10px}
+.track-card b{font-size:19px;color:var(--teal);display:block}
+.track-card span{color:var(--muted);font-size:14.5px}
+.track-card.on{border-color:var(--teal);background:var(--soft);box-shadow:var(--shadow)}
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mat-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.mat-card b{font-size:17px;color:var(--teal);display:block;margin-bottom:6px}
+.mat-card .meta{color:var(--muted);font-size:14px}
+.mat-card .badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mat-card select{width:100%;margin:10px 0}
+.mat-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mat-actions .btn{flex:1;min-width:118px}
+input[type=file]{padding:12px;background:#fff}
+
 /* ---------- worksheet ---------- */
 .sheet{border:2px solid var(--line);border-radius:18px;background:#fff;padding:28px 24px;margin-top:18px}
 .sheet-head{display:flex;align-items:center;gap:12px;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:18px}
@@ -511,6 +531,7 @@ footer p{font-size:15px}
       <button type="button" data-tab="lesson">تسجيل حصة</button>
       <button type="button" data-tab="subs">الاشتراكات</button>
       <button type="button" data-tab="progress">خريطة التقدم</button>
+      <button type="button" data-tab="materials">المنهج والماتيريال</button>
       <button type="button" data-tab="worksheets">أوراق العمل</button>
     </nav>
 
@@ -642,6 +663,73 @@ footer p{font-size:15px}
         <span>دوسي على المهارة عشان تنقليها للمرحلة اللي بعدها، وبتتحفظ على طول.</span>
       </p>
       <div id="progress-map"></div>
+    </section>
+
+
+    <!-- المنهج والماتيريال -->
+    <section class="panel hidden" data-panel="materials">
+      <h3>المنهج والماتيريال</h3>
+      <p class="meta" style="color:var(--muted);margin-bottom:14px">اختاري تشتغلي منين: ماتيريالك المبرندة باسمك، أو منهج نور البيان بترتيب مراحله وماتيريالك الأصلية لكل مرحلة. الاتنين خاصين بدخولك، وكل ماتيريال قابلة للتعيين والإرسال لكل طالب.</p>
+      <div class="track-pick" role="tablist" aria-label="اختيار مسار التدريس">
+        <button type="button" class="track-card on" id="track-kholoud">
+          <span class="t-icon" aria-hidden="true">خ</span>
+          <b>ماتيريال الأستاذة خلود أبو الخير</b>
+          <span>كل ماتيريالها الأصلية المبرندة باسمها: عربي وحساب، ما بعد الحروف، الدروس، واجب البطل، التقييمات، التقارير والشهادات</span>
+        </button>
+        <button type="button" class="track-card" id="track-noor">
+          <span class="t-icon" aria-hidden="true">ن</span>
+          <b>منهج نور البيان</b>
+          <span>ترتيب مراحل نور البيان خطوة بخطوة، وكل مرحلة مربوطة بدروسك وأوراقك الأصلية</span>
+        </button>
+      </div>
+
+      <div id="noor-track" class="hidden">
+        <h4>منهج نور البيان — ترتيب المراحل</h4>
+        <p class="meta" style="color:var(--muted);margin-bottom:14px">ده ترتيب مراحل نور البيان بماتيريالك الأصلية باسمك، مش نسخ من الكتاب. ولو حبيتي ترفعي نسختك الخاصة من الكتاب لاستخدامك الشخصي، تقدري من مكتبة ملفاتك تحت أيقونة «ماتيريال الأستاذة خلود أبو الخير».</p>
+        <div id="noor-stages"></div>
+      </div>
+
+      <div id="kholoud-track">
+      <h4>ماتيريال الأستاذة خلود أبو الخير</h4>
+      <p class="meta" style="color:var(--muted);margin-bottom:14px">خريطة منهجك الكاملة عربي وحساب، بمراحل ما بعد الحروف وعلامة إتقان كل مرحلة. دي نسختك الخاصة للتحكم والتخطيط.</p>
+      <div class="toggle" role="tablist" aria-label="اختيار مسار المنهج" style="max-width:420px">
+        <button type="button" id="mat-track-arabic" class="on">منهج العربي</button>
+        <button type="button" id="mat-track-math">منهج الحساب</button>
+      </div>
+      <div id="mat-curriculum"></div>
+
+      <h4>ماتيريال جاهزة باسمها</h4>
+      <p class="meta" style="color:var(--muted);margin-bottom:14px">كل اللي اتعمل باسم الأستاذة خلود أبو الخير من أول يوم، منظم بالمادة والمستوى: النماذج المبرندة وحزمة «ما بعد الحروف» كاملة، جاهزة للفتح والإرسال والتعيين لطالب. وأوراق الحصة وواجب البطل بيتعملوا من مولّد أوراق العمل، وبطاقة التقدم وتقرير ولي الأمر من تبويباتهم في الداشبورد.</p>
+      <div id="ready-materials-list"></div>
+
+      <h4>مكتبة الماتيريال الخاصة بيكي</h4>
+      <p class="meta" style="color:var(--muted);margin-bottom:14px">ارفعي ملفات PDF أو صور من جهازك (دروس، أوراق عمل، واجبات، تقييمات). الملفات خاصة بيكي، وما حدش يقدر يوصلها غيرك، والإرسال لولي الأمر بيبقى برابط مؤقت.</p>
+      <form id="material-form">
+        <div class="grid2">
+          <div class="field"><label for="mat-title">عنوان الماتيريال</label>
+            <input type="text" id="mat-title" required placeholder="مثال: درس حرف الباء بالفتحة"></div>
+          <div class="field"><label for="mat-file">الملف (PDF أو صورة)</label>
+            <input type="file" id="mat-file" required accept=".pdf,image/*,application/pdf"></div>
+          <div class="field"><label for="mat-subject">المادة</label>
+            <select id="mat-subject"><option value="arabic">عربي</option><option value="math">حساب</option></select></div>
+          <div class="field"><label for="mat-stage">المرحلة</label>
+            <select id="mat-stage"></select></div>
+          <div class="field"><label for="mat-kind">النوع</label>
+            <select id="mat-kind">
+              <option value="lesson">درس</option>
+              <option value="worksheet">ورقة عمل</option>
+              <option value="homework">واجب</option>
+              <option value="assessment">تقييم</option>
+            </select></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-teal" id="mat-submit">رفع الماتيريال لمكتبتي</button>
+          <button type="button" class="btn btn-ghost" id="mat-goto-ws">مولّد أوراق العمل</button>
+        </div>
+      </form>
+      <h4>ملفاتي</h4>
+      <div id="materials-list"></div>
+      </div>
     </section>
 
     <!-- أوراق العمل -->
@@ -869,8 +957,9 @@ $("#register-form").addEventListener("submit", async (e) => {
    داشبورد الأستاذة
    ============================================================ */
 let currentUser = null;
+let materialsReady = true;
 let DB = { applications: [], students: [], schedule_slots: [], lessons: [],
-           subscriptions: [], skill_states: [], parent_access: [] };
+           subscriptions: [], skill_states: [], parent_access: [], materials: [] };
 
 if(!CONFIGURED) $("#setup-banner").classList.remove("hidden");
 
@@ -920,12 +1009,16 @@ async function loadAll(){
     ["lessons", sb.from("lessons").select("*").order("lesson_date", { ascending: false }).limit(200)],
     ["subscriptions", sb.from("subscriptions").select("*").order("start_date", { ascending: false })],
     ["skill_states", sb.from("skill_states").select("*")],
-    ["parent_access", sb.from("parent_access").select("*")]
+    ["parent_access", sb.from("parent_access").select("*")],
+    ["materials", sb.from("materials").select("*").order("created_at", { ascending: false })]
   ];
   for(const [key, q] of queries){
     const { data, error } = await q;
-    if(error){ toast(dbError(error, "مش قادرين نحمّل بعض البيانات."), true); DB[key] = []; }
-    else DB[key] = data || [];
+    if(error){
+      DB[key] = [];
+      if(key === "materials"){ materialsReady = false; }
+      else toast(dbError(error, "مش قادرين نحمّل بعض البيانات."), true);
+    } else { if(key === "materials") materialsReady = true; DB[key] = data || []; }
   }
   renderAll();
 }
@@ -934,7 +1027,7 @@ function activeStudents(){ return DB.students.filter(s => s.active !== false); }
 
 function renderAll(){
   renderStats(); renderApps(); renderStudents(); renderToday();
-  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress();
+  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor();
 }
 function renderStats(){
   const today = new Date().getDay();
@@ -1386,6 +1479,280 @@ $("#progress-map").addEventListener("click", async (e) => {
   renderProgress();
   if(next === "done") toast("أتقنها! " + row.skill + " ✓");
 });
+
+
+/* ---------- المنهج والماتيريال ---------- */
+const KIND_LABEL = { lesson: "درس", worksheet: "ورقة عمل", homework: "واجب", assessment: "تقييم",
+  report: "تقرير ولي أمر", certificate: "شهادة", card: "بطاقة متابعة", story: "قصة", pack: "حزمة كاملة" };
+const SUBJECT_LABEL = { arabic: "عربي", math: "حساب", both: "عربي وحساب" };
+/* كل الماتيريال الجاهزة باسم الأستاذة خلود — الملفات في مخزنها الخاص teacher-materials */
+const READY_MATERIALS = [
+  { id: "ready-samples-pack", ready: true, title: "حزمة النماذج المبرندة كاملة", subject: "both",
+    stage: "نماذج جاهزة باسمها", kind: "pack", storage_path: "samples/kholoud-branded-samples.pdf" },
+  { id: "ready-baa-lesson", ready: true, title: "درس حرف الباء بالفتحة", subject: "arabic",
+    stage: "الحركات القصيرة", kind: "lesson", storage_path: "samples/kholoud-branded-samples.pdf" },
+  { id: "ready-number5", ready: true, title: "ورقة عمل حساب: العدد ٥", subject: "math",
+    stage: "الأعداد من ٠ إلى ١٠", kind: "worksheet", storage_path: "samples/kholoud-branded-samples.pdf" },
+  { id: "ready-follow-card", ready: true, title: "بطاقة متابعة طالب", subject: "both",
+    stage: "متابعة وتقارير", kind: "card", storage_path: "samples/kholoud-branded-samples.pdf" },
+  { id: "ready-parent-report", ready: true, title: "نموذج تقرير ولي أمر", subject: "both",
+    stage: "متابعة وتقارير", kind: "report", storage_path: "samples/kholoud-branded-samples.pdf" },
+  { id: "ready-certificate", ready: true, title: "شهادة بطل التأسيس", subject: "both",
+    stage: "تحفيز وشهادات", kind: "certificate", storage_path: "samples/kholoud-branded-samples.pdf" },
+  { id: "ready-after-pack", ready: true, title: "حزمة «ما بعد الحروف» كاملة", subject: "arabic",
+    stage: "ما بعد الحروف", kind: "pack", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-short-vowels", ready: true, title: "درس الحركات القصيرة (فتح وكسر وضم)", subject: "arabic",
+    stage: "الحركات القصيرة", kind: "lesson", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-madd", ready: true, title: "درس المدود (ألف وياء وواو)", subject: "arabic",
+    stage: "المدود", kind: "lesson", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-sukoon-tanween", ready: true, title: "درس السكون والتنوين", subject: "arabic",
+    stage: "السكون والتنوين", kind: "lesson", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-shadda-lam", ready: true, title: "درس الشدة واللام الشمسية والقمرية", subject: "arabic",
+    stage: "الشدة واللام الشمسية والقمرية", kind: "lesson", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-story", ready: true, title: "قصة «عصفور الحديقة» للقراءة والفهم", subject: "arabic",
+    stage: "قراءة جمل ونصوص قصيرة", kind: "story", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-dictation", ready: true, title: "الإملاء المتدرج (منظور وغير منظور)", subject: "arabic",
+    stage: "الإملاء والكتابة", kind: "worksheet", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-mastery-test", ready: true, title: "اختبار إتقان ما بعد الحروف", subject: "arabic",
+    stage: "ما بعد الحروف", kind: "assessment", storage_path: "after-letters/kholoud-material-after-letters.pdf" },
+  { id: "ready-report-wording", ready: true, title: "صياغات تقرير ولي الأمر لمراحل ما بعد الحروف", subject: "arabic",
+    stage: "متابعة وتقارير", kind: "report", storage_path: "after-letters/kholoud-material-after-letters.pdf" }
+];
+let matTrack = "arabic";
+function renderMatCurriculum(){
+  $("#mat-curriculum").innerHTML = CURRICULUM[matTrack].map((st, i) =>
+    '<article class="stage"><span class="step">' + arNum(i + 1) + "</span>" +
+    "<h3>" + esc(st.stage) + "</h3><p>" + esc(st.desc) + "</p>" +
+    '<div class="mastery"><b>علامة الإتقان:</b> ' + esc(st.mastery) + "</div>" +
+    '<p class="meta" style="margin-top:8px;color:var(--muted)">المهارات: ' + esc(st.skills.join(" · ")) + "</p></article>"
+  ).join("");
+  $("#mat-track-arabic").classList.toggle("on", matTrack === "arabic");
+  $("#mat-track-math").classList.toggle("on", matTrack === "math");
+}
+$("#mat-track-arabic").addEventListener("click", () => { matTrack = "arabic"; renderMatCurriculum(); });
+$("#mat-track-math").addEventListener("click", () => { matTrack = "math"; renderMatCurriculum(); });
+renderMatCurriculum();
+$("#mat-goto-ws").addEventListener("click", () => goTab("worksheets"));
+
+function fillMaterialStages(){
+  const subj = $("#mat-subject").value;
+  $("#mat-stage").innerHTML = CURRICULUM[subj].map(st =>
+    '<option value="' + esc(st.stage) + '">' + esc(st.stage) + "</option>").join("");
+}
+$("#mat-subject").addEventListener("change", fillMaterialStages);
+fillMaterialStages();
+
+
+function materialCard(m, studentOpts, withDelete){
+  return '<article class="mat-card"><b>' + esc(m.title) + "</b>" +
+    '<div class="badges"><span class="badge b-mode">' + esc(SUBJECT_LABEL[m.subject] || "عربي") + "</span>" +
+    '<span class="badge b-new">' + esc(KIND_LABEL[m.kind] || m.kind || "ماتيريال") + "</span>" +
+    (m.ready ? '<span class="badge b-ok">جاهزة باسمها</span>' : "") + "</div>" +
+    '<p class="meta">المستوى: ' + esc(m.stage || "") + "</p>" +
+    (m.created_at ? '<p class="meta">اترفع: ' + esc(fmtDate(m.created_at)) + "</p>" : "") +
+    '<label class="meta" style="display:block;margin-top:10px">الطالب</label>' +
+    '<select class="mat-student" data-mat-student="' + m.id + '">' + studentOpts + "</select>" +
+    '<div class="mat-actions">' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-mat-action="open" data-id="' + m.id + '">فتح / تنزيل</button>' +
+    '<button type="button" class="btn btn-wa btn-sm" data-mat-action="whatsapp" data-id="' + m.id + '">إرسال واتساب لولي الأمر</button>' +
+    '<button type="button" class="btn btn-teal btn-sm" data-mat-action="assign" data-id="' + m.id + '">تعيين لطالب</button>' +
+    (withDelete ? '<button type="button" class="btn btn-danger btn-sm" data-mat-action="delete" data-id="' + m.id + '">حذف</button>' : "") +
+    "</div></article>";
+}
+function materialStudentOpts(){
+  return activeStudents().length
+    ? activeStudents().map(st => '<option value="' + st.id + '">' + esc(st.name) + "</option>").join("")
+    : '<option value="">— لسه مفيش طلاب —</option>';
+}
+function renderReadyMaterials(){
+  const box = $("#ready-materials-list");
+  if(!box) return;
+  const opts = materialStudentOpts();
+  const groups = [
+    ["عربي — ما بعد الحروف والدروس", READY_MATERIALS.filter(m => m.subject === "arabic")],
+    ["حساب", READY_MATERIALS.filter(m => m.subject === "math")],
+    ["عام — بطاقات وتقارير وشهادات", READY_MATERIALS.filter(m => m.subject === "both")]
+  ];
+  box.innerHTML = groups.filter(g => g[1].length).map(g =>
+    '<h4 style="margin-top:18px">' + esc(g[0]) + '</h4><div class="mat-grid">' +
+    g[1].map(m => materialCard(m, opts, false)).join("") + "</div>"
+  ).join("");
+}
+
+
+/* ---------- مسار نور البيان: ترتيب مراحل بماتيريال خلود الأصلية ---------- */
+const NOOR_STAGES = [
+  { stage: "الحروف", desc: "أصوات الحروف ومخارجها وأشكال الحرف في الكلمة، وتمييز المتشابهات بالنقط.",
+    ids: [] },
+  { stage: "الحركات القصيرة", desc: "الفتحة والكسرة والضمة على كلمات ثلاثية مشكولة.",
+    ids: ["ready-baa-lesson", "ready-short-vowels"] },
+  { stage: "المدود", desc: "المد بالألف والياء والواو، والفرق بين الحركة القصيرة والمد.",
+    ids: ["ready-madd"] },
+  { stage: "السكون", desc: "الحرف الساكن في وسط الكلمة وآخرها وقراءته بسلاسة.",
+    ids: ["ready-sukoon-tanween"] },
+  { stage: "التنوين", desc: "تنوين الفتح والكسر والضم قراءة وكتابة.",
+    ids: ["ready-sukoon-tanween"] },
+  { stage: "الشدة واللام الشمسية والقمرية", desc: "الحرف المشدد في النطق، وتمييز اللام الشمسية من القمرية.",
+    ids: ["ready-shadda-lam"] },
+  { stage: "القراءة", desc: "قراءة جمل وقصص قصيرة مشكولة بفهم.",
+    ids: ["ready-story"] },
+  { stage: "الإملاء", desc: "إملاء منظور ثم غير منظور، واختبار إتقان المراحل.",
+    ids: ["ready-dictation", "ready-mastery-test"] }
+];
+function renderNoor(){
+  const box = $("#noor-stages");
+  if(!box) return;
+  const opts = materialStudentOpts();
+  box.innerHTML = NOOR_STAGES.map((st, i) => {
+    const mats = st.ids.map(id => READY_MATERIALS.find(m => m.id === id)).filter(Boolean);
+    return '<article class="stage"><span class="step">' + arNum(i + 1) + "</span>" +
+      "<h3>" + esc(st.stage) + "</h3><p>" + esc(st.desc) + "</p>" +
+      (mats.length
+        ? '<div class="mat-grid" style="margin-top:14px">' + mats.map(m => materialCard(m, opts, false)).join("") + "</div>"
+        : '<p class="meta" style="margin-top:10px;color:var(--muted)">أوراق تتبّع الحروف للمرحلة دي بتتعمل من مولّد أوراق العمل، أو ارفعي درسك من مكتبة ملفاتك.</p>') +
+      "</article>";
+  }).join("");
+}
+function showTrack(name){
+  $("#kholoud-track").classList.toggle("hidden", name !== "kholoud");
+  $("#noor-track").classList.toggle("hidden", name !== "noor");
+  $("#track-kholoud").classList.toggle("on", name === "kholoud");
+  $("#track-noor").classList.toggle("on", name === "noor");
+}
+$("#track-kholoud").addEventListener("click", () => showTrack("kholoud"));
+$("#track-noor").addEventListener("click", () => { showTrack("noor"); renderNoor(); });
+
+function renderMaterials(){
+  const box = $("#materials-list");
+  if(!box) return;
+  if(!materialsReady){
+    box.innerHTML = emptyState("المكتبة لسه بتتجهز",
+      "جدول الماتيريال لسه ما اتشغّلش في قاعدة البيانات. شغّلي ملف supabase-materials.sql مرة واحدة وهتظهر مكتبتك هنا.");
+    return;
+  }
+  if(!DB.materials.length){
+    box.innerHTML = emptyState("لسه مفيش ماتيريال في مكتبتك",
+      "ارفعي أول ملف PDF أو صورة من النموذج اللي فوق، وهيظهر هنا جاهز للإرسال والتعيين لطلابك.");
+    return;
+  }
+  const studentOpts = activeStudents().length
+    ? activeStudents().map(st => '<option value="' + st.id + '">' + esc(st.name) + "</option>").join("")
+    : '<option value="">— لسه مفيش طلاب —</option>';
+  box.innerHTML = '<div class="mat-grid">' + DB.materials.map(m =>
+    '<article class="mat-card"><b>' + esc(m.title) + "</b>" +
+    '<div class="badges"><span class="badge b-mode">' + esc(SUBJECT_LABEL[m.subject] || "عربي") + "</span>" +
+    '<span class="badge b-new">' + esc(KIND_LABEL[m.kind] || m.kind || "ماتيريال") + "</span></div>" +
+    '<p class="meta">' + esc(m.stage || "") + "</p>" +
+    '<p class="meta">اترفع: ' + esc(fmtDate(m.created_at)) + "</p>" +
+    '<label class="meta" style="display:block;margin-top:10px">الطالب</label>' +
+    '<select class="mat-student" data-mat-student="' + m.id + '">' + studentOpts + "</select>" +
+    '<div class="mat-actions">' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-mat-action="open" data-id="' + m.id + '">فتح / تنزيل</button>' +
+    '<button type="button" class="btn btn-wa btn-sm" data-mat-action="whatsapp" data-id="' + m.id + '">إرسال واتساب لولي الأمر</button>' +
+    '<button type="button" class="btn btn-teal btn-sm" data-mat-action="assign" data-id="' + m.id + '">تعيين لطالب</button>' +
+    '<button type="button" class="btn btn-danger btn-sm" data-mat-action="delete" data-id="' + m.id + '">حذف</button>' +
+    "</div></article>"
+  ).join("") + "</div>";
+}
+
+async function materialSignedUrl(m, seconds){
+  const { data, error } = await sb.storage.from("teacher-materials")
+    .createSignedUrl(m.storage_path, seconds || 3600);
+  if(error || !data) throw (error || new Error("no url"));
+  return data.signedUrl;
+}
+
+$("#material-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if(!sb || !currentUser){ toast("ادخلي بحسابك الأول عشان ترفعي ماتيريال.", true); return; }
+  const file = $("#mat-file").files[0];
+  const title = $("#mat-title").value.trim();
+  if(!file || !title){ toast("اكتبي العنوان واختاري الملف الأول.", true); return; }
+  const okType = file.type === "application/pdf" || file.type.indexOf("image/") === 0 ||
+    /\.pdf$/i.test(file.name);
+  if(!okType){ toast("الملف لازم يكون PDF أو صورة.", true); return; }
+  if(file.size > 20 * 1024 * 1024){ toast("الملف كبير، الحد الأقصى ٢٠ ميجا.", true); return; }
+  const ext = (file.name.split(".").pop() || "pdf").toLowerCase().replace(/[^a-z0-9]/g, "") || "pdf";
+  const path = Date.now() + "-" + Math.random().toString(36).slice(2, 10) + "." + ext;
+  const btn = $("#mat-submit"); btn.disabled = true; btn.textContent = "جاري الرفع…";
+  const up = await sb.storage.from("teacher-materials").upload(path, file, { contentType: file.type || undefined });
+  if(up.error){
+    btn.disabled = false; btn.textContent = "رفع الماتيريال لمكتبتي";
+    toast(dbError(up.error, "الرفع ما تمّش، اتأكدي إن ملف تجهيز الماتيريال اتشغّل في قاعدة البيانات."), true);
+    return;
+  }
+  const ins = await sb.from("materials").insert({
+    title: title, subject: $("#mat-subject").value, stage: $("#mat-stage").value,
+    kind: $("#mat-kind").value, storage_path: path
+  });
+  btn.disabled = false; btn.textContent = "رفع الماتيريال لمكتبتي";
+  if(ins.error){
+    await sb.storage.from("teacher-materials").remove([path]);
+    toast(dbError(ins.error, "الملف اترفع بس تسجيله ما تمّش، جرّبي تاني."), true);
+    return;
+  }
+  e.target.reset(); fillMaterialStages();
+  toast("الماتيريال بقى في مكتبتك ✓");
+  await loadAll();
+});
+
+async function materialAction(e){
+  const btn = e.target.closest("[data-mat-action]");
+  if(!btn || !sb) return;
+  const m = DB.materials.find(x => x.id === btn.dataset.id) || READY_MATERIALS.find(x => x.id === btn.dataset.id);
+  if(!m) return;
+  const action = btn.getAttribute("data-mat-action");
+  const sel = document.querySelector('[data-mat-student="' + m.id + '"]');
+  const student = sel && sel.value ? studentById(sel.value) : null;
+  btn.disabled = true;
+  try{
+    if(action === "open"){
+      const url = await materialSignedUrl(m, 3600);
+      window.open(url, "_blank");
+    }else if(action === "whatsapp"){
+      if(!student || !student.id){ toast("ضيفي طالب الأول من تبويب «طلابي» واختاريه.", true); return; }
+      if(!student.parent_whatsapp){ toast("طالبك " + student.name + " ما عندوش رقم واتساب لولي الأمر، ضيفيه من «طلابي».", true); return; }
+      const url = await materialSignedUrl(m, 60 * 60 * 24 * 7);
+      const text = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير.\n" +
+        "ببعت لحضرتك ماتيريال " + (KIND_LABEL[m.kind] || "") + " «" + m.title + "» لابنكم " + student.name + ".\n" +
+        "رابط التحميل (شغال لمدة أسبوع):\n" + url;
+      window.open(waLink(student.parent_whatsapp, text), "_blank");
+      toast("واتساب ولي أمر " + student.name + " فتح بالرسالة جاهزة.");
+    }else if(action === "assign"){
+      if(!student || !student.id){ toast("ضيفي طالب الأول من تبويب «طلابي» واختاريه.", true); return; }
+      const today = new Date();
+      const iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") +
+        "-" + String(today.getDate()).padStart(2, "0");
+      const { error } = await sb.from("lessons").insert({
+        student_id: student.id, lesson_date: iso, subject: m.subject === "math" ? "math" : "arabic",
+        attended: true, taught: m.title,
+        homework: m.kind === "homework" ? m.title : null,
+        note: "ماتيريال من مكتبة الأستاذة: " + (m.stage || "")
+      });
+      if(error){ toast(dbError(error, "التعيين ما تمّش، جرّبي تاني."), true); return; }
+      toast("اتعيّن «" + m.title + "» لـ " + student.name + "، وهيظهر لولي الأمر في «أخد إيه النهاردة» ✓");
+      await loadAll();
+    }else if(action === "delete"){
+      if(!confirm("متأكدة إنك عايزة تحذفي «" + m.title + "» من مكتبتك؟")) return;
+      await sb.storage.from("teacher-materials").remove([m.storage_path]);
+      const { error } = await sb.from("materials").delete().eq("id", m.id);
+      if(error){ toast(dbError(error, "الحذف ما تمّش، جرّبي تاني."), true); return; }
+      toast("اتحذف الماتيريال من مكتبتك.");
+      await loadAll();
+    }
+  }catch(err){
+    if(m.ready && (action === "open" || action === "whatsapp"))
+      toast("الملف الجاهز ده لسه بيترفع لمخزنك الخاص، جرّبي بعد شوية.", true);
+    else toast(dbError(err, "حصلت مشكلة، جرّبي تاني بعد شوية."), true);
+  }finally{
+    btn.disabled = false;
+  }
+}
+$("#materials-list").addEventListener("click", materialAction);
+$("#ready-materials-list").addEventListener("click", materialAction);
+$("#noor-stages").addEventListener("click", materialAction);
+renderReadyMaterials();
+renderNoor();
 
 /* ---------- أوراق العمل ---------- */
 const WS_LABELS = { letter: "الحرف", number: "الرقم", words: "الكلمات (افصلي بينها بمسافة)" };
