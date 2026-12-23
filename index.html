@@ -618,6 +618,231 @@ footer{background:radial-gradient(560px 260px at 50% -40%,rgba(233,161,59,.35),t
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+/* ============================================================
+   قفزة التصميم v3 — تخطيط داشبورد حقيقي بشريط جانبي
+   ============================================================ */
+#view-dashboard{background:
+  radial-gradient(900px 480px at 85% -5%,rgba(233,161,59,.16),transparent 60%),
+  radial-gradient(800px 460px at -10% 30%,rgba(232,115,74,.12),transparent 60%),
+  radial-gradient(700px 500px at 50% 110%,rgba(18,131,124,.12),transparent 60%),var(--cream);
+  padding-bottom:70px}
+.dash-wrap{max-width:1460px}
+.dash-shell{display:grid;grid-template-columns:278px minmax(0,1fr);gap:26px;align-items:start;padding-top:26px}
+.dash-main{min-width:0}
+
+/* الشريط الجانبي */
+.sidebar{position:sticky;top:88px;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:none;
+  border-radius:32px;padding:24px 18px 18px;color:#fdfaf3;
+  background:radial-gradient(420px 260px at 90% -10%,rgba(233,161,59,.45),transparent 62%),
+    radial-gradient(380px 300px at -20% 110%,rgba(232,115,74,.40),transparent 60%),
+    linear-gradient(165deg,#0d5f5a,var(--teal) 55%,#052b28);
+  box-shadow:0 30px 60px rgba(6,47,44,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.sidebar::-webkit-scrollbar{display:none}
+.side-brand{display:flex;align-items:center;gap:13px;padding:2px 6px 18px;border-bottom:1px solid rgba(255,255,255,.16)}
+.side-brand .mono{width:58px;height:58px;flex-basis:58px;font-size:33px}
+.side-brand b{font-family:Cairo,sans-serif;font-size:17.5px;display:block;line-height:1.35}
+.side-brand span{font-size:12.5px;color:#cfe5df;display:block}
+.mono-ring{position:relative}
+.mono-ring::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  border:2.5px solid transparent;border-top-color:var(--amber2);border-inline-end-color:rgba(244,188,99,.35);
+  animation:ringSpin 7s linear infinite;filter:drop-shadow(0 0 7px rgba(233,161,59,.75))}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.sidebar .tabs{position:static;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;
+  padding:16px 0 6px;margin:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;overflow:visible}
+.sidebar .tabs button{width:100%;justify-content:flex-start;padding:13px 15px;border-radius:17px;
+  color:#e6f2ee;font-family:Cairo,sans-serif;font-weight:700;font-size:16px;position:relative}
+.sidebar .tabs button .tab-ico{width:24px;height:24px;flex-basis:24px}
+.sidebar .tabs button:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateX(-3px)}
+.sidebar .tabs button.on{background:linear-gradient(135deg,rgba(244,188,99,.95),rgba(232,115,74,.95));
+  color:#3a1c07;box-shadow:0 14px 30px rgba(232,115,74,.42)}
+.sidebar .tabs button.on .tab-ico{color:#3a1c07}
+.teacher-card{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;
+  border-radius:20px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(8px)}
+.teacher-card .mono{width:46px;height:46px;flex-basis:46px;font-size:26px}
+.teacher-card b{font-family:Cairo,sans-serif;display:block;line-height:1.35}
+.teacher-card span{font-size:12.5px;color:#cfe5df;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.side-actions .btn{min-height:46px;padding:8px 10px;font-size:13.5px;min-width:0}
+.side-actions .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);color:#fff}
+.side-actions .btn-ghost:hover{background:rgba(255,255,255,.22)}
+.side-actions .btn-danger{background:rgba(255,255,255,.10);border-color:rgba(255,180,168,.6);color:#ffd9d2}
+.side-actions .btn-danger:hover{background:rgba(179,56,44,.55);color:#fff}
+#btn-sound{grid-column:span 2}
+
+/* رأس ترحيبي حي */
+.dash-head.welcome{margin-top:0;padding:36px 36px 32px;border-radius:34px;align-items:center;
+  background:radial-gradient(680px 340px at 88% -30%,rgba(233,161,59,.55),transparent 62%),
+    radial-gradient(560px 320px at -5% 125%,rgba(232,115,74,.48),transparent 60%),
+    linear-gradient(150deg,#0f6f6a,var(--teal) 52%,#052b28);
+  box-shadow:0 34px 64px rgba(6,47,44,.34)}
+.dash-head.welcome::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  inset-inline-end:-190px;top:-300px;pointer-events:none;
+  background:radial-gradient(circle,rgba(244,188,99,.38),transparent 65%);
+  animation:glowDrift 11s ease-in-out infinite alternate}
+@keyframes glowDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,60px) scale(1.18)}}
+.float-letter{position:absolute;font-family:Amiri,serif;font-weight:700;color:rgba(255,255,255,.15);
+  pointer-events:none;animation:floaty 7s ease-in-out infinite;z-index:0}
+.fl1{font-size:96px;inset-inline-end:9%;top:6%}
+.fl2{font-size:64px;inset-inline-end:24%;bottom:-4%;animation-delay:1.4s;color:rgba(244,188,99,.30)}
+.fl3{font-size:78px;inset-inline-start:4%;top:-6%;animation-delay:.7s}
+.fl4{font-size:52px;inset-inline-start:17%;bottom:2%;animation-delay:2.1s;color:rgba(244,188,99,.26)}
+.welcome .mono{width:96px;height:96px;flex-basis:96px;font-size:54px}
+.welcome-date{color:var(--amber2);font-weight:800;font-size:15px;letter-spacing:.2px}
+.welcome h2{font-size:clamp(28px,4.6vw,40px);font-family:Cairo,sans-serif;font-weight:900}
+.welcome-glance{margin-top:10px;display:inline-block;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);
+  padding:7px 16px;border-radius:999px;font-weight:700;font-size:15px;color:#fff}
+.welcome-glance:empty{display:none}
+
+/* إحصائيات أغنى */
+.stats{grid-template-columns:repeat(4,1fr)}
+.stat{border-radius:28px;padding:24px 22px 20px;transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 24px 44px rgba(10,79,75,.22)}
+.stat .stat-ico{width:56px;height:56px;border-radius:19px;margin-bottom:14px}
+.stat .stat-ico svg{width:30px;height:30px}
+.stat b{font-size:46px;font-family:Cairo,sans-serif}
+.stat::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 50%,transparent 68%);
+  background-size:230% 100%;background-position:190% 0;transition:background-position .9s var(--ease)}
+.stat:hover::before{background-position:-90% 0}
+
+/* بطاقات الرؤى: رسم بياني + حلقة + خط زمني */
+.insights{display:grid;grid-template-columns:1.45fr .85fr 1.1fr;gap:18px;margin:20px 0 4px}
+.insight-card{border-radius:28px;padding:22px 24px;background:linear-gradient(175deg,#fff,#fffdf8);
+  border:1px solid rgba(231,221,208,.9);box-shadow:var(--shadow);
+  animation:riseIn .7s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.insight-card:nth-child(2){animation-delay:.08s}.insight-card:nth-child(3){animation-delay:.16s}
+.insight-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.insight-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.insight-head h3{font-family:Cairo,sans-serif;font-size:19px;color:var(--teal)}
+.insight-head span{font-size:13.5px;color:var(--muted);font-weight:700}
+#week-chart{width:100%;height:auto;display:block}
+#week-chart .bar{transition:all .6s var(--ease)}
+#week-chart text{font-family:Cairo,sans-serif;font-size:14px;fill:var(--muted);font-weight:700}
+#week-chart .bar-val{fill:var(--teal);font-size:15px;font-weight:900}
+.ring-wrap{position:relative;width:168px;height:168px;margin:6px auto 2px}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13;stroke-linecap:round}
+.ring-bg{stroke:#f0e6d5}
+.ring-fg{stroke:url(#ringGrad);stroke-dasharray:364.4;stroke-dashoffset:364.4;
+  transition:stroke-dashoffset 1.1s var(--ease);filter:drop-shadow(0 6px 12px rgba(232,115,74,.4))}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-center b{font-family:Cairo,sans-serif;font-size:36px;color:var(--teal);line-height:1.15}
+.ring-center span{font-size:13.5px;color:var(--muted);font-weight:700}
+.dash-timeline{list-style:none;margin:4px 0 0;padding:0;position:relative}
+.dash-timeline::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:3px;border-radius:99px;
+  background:linear-gradient(180deg,var(--amber),var(--coral),var(--teal3))}
+.dash-timeline li{position:relative;padding:7px 0 7px 0;padding-inline-start:30px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dash-timeline li::before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--amber);
+  box-shadow:0 4px 10px rgba(233,161,59,.45)}
+.dash-timeline li.done::before{border-color:var(--ok);background:#e4f4ea}
+.dash-timeline .t-time{font-family:Cairo,sans-serif;font-weight:900;color:var(--teal);background:var(--soft);
+  padding:2px 12px;border-radius:999px;font-size:14px}
+.dash-timeline .t-name{font-weight:700}
+.dash-timeline .t-empty{color:var(--muted);padding-inline-start:30px}
+
+/* خط زمني في تبويب حصص النهاردة */
+#today-list{position:relative;padding-inline-start:26px}
+#today-list::before{content:"";position:absolute;inset-inline-start:7px;top:14px;bottom:14px;width:3px;border-radius:99px;
+  background:linear-gradient(180deg,var(--amber),var(--coral),var(--teal3))}
+#today-list .card{margin-bottom:16px}
+#today-list .card::after{content:"";position:absolute;inset-inline-start:-26px;top:34px;
+  width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--coral);
+  box-shadow:0 4px 10px rgba(232,115,74,.45)}
+
+/* انتقالات البانلات */
+.panel:not(.hidden){animation:panelIn .5s var(--ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+.panel{border-radius:30px;padding:28px}
+.card{border-radius:24px}
+
+/* بطاقتا المنهج البطلتان */
+.track-pick{gap:20px}
+.track-card{min-height:205px;padding:30px 28px;border-radius:30px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:start}
+.track-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+  inset-inline-end:-110px;top:-150px;pointer-events:none;
+  background:radial-gradient(circle,rgba(233,161,59,.42),transparent 65%)}
+.track-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:radial-gradient(rgba(10,79,75,.85) 1.2px,transparent 1.3px);background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 62%);mask-image:linear-gradient(180deg,#000,transparent 62%)}
+.track-card>*{position:relative;z-index:1}
+.track-card .t-icon{width:78px;height:78px;border-radius:26px;font-size:42px;margin-bottom:auto;
+  display:grid;place-items:center;font-family:Amiri,serif;font-weight:700}
+.track-card b{font-size:25px;font-family:Cairo,sans-serif;font-weight:900}
+.track-card span{font-size:15.5px;max-width:44ch}
+#track-kholoud{background:linear-gradient(155deg,#e7f3ef,#fdf6e3)}
+#track-noor{background:linear-gradient(155deg,#fdf1e7,#fdeeda)}
+#track-noor::before{background:radial-gradient(circle,rgba(232,115,74,.42),transparent 65%)}
+.track-card.on{transform:translateY(-3px);box-shadow:0 28px 52px rgba(10,79,75,.26)}
+
+/* موبايل: شريط علوي أنيق + تنقل سفلي */
+@media(max-width:1180px){.insights{grid-template-columns:1fr 1fr}.timeline-card{grid-column:span 2}}
+@media(max-width:1020px){
+  .dash-shell{grid-template-columns:1fr;gap:18px;padding-top:18px}
+  .sidebar{position:static;max-height:none;padding:16px 16px 12px;border-radius:26px}
+  .side-brand{padding-bottom:12px}
+  .teacher-card,.side-actions{display:none}
+  .sidebar .tabs{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;
+    flex-direction:row;overflow-x:auto;padding:8px;border-radius:24px;gap:4px;
+    background:rgba(6,47,44,.94);backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:0 24px 48px rgba(6,47,44,.45);border:1px solid rgba(255,255,255,.16)}
+  .sidebar .tabs button{flex:0 0 auto;width:auto;flex-direction:column;gap:3px;padding:9px 13px;
+    border-radius:17px;font-size:12px}
+  .sidebar .tabs button .tab-ico{width:23px;height:23px;flex-basis:23px}
+  .sidebar .tabs button:hover{transform:none}
+  #view-dashboard{padding-bottom:118px}
+  .stats{grid-template-columns:1fr 1fr}
+  .dash-head.welcome{padding:28px 22px 26px}
+  .welcome .mono{width:74px;height:74px;flex-basis:74px;font-size:42px}
+}
+@media(max-width:640px){
+  .insights{grid-template-columns:1fr}.timeline-card{grid-column:auto}
+  .stat b{font-size:36px}
+  .track-card{min-height:180px;padding:24px 20px}
+  .track-card b{font-size:21px}
+  .panel{padding:20px 15px}
+  .float-letter{opacity:.6}
+}
+@media print{
+  .sidebar,.insights{display:none!important}
+  .dash-shell{display:block}
+}
+
+/* إصلاحات دقيقة v3 */
+.sidebar{overflow-x:visible}
+.side-brand{padding-inline:10px}
+.side-brand .mono{width:52px;height:52px;flex:0 0 52px;font-size:30px}
+.side-brand b{font-size:16px;white-space:nowrap}
+.teacher-card .mono{width:42px;height:42px;flex:0 0 42px;font-size:24px}
+#btn-signout{grid-column:span 2}
+.ring-center{gap:2px}
+.ring-center b{line-height:1.1}
+@media(max-width:1020px){
+  .sidebar .tabs{top:auto;height:auto;align-items:stretch}
+  .sidebar .tabs button{height:auto;justify-content:center}
+}
+
+/* تنقل سفلي على الموبايل (يتنقل لآخر الصفحة بالجافاسكريبت عشان يثبت صح) */
+@media(max-width:1020px){
+  body>.tabs{position:fixed;top:auto;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:80;
+    display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;height:auto;align-items:stretch;
+    padding:8px;border-radius:24px;gap:4px;margin:0;scrollbar-width:none;
+    background:rgba(6,47,44,.95);backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:0 24px 48px rgba(6,47,44,.48);border:1px solid rgba(255,255,255,.16)}
+  body>.tabs::-webkit-scrollbar{display:none}
+  body>.tabs button{flex:0 0 auto;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;padding:9px 13px;border-radius:17px;font-size:12px;font-family:Cairo,sans-serif;font-weight:700;
+    color:#e6f2ee;background:transparent;border:1.5px solid transparent}
+  body>.tabs button .tab-ico{width:23px;height:23px;flex:0 0 23px}
+  body>.tabs button.on{background:linear-gradient(135deg,rgba(244,188,99,.95),rgba(232,115,74,.95));color:#3a1c07;
+    box-shadow:0 12px 26px rgba(232,115,74,.42)}
+  body>.tabs button.on .tab-ico{color:#3a1c07}
+}
+@media print{body>.tabs{display:none!important}}
+
+body:has(#view-dashboard.hidden)>.tabs{display:none!important}
 </style>
 </head>
 <body>
@@ -797,31 +1022,13 @@ footer{background:radial-gradient(560px 260px at 50% -40%,rgba(233,161,59,.35),t
 
 <!-- ===================== داشبورد الأستاذة ===================== -->
 <main id="view-dashboard" class="hidden">
-  <div class="wrap">
-    <div class="dash-head">
-      <span class="mono" aria-hidden="true">خ</span>
-      <div>
-        <h2>داشبورد الأستاذة خلود أبو الخير</h2>
-        <p class="dash-slogan">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
-        <p class="who" id="dash-who"></p>
+  <div class="wrap dash-wrap">
+   <div class="dash-shell">
+    <aside class="sidebar no-print" aria-label="أقسام داشبورد الأستاذة خلود">
+      <div class="side-brand">
+        <span class="mono mono-ring" aria-hidden="true">خ</span>
+        <div><b>الأستاذة خلود أبو الخير</b><span>تأسيس عربي وحساب — KG</span></div>
       </div>
-      <div class="spacer">
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound" aria-label="تشغيل أو كتم أصوات الواجهة" title="أصوات الواجهة"></button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-export">تنزيل نسخة احتياطية CSV</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">تحديث البيانات</button>
-        <button type="button" class="btn btn-danger btn-sm" id="btn-signout">تسجيل خروج</button>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b id="stat-students">٠</b><span>طالب نشط</span></div>
-      <div class="stat"><b id="stat-today">٠</b><span>حصة النهاردة</span></div>
-      <div class="stat"><b id="stat-apps">٠</b><span>طلب تسجيل جديد</span></div>
-      <div class="stat"><b id="stat-unpaid">٠</b><span>اشتراك مستحق</span></div>
-    </div>
-
-    <div class="alerts no-print" id="dash-alerts" aria-live="polite"></div>
-
     <nav class="tabs no-print" aria-label="أقسام الداشبورد">
       <button type="button" data-tab="apps" class="on"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/></svg><span>طلبات التسجيل</span></button>
       <button type="button" data-tab="students"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4"/></svg><span>طلابي</span></button>
@@ -832,6 +1039,67 @@ footer{background:radial-gradient(560px 260px at 50% -40%,rgba(233,161,59,.35),t
       <button type="button" data-tab="materials"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>المنهج والماتيريال</span></button>
       <button type="button" data-tab="worksheets"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg><span>أوراق العمل</span></button>
     </nav>
+      <div class="teacher-card">
+        <span class="mono" aria-hidden="true">خ</span>
+        <div><b>أستاذة خلود</b><span id="dash-who-side">لوحة التحكم الخاصة بيكي</span></div>
+      </div>
+      <div class="side-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound" aria-label="تشغيل أو كتم أصوات الواجهة" title="أصوات الواجهة"></button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-export">نسخة احتياطية CSV</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">تحديث البيانات</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-signout">تسجيل خروج</button>
+      </div>
+    </aside>
+    <div class="dash-main">
+    <div class="dash-head welcome">
+      <span class="float-letter fl1" aria-hidden="true">ب</span>
+      <span class="float-letter fl2" aria-hidden="true">٥</span>
+      <span class="float-letter fl3" aria-hidden="true">ع</span>
+      <span class="float-letter fl4" aria-hidden="true">٣</span>
+      <span class="mono mono-ring" aria-hidden="true">خ</span>
+      <div class="welcome-text">
+        <p class="welcome-date" id="dash-date"></p>
+        <h2>أهلًا بيكي يا أستاذة خلود</h2>
+        <p class="dash-slogan">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
+        <p class="who" id="dash-who"></p>
+        <p class="welcome-glance" id="dash-glance"></p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-students">٠</b><span>طالب نشط</span></div>
+      <div class="stat"><b id="stat-today">٠</b><span>حصة النهاردة</span></div>
+      <div class="stat"><b id="stat-apps">٠</b><span>طلب تسجيل جديد</span></div>
+      <div class="stat"><b id="stat-unpaid">٠</b><span>اشتراك مستحق</span></div>
+    </div>
+
+
+    <div class="insights no-print">
+      <section class="insight-card chart-card" aria-label="حصص الأسبوع">
+        <div class="insight-head"><h3>حصص الأسبوع</h3><span id="week-total"></span></div>
+        <svg id="week-chart" viewBox="0 0 560 190" role="img" aria-label="رسم بياني لحصص آخر سبعة أيام"></svg>
+      </section>
+      <section class="insight-card ring-card" aria-label="إتقان المهارات">
+        <div class="insight-head"><h3>إتقان المهارات</h3></div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 140 140" role="img" aria-label="نسبة المهارات المتقنة">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4bc63"/><stop offset="1" stop-color="#e8734a"/>
+            </linearGradient></defs>
+            <circle class="ring-bg" cx="70" cy="70" r="58"/>
+            <circle class="ring-fg" id="mastery-ring" cx="70" cy="70" r="58"/>
+          </svg>
+          <div class="ring-center"><b id="mastery-pct">٠٪</b><span id="mastery-note">مهارة متقنة</span></div>
+        </div>
+      </section>
+      <section class="insight-card timeline-card" aria-label="خط حصص النهاردة">
+        <div class="insight-head"><h3>حصص النهاردة في لمحة</h3><span id="timeline-count"></span></div>
+        <ol class="dash-timeline" id="dash-timeline"></ol>
+      </section>
+    </div>
+
+    <div class="alerts no-print" id="dash-alerts" aria-live="polite"></div>
+
 
     <!-- طلبات التسجيل -->
     <section class="panel" data-panel="apps">
@@ -1081,6 +1349,8 @@ footer{background:radial-gradient(560px 260px at 50% -40%,rgba(233,161,59,.35),t
       <div id="ws-output"></div>
     </section>
   </div>
+    </div><!-- /dash-main -->
+   </div><!-- /dash-shell -->
 </main>
 
 <!-- ===================== ولي الأمر ===================== -->
@@ -1389,7 +1659,7 @@ function studentById(id){ return DB.students.find(s => s.id === id) || {}; }
 function activeStudents(){ return DB.students.filter(s => s.active !== false); }
 
 function renderAll(){
-  renderStats(); renderAlerts(); renderApps(); renderStudents(); renderToday();
+  renderStats(); renderInsights(); renderAlerts(); renderApps(); renderStudents(); renderToday();
   renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor();
 }
 function renderStats(){
@@ -1399,6 +1669,70 @@ function renderStats(){
     s.weekday === today && studentById(s.student_id).active !== false).length);
   $("#stat-apps").textContent = arNum(DB.applications.filter(a => a.status === "new").length);
   $("#stat-unpaid").textContent = arNum(DB.subscriptions.filter(s => !s.paid).length);
+}
+
+
+/* ---------- رؤى الداشبورد: ترحيب + رسم أسبوعي + حلقة إتقان + خط زمني ---------- */
+function renderInsights(){
+  var now = new Date();
+  var days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var dateEl = $("#dash-date");
+  if(dateEl) dateEl.textContent = days[now.getDay()] + "، " + arNum(now.getDate()) + " " + months[now.getMonth()] + " " + arNum(now.getFullYear());
+  var todayIso = now.toISOString().slice(0,10);
+  var todaySlots = DB.schedule_slots.filter(function(x){ return x.weekday === now.getDay() && studentById(x.student_id).active !== false; })
+    .sort(function(a,b){ return String(a.start_time).localeCompare(String(b.start_time)); });
+  var doneToday = todaySlots.filter(function(slot){ return DB.lessons.some(function(l){ return l.student_id === slot.student_id && l.lesson_date === todayIso; }); }).length;
+  var glance = $("#dash-glance");
+  if(glance) glance.textContent = todaySlots.length
+    ? "النهاردة عندك " + arNum(todaySlots.length) + " حصة" + (doneToday ? "، اتسجل منها " + arNum(doneToday) : "") + " — بالتوفيق يا أستاذة خلود"
+    : "مفيش حصص مجدولة النهاردة — يوم هادي للتخطيط والماتيريال";
+  /* رسم حصص آخر ٧ أيام */
+  var chart = $("#week-chart");
+  if(chart){
+    var counts = [], labels = [], total = 0;
+    for(var i = 6; i >= 0; i--){
+      var d = new Date(now); d.setDate(now.getDate() - i);
+      var iso = d.toISOString().slice(0,10);
+      var c = DB.lessons.filter(function(l){ return l.lesson_date === iso && l.attended !== false; }).length;
+      counts.push(c); labels.push(["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d.getDay()]); total += c;
+    }
+    var max = Math.max.apply(null, counts.concat([1]));
+    var W = 560, H = 190, base = 152, bw = 46, gap = (W - 40 - bw * 7) / 6;
+    var cols = ["#12837c","#e8734a","#e9a13b","#7a5fb5","#12837c","#e8734a","#e9a13b"];
+    var svg = '<line x1="14" y1="' + base + '" x2="' + (W-14) + '" y2="' + base + '" stroke="#e7ddd0" stroke-width="2" stroke-linecap="round"/>';
+    counts.forEach(function(c, i){
+      var h = c ? Math.max(14, (c / max) * 104) : 5;
+      var x = 20 + i * (bw + gap), y = base - h;
+      svg += '<rect class="bar" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="12" fill="' + cols[i] + '" opacity="' + (c ? 1 : .28) + '"/>';
+      if(c) svg += '<text class="bar-val" x="' + (x + bw/2) + '" y="' + (y - 9) + '" text-anchor="middle">' + arNum(c) + '</text>';
+      svg += '<text x="' + (x + bw/2) + '" y="' + (base + 26) + '" text-anchor="middle">' + labels[i] + '</text>';
+    });
+    chart.innerHTML = svg;
+    var wt = $("#week-total"); if(wt) wt.textContent = arNum(total) + " حصة في ٧ أيام";
+  }
+  /* حلقة إتقان المهارات */
+  var skills = DB.skill_states || [];
+  var doneSkills = skills.filter(function(x){ return x.state === "done"; }).length;
+  var pct = skills.length ? Math.round(doneSkills / skills.length * 100) : 0;
+  var ring = $("#mastery-ring");
+  if(ring) ring.style.strokeDashoffset = String(364.4 * (1 - pct / 100));
+  var pctEl = $("#mastery-pct"); if(pctEl) pctEl.textContent = arNum(pct) + "٪";
+  var noteEl = $("#mastery-note");
+  if(noteEl) noteEl.textContent = skills.length ? arNum(doneSkills) + " من " + arNum(skills.length) + " مهارة متقنة" : "لسه مفيش مهارات مسجلة";
+  /* خط زمني لحصص النهاردة */
+  var tl = $("#dash-timeline");
+  if(tl){
+    tl.innerHTML = todaySlots.length ? todaySlots.map(function(slot){
+      var st = studentById(slot.student_id);
+      var done = DB.lessons.some(function(l){ return l.student_id === slot.student_id && l.lesson_date === todayIso; });
+      var t = String(slot.start_time || "").slice(0,5);
+      return '<li class="' + (done ? "done" : "") + '"><span class="t-time">' + esc(t) + '</span>' +
+        '<span class="t-name">' + esc(st.name || "طالب") + '</span>' +
+        '<span class="badge ' + (done ? "ok" : "warn") + '">' + (done ? "اتسجلت ✓" : (st.mode === "offline" ? "أوفلاين" : "أونلاين")) + '</span></li>';
+    }).join("") : '<li class="t-empty">مفيش حصص النهاردة — ضيفي مواعيد طلابك من تبويب «طلابي».</li>';
+    var tc = $("#timeline-count"); if(tc) tc.textContent = arNum(todaySlots.length) + " حصة";
+  }
 }
 
 /* ---------- تنبيهات الداشبورد وتصدير البيانات ---------- */
@@ -2549,6 +2883,34 @@ $("#parent-form").addEventListener("submit", async (e) => {
       card.style.animationDelay = Math.min(idx, 8) * 0.05 + "s";
     });
   }
+
+  /* ---------- ميل خفيف (tilt) لكروت الإحصائيات ---------- */
+  if(window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    $$1(".stat").forEach(function(card){
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "translateY(-5px) perspective(700px) rotateX(" + (-y * 5) + "deg) rotateY(" + (x * 6) + "deg)";
+      });
+      card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- نقل التنقل: شريط جانبي على اللابتوب، سفلي على الموبايل ---------- */
+  (function(){
+    var tabs = document.querySelector(".sidebar .tabs");
+    var sidebar = document.querySelector(".sidebar");
+    var teacher = document.querySelector(".teacher-card");
+    if(!tabs || !sidebar || !window.matchMedia) return;
+    var mq = window.matchMedia("(max-width: 1020px)");
+    function place(){
+      if(mq.matches){ if(tabs.parentNode !== document.body) document.body.appendChild(tabs); }
+      else if(tabs.parentNode !== sidebar){ sidebar.insertBefore(tabs, teacher); }
+    }
+    place();
+    if(mq.addEventListener) mq.addEventListener("change", place);
+    else if(mq.addListener) mq.addListener(place);
+  })();
   decorate(document);
   if(window.MutationObserver){
     var pending = false;
