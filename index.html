@@ -1434,6 +1434,110 @@ main:not(.hidden){animation:viewIn .5s ease both}
 #ix-frame{display:block;width:100%;height:min(980px,calc(100vh - 120px));min-height:720px;border:0;background:#fdf6e9}
 .ix-empty{padding:34px 20px;text-align:center;color:var(--muted);font-weight:800;line-height:1.9}
 @media(max-width:760px){.ix-hero{flex-direction:column;text-align:center}#ix-frame{height:calc(100vh - 86px);min-height:640px}.ix-actions .btn{flex:1 1 100%}}
+
+/* ===== تدقيق بصري شامل: تناسق الاسم والمستطيل الأخضر وطلابي ===== */
+.topbar-in{flex-wrap:nowrap;gap:16px}
+.brand{min-width:0}.brand-text{min-width:0}
+.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .brand-text span{white-space:nowrap}
+.nav{flex:0 0 auto;flex-wrap:nowrap}
+.dash-shell{grid-template-columns:300px minmax(0,1fr);gap:22px}
+.sidebar{padding:22px 18px}
+.side-brand{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:12px;padding:2px 2px 16px}
+.side-brand .mono{width:54px;height:54px;flex-basis:54px;font-size:30px}
+.side-brand>div{min-width:0}
+.side-brand b{font-size:15.5px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.side-brand span{font-size:12px;line-height:1.5;margin-top:2px;white-space:normal}
+.sidebar .tabs{gap:5px;padding-top:14px}
+.sidebar .tabs button{display:flex;align-items:center;gap:11px;min-height:50px;padding:11px 14px;text-align:start;line-height:1.35}
+.sidebar .tabs button .tab-ico{flex:0 0 23px;width:23px;height:23px}
+.sidebar .tabs button span{flex:1;min-width:0}
+.teacher-card{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:11px;padding:13px}
+.teacher-card>div{min-width:0}
+.teacher-card b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teacher-card span{max-width:none;white-space:normal;line-height:1.45}
+.side-actions{gap:8px}
+.side-actions .btn{min-height:48px;border-radius:15px;line-height:1.3;white-space:normal}
+.spots-edit{grid-column:1/-1;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;line-height:1.5}
+.spots-edit input{min-height:46px;padding:9px 12px;font-size:14px}
+.spots-edit .btn{width:100%}
+.dash-head.welcome{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:20px;padding:26px 30px;min-height:178px}
+.welcome .mono{width:88px;height:88px;flex-basis:88px;font-size:48px}
+.welcome-text{min-width:0}
+.welcome-date{font-size:13.5px;line-height:1.5;margin-bottom:3px}
+.welcome h2{font-size:clamp(27px,3.2vw,36px);line-height:1.35;white-space:normal}
+.dash-slogan{font-size:16px;line-height:1.6;margin-top:5px}
+.dash-head .who{font-size:13.5px;line-height:1.55;margin-top:3px;overflow-wrap:anywhere}
+.welcome-glance{margin-top:10px;padding:6px 15px;font-size:14px;line-height:1.5}
+.dash-kids{width:158px;margin:0;align-self:center}
+.stats{gap:14px}.stat{min-height:138px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.stat .stat-ico{margin-bottom:10px}.stat b{font-size:38px;line-height:1.15}.stat span{line-height:1.45}
+.insight-card{min-height:190px;padding:20px 22px}
+.panel{padding:26px}.panel h3{line-height:1.45;margin-bottom:18px}
+#student-form .grid2{gap:14px 16px}
+#student-form .field{margin-bottom:2px}
+#student-form .field:has(#st-meet){grid-column:1/-1}
+.student-photo-box{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:16px;padding:16px;margin:16px 0}
+.student-photo-preview{width:78px;height:78px;flex-basis:78px;font-size:36px}
+.student-photo-box>div{min-width:0!important}
+.student-photo-box input[type=file]{width:100%;min-height:48px}
+#students-list{display:grid;gap:16px}
+#students-list .card{margin:0;padding:20px}
+.card-head{gap:9px;margin-bottom:10px}
+.card-head .kid-avatar,.card-head .student-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--teal2),var(--teal));color:#fff;font-family:Cairo,sans-serif;font-size:22px;font-weight:900;overflow:hidden}
+.card-head b{font-size:20px;line-height:1.4}
+.card .meta{line-height:1.75;margin-top:3px;overflow-wrap:anywhere}
+.card .row-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:9px;align-items:stretch;margin-top:16px}
+.card .row-actions .btn,.card .row-actions .code-chip{width:100%;min-height:47px;justify-content:center;text-align:center;white-space:normal;line-height:1.35;padding:8px 13px}
+.card .row-actions .code-chip{grid-column:span 2}
+.btn{line-height:1.35}
+@media(max-width:1020px){
+ .dash-shell{grid-template-columns:1fr}
+ .sidebar{padding:14px 16px}
+ .side-brand{grid-template-columns:48px minmax(0,1fr);padding:0 2px 2px;border-bottom:0}
+ .side-brand .mono{width:48px;height:48px;flex-basis:48px;font-size:27px}
+ .side-brand b{font-size:15px}
+ .dash-head.welcome{grid-template-columns:66px minmax(0,1fr);gap:15px;padding:22px;min-height:0}
+ .welcome .mono{width:66px;height:66px;flex-basis:66px;font-size:37px}
+ .welcome h2{font-size:26px}
+ .dash-slogan{font-size:14.5px}
+ .dash-kids{display:none}
+ .welcome-glance{display:inline-block}
+}
+@media(max-width:640px){
+ .topbar-in{flex-wrap:wrap;gap:8px;padding-top:9px;padding-bottom:9px}
+ .brand{flex:1 1 100%}.brand .mono{width:44px;height:44px;flex-basis:44px;font-size:25px}
+ .brand b{font-size:15.5px}.nav{width:100%;justify-content:space-between;gap:4px}
+ .nav button,.nav a{min-height:42px;padding:7px 10px;font-size:14px}
+ .dash-head.welcome{grid-template-columns:58px minmax(0,1fr);padding:19px 17px;border-radius:26px}
+ .welcome .mono{width:58px;height:58px;flex-basis:58px;font-size:33px}
+ .welcome h2{font-size:23px}.welcome-date{font-size:12.5px}
+ .dash-slogan{font-size:13.5px}.dash-head .who{font-size:12.5px}
+ .welcome-glance{font-size:13px;padding:5px 12px}
+ .stats{gap:10px}.stat{min-height:122px;padding:16px;border-radius:22px}.stat b{font-size:32px}
+ .panel{padding:19px 15px;border-radius:24px}
+ .student-photo-box{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}
+ .student-photo-preview{width:64px;height:64px;flex-basis:64px;font-size:30px}
+ #students-list .card{padding:17px 15px}
+ .card .row-actions{grid-template-columns:1fr 1fr}
+ .card .row-actions .code-chip{grid-column:1/-1}
+ body>.tabs button{padding:8px 11px}body>.tabs button span{white-space:nowrap}
+}
+@media(max-width:420px){.card .row-actions{grid-template-columns:1fr}.card .row-actions .code-chip{grid-column:auto}}
+.side-brand .mono,.teacher-card .mono,.welcome .mono{margin-inline-start:5px}
+.stat b{font-family:"IBM Plex Sans Arabic",sans-serif}
+.card .row-actions{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card .row-actions .btn{font-size:14.5px}
+@media(max-width:1020px){.teacher-card,.side-actions{display:none!important}}
+.side-brand .mono,.teacher-card .mono,.welcome .mono{margin-inline-start:0}
+.sidebar{padding-inline-start:22px}
+.dash-head.welcome{padding-inline-start:34px}
+@media(max-width:1020px){.sidebar{padding-inline-start:18px}.dash-head.welcome{padding-inline-start:22px}}
+.dash-shell{grid-template-columns:318px minmax(0,1fr)}
+.side-brand b{font-size:15px}
+.mono-ring::after{border-color:rgba(244,188,99,.72);border-top-color:#ffe0a3}
+.mono{padding-bottom:3px}
+@media(max-width:1020px){.dash-shell{grid-template-columns:1fr}.dash-slogan{font-size:13px;white-space:nowrap}}
 </style>
 </head>
 <body>
