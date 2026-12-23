@@ -306,6 +306,30 @@ input[type=file]{padding:12px;background:#fff}
 .prog-card h3{color:var(--teal);margin-bottom:14px}
 .prog-line{display:flex;justify-content:space-between;font-weight:700;color:var(--teal);font-size:15.5px}
 
+/* ---------- dashboard alerts / search / certificate ---------- */
+.alerts{display:grid;gap:10px;margin:16px 0 4px}
+.alert{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--amber);
+  background:#fff8e8;border-radius:16px;padding:13px 16px;color:#6b4a08;font-weight:600}
+.alert.danger{border-color:#e3b3ad;background:#fdeeec;color:var(--danger)}
+.alert.ok{border-color:#9fd4b4;background:#eef8f1;color:var(--ok)}
+.alert .btn{margin-inline-start:auto}
+.mat-search{margin:4px 0 18px;background:var(--soft);border:1.5px solid var(--line);
+  border-radius:16px;padding:14px}
+.cert-wrap{margin-top:22px}
+.certificate{border:3px double var(--amber);border-radius:24px;background:linear-gradient(160deg,#fffdf8,#fdf6e3);
+  padding:38px 30px;text-align:center;box-shadow:var(--shadow)}
+.certificate .mono{width:82px;height:82px;font-size:46px;margin:0 auto 14px}
+.certificate h3{font-family:Amiri,serif;font-size:34px;color:var(--teal)}
+.certificate .cert-name{font-family:Amiri,serif;font-size:32px;color:var(--coral);margin:12px 0}
+.certificate .cert-stage{font-size:21px;font-weight:700;color:var(--teal)}
+.certificate .cert-sign{margin-top:26px;color:var(--muted)}
+.certificate .cert-sign b{display:block;color:var(--teal);font-size:19px}
+body.printing-cert .topbar,body.printing-cert .dash-head,body.printing-cert .stats,
+body.printing-cert .alerts,body.printing-cert .tabs,body.printing-cert .panel{display:none!important}
+body.printing-cert #view-dashboard{display:block!important}
+body.printing-cert .cert-wrap{display:block!important}
+@media print{.cert-actions{display:none!important}.certificate{box-shadow:none}}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   inset-inline:0;margin:0 auto;width:fit-content;max-width:min(92vw,520px);z-index:100;
@@ -512,6 +536,7 @@ input[type=file]{padding:12px;background:#fff}
         <p class="who" id="dash-who"></p>
       </div>
       <div class="spacer">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-export">تنزيل نسخة احتياطية CSV</button>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">تحديث البيانات</button>
         <button type="button" class="btn btn-danger btn-sm" id="btn-signout">تسجيل خروج</button>
       </div>
@@ -523,6 +548,8 @@ input[type=file]{padding:12px;background:#fff}
       <div class="stat"><b id="stat-apps">٠</b><span>طلب تسجيل جديد</span></div>
       <div class="stat"><b id="stat-unpaid">٠</b><span>اشتراك مستحق</span></div>
     </div>
+
+    <div class="alerts no-print" id="dash-alerts" aria-live="polite"></div>
 
     <nav class="tabs no-print" aria-label="أقسام الداشبورد">
       <button type="button" data-tab="apps" class="on">طلبات التسجيل</button>
@@ -539,6 +566,7 @@ input[type=file]{padding:12px;background:#fff}
     <section class="panel" data-panel="apps">
       <h3>طلبات التسجيل</h3>
       <div id="apps-list"></div>
+      <datalist id="placement-levels"></datalist>
     </section>
 
     <!-- طلابي -->
@@ -606,6 +634,18 @@ input[type=file]{padding:12px;background:#fff}
             <select id="ls-subject"><option value="arabic">عربي</option><option value="math">حساب</option></select></div>
           <div class="field"><label for="ls-attended">الحضور</label>
             <select id="ls-attended"><option value="true">حضر</option><option value="false">غاب</option></select></div>
+          <div class="field"><label for="ls-homework-status">الواجب السابق اتعمل؟</label>
+            <select id="ls-homework-status">
+              <option value="done">اتعمل كامل</option>
+              <option value="partial">اتعمل جزئي</option>
+              <option value="not_done">ما اتعملش</option>
+              <option value="none" selected>مفيش واجب سابق</option>
+            </select></div>
+          <div class="field hidden" id="ls-counts-wrap"><label for="ls-counts">الغياب ده يخصم من الاشتراك؟</label>
+            <select id="ls-counts">
+              <option value="false" selected>لا، ما يخصمش</option>
+              <option value="true">أيوه، يخصم حصة</option>
+            </select></div>
         </div>
         <div class="field"><label for="ls-taught">أخد إيه النهاردة؟</label>
           <textarea id="ls-taught" placeholder="مثال: حرف الباء بالفتحة، قرأ كلمات: باب، بطّة، كتاب"></textarea></div>
@@ -663,6 +703,13 @@ input[type=file]{padding:12px;background:#fff}
         <span>دوسي على المهارة عشان تنقليها للمرحلة اللي بعدها، وبتتحفظ على طول.</span>
       </p>
       <div id="progress-map"></div>
+      <div class="cert-wrap hidden" id="certificate-wrap">
+        <div id="certificate-output"></div>
+        <div class="form-actions cert-actions">
+          <button type="button" class="btn btn-coral" id="cert-print">طباعة الشهادة</button>
+          <button type="button" class="btn btn-ghost" id="cert-close">إغلاق الشهادة</button>
+        </div>
+      </div>
     </section>
 
 
@@ -670,6 +717,11 @@ input[type=file]{padding:12px;background:#fff}
     <section class="panel hidden" data-panel="materials">
       <h3>المنهج والماتيريال</h3>
       <p class="meta" style="color:var(--muted);margin-bottom:14px">اختاري تشتغلي منين: ماتيريالك المبرندة باسمك، أو منهج نور البيان بترتيب مراحله وماتيريالك الأصلية لكل مرحلة. الاتنين خاصين بدخولك، وكل ماتيريال قابلة للتعيين والإرسال لكل طالب.</p>
+      <div class="mat-search">
+        <label for="mat-search">ابحثي في الماتيريال بالاسم أو المهارة</label>
+        <input type="text" id="mat-search" autocomplete="off"
+          placeholder="مثال: مدود، إملاء، العدد ٥، واجب البطل">
+      </div>
       <div class="track-pick" role="tablist" aria-label="اختيار مسار التدريس">
         <button type="button" class="track-card on" id="track-kholoud">
           <span class="t-icon" aria-hidden="true">خ</span>
@@ -891,6 +943,46 @@ function dbError(error, fallback){
 }
 function starsText(n){ n = Math.max(0, Math.min(5, Number(n) || 0));
   return "★★★★★".slice(0,n) + "☆☆☆☆☆".slice(0,5-n); }
+const HOMEWORK_STATUS = { done: "الواجب السابق اتعمل كامل", partial: "الواجب السابق اتعمل جزئي",
+  not_done: "الواجب السابق ما اتعملش", none: "مفيش واجب سابق" };
+function isMissingColumn(error){
+  const m = String((error && (error.message || error.details || error.hint)) || "");
+  return /PGRST204|column .* does not exist|could not find .* column|schema cache/i.test(m) ||
+    (error && error.code === "PGRST204");
+}
+async function insertWithFallback(table, row, optionalKeys){
+  let res = await sb.from(table).insert(row);
+  if(res.error && isMissingColumn(res.error)){
+    const clean = Object.assign({}, row);
+    (optionalKeys || []).forEach(k => delete clean[k]);
+    res = await sb.from(table).insert(clean);
+    if(!res.error) toast("اتحفظت البيانات الأساسية. شغّلي ملف supabase-additions.sql عشان الحقول الجديدة تتحفظ كمان.", true);
+  }
+  return res;
+}
+async function updateWithFallback(table, row, id, optionalKeys){
+  let res = await sb.from(table).update(row).eq("id", id);
+  if(res.error && isMissingColumn(res.error)){
+    const clean = Object.assign({}, row);
+    (optionalKeys || []).forEach(k => delete clean[k]);
+    if(!Object.keys(clean).length)
+      return { error: { message: "الحقول الجديدة لسه ما اتضافتش في قاعدة البيانات. شغّلي ملف supabase-additions.sql مرة واحدة." } };
+    res = await sb.from(table).update(clean).eq("id", id);
+    if(!res.error) toast("اتحفظت البيانات الأساسية. شغّلي ملف supabase-additions.sql عشان الحقول الجديدة تتحفظ كمان.", true);
+  }
+  return res;
+}
+function normSearch(v){
+  return String(v || "").toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[إأآا]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+}
+function matchesSearch(text){
+  const q = normSearch((document.querySelector("#mat-search") || {}).value);
+  if(!q) return true;
+  return normSearch(text).indexOf(q) !== -1;
+}
 
 /* ---------- التنقل بين الواجهات ---------- */
 const VIEWS = ["public","login","dashboard","parent"];
@@ -1026,7 +1118,7 @@ function studentById(id){ return DB.students.find(s => s.id === id) || {}; }
 function activeStudents(){ return DB.students.filter(s => s.active !== false); }
 
 function renderAll(){
-  renderStats(); renderApps(); renderStudents(); renderToday();
+  renderStats(); renderAlerts(); renderApps(); renderStudents(); renderToday();
   renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor();
 }
 function renderStats(){
@@ -1037,6 +1129,92 @@ function renderStats(){
   $("#stat-apps").textContent = arNum(DB.applications.filter(a => a.status === "new").length);
   $("#stat-unpaid").textContent = arNum(DB.subscriptions.filter(s => !s.paid).length);
 }
+
+/* ---------- تنبيهات الداشبورد وتصدير البيانات ---------- */
+function latestSubByStudent(){
+  const map = {};
+  DB.subscriptions.forEach(sub => {
+    const cur = map[sub.student_id];
+    if(!cur || String(sub.start_date || "") > String(cur.start_date || "")) map[sub.student_id] = sub;
+  });
+  return Object.values(map);
+}
+function renderAlerts(){
+  const box = $("#dash-alerts"); if(!box) return;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const today = new Date().getDay();
+  const alerts = [];
+  const newApps = DB.applications.filter(a => a.status === "new");
+  if(newApps.length) alerts.push({ cls: "", tab: "apps", btn: "مراجعة الطلبات",
+    text: "<b>طلبات تسجيل جديدة:</b> " + arNum(newApps.length) + " طلب مستني قرارك (" +
+      esc(newApps.slice(0, 3).map(a => a.child_name).join("، ")) + (newApps.length > 3 ? "…" : "") + ")" });
+  const todaySlots = DB.schedule_slots.filter(s => s.weekday === today &&
+    studentById(s.student_id).active !== false);
+  const pendingToday = todaySlots.filter(slot => !DB.lessons.some(l =>
+    l.student_id === slot.student_id && l.lesson_date === todayIso));
+  if(todaySlots.length) alerts.push({ cls: pendingToday.length ? "" : "ok", tab: "today", btn: "حصص النهاردة",
+    text: "<b>حصص النهاردة:</b> " + arNum(todaySlots.length) + " حصة" +
+      (pendingToday.length ? "، لسه " + arNum(pendingToday.length) + " ما اتسجلتش (" +
+        esc(pendingToday.slice(0, 3).map(x => studentById(x.student_id).name || "").join("، ")) + ")"
+        : "، وكلها اتسجلت ✓") });
+  latestSubByStudent().forEach(sub => {
+    const s = studentById(sub.student_id);
+    if(!s.id || s.active === false) return;
+    const used = consumedSessions(sub), total = sub.sessions_total || 0;
+    const left = total - used;
+    if(!sub.paid && sub.start_date && sub.start_date <= todayIso)
+      alerts.push({ cls: "danger", tab: "subs", btn: "الاشتراكات",
+        text: "<b>اشتراك مستحق:</b> " + esc(s.name) + " — " + arNum(sub.amount) +
+          " جنيه من " + esc(fmtDate(sub.start_date)) });
+    if(total && left <= 2)
+      alerts.push({ cls: left <= 0 ? "danger" : "", tab: "subs", btn: "الاشتراكات",
+        text: "<b>اشتراك قرب يخلص:</b> " + esc(s.name) + " — " +
+          (left <= 0 ? "حصصه خلصت ووقت التجديد" : "فاضل " + arNum(left) + " حصة بس") +
+          " (" + arNum(used) + " من " + arNum(total) + ")" });
+  });
+  box.innerHTML = alerts.length ? alerts.map(a =>
+    '<div class="alert ' + a.cls + '"><span>' + a.text + '</span>' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-alert-tab="' + a.tab + '">' + a.btn + "</button></div>"
+  ).join("") : '<div class="alert ok"><span><b>كله تمام يا أستاذة خلود ✓</b> مفيش تنبيهات مستعجلة دلوقتي.</span></div>';
+}
+$("#dash-alerts").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-alert-tab]"); if(b) goTab(b.dataset.alertTab);
+});
+function csvCell(v){
+  const t = String(v == null ? "" : v);
+  return '"' + t.replace(/"/g, '""') + '"';
+}
+function csvSection(title, headers, rows){
+  return [csvCell(title), headers.map(csvCell).join(",")]
+    .concat(rows.map(r => r.map(csvCell).join(","))).join("\r\n");
+}
+$("#btn-export").addEventListener("click", () => {
+  const nameOf = id => (studentById(id).name || "");
+  const parts = [
+    csvSection("الطلاب", ["الاسم","السن","ولي الأمر","واتساب ولي الأمر","الطريقة","رابط Meet","نشط","عدد الغياب"],
+      DB.students.map(s => [s.name, s.age, s.parent_name, s.parent_whatsapp, MODE_LABEL[s.mode] || s.mode,
+        s.meet_link, s.active === false ? "موقوف" : "نشط",
+        DB.lessons.filter(l => l.student_id === s.id && !l.attended).length])),
+    csvSection("الحصص", ["الطالب","التاريخ","المادة","الحضور","يخصم من الاشتراك","أخد إيه","واجب البطل","الواجب السابق","النجوم","ملحوظة داخلية"],
+      DB.lessons.map(l => [nameOf(l.student_id), l.lesson_date, l.subject === "math" ? "حساب" : "عربي",
+        l.attended ? "حضر" : "غاب", (l.attended || l.counts_as_session) ? "أيوه" : "لا",
+        l.taught, l.homework, HOMEWORK_STATUS[l.homework_status] || "", l.stars, l.note])),
+    csvSection("الاشتراكات", ["الطالب","القيمة بالجنيه","عدد الحصص","المستهلك","تاريخ البداية","مدفوع","تاريخ الدفع"],
+      DB.subscriptions.map(sub => [nameOf(sub.student_id), sub.amount, sub.sessions_total,
+        consumedSessions(sub), sub.start_date, sub.paid ? "أيوه" : "لا", sub.paid_at])),
+    csvSection("طلبات التسجيل", ["الطفل","السن","ولي الأمر","الواتساب","الطلب","الحالة","موعد الاختبار","نتيجة الاختبار","المستوى المقترح","القرار"],
+      DB.applications.map(a => [a.child_name, a.child_age, a.parent_name, a.parent_whatsapp,
+        MODE_LABEL[a.mode] || a.mode, STATUS_LABEL[a.status] || a.status, a.placement_test_at,
+        a.placement_result, a.placement_level, MODE_LABEL[a.decided_mode] || a.decided_mode]))
+  ];
+  const blob = new Blob(["\ufeff" + parts.join("\r\n\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "kholoud-backup-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("اتنزّلت نسختك الاحتياطية CSV: طلاب وحصص واشتراكات وطلبات تسجيل.");
+});
 
 /* ---------- التبويبات ---------- */
 $$(".tabs button").forEach(btn => btn.addEventListener("click", () => {
@@ -1053,6 +1231,9 @@ function emptyState(title, text){
   return '<div class="empty"><div class="big">خ</div><b>' + esc(title) + "</b><p>" + esc(text) + "</p></div>";
 }
 function renderApps(){
+  const dl = $("#placement-levels");
+  if(dl) dl.innerHTML = CURRICULUM.arabic.concat(CURRICULUM.math)
+    .map(st => '<option value="' + esc(st.stage) + '"></option>').join("");
   const box = $("#apps-list");
   if(!DB.applications.length){
     box.innerHTML = emptyState("لسه مفيش طلبات تسجيل",
@@ -1064,6 +1245,19 @@ function renderApps(){
     const decided = a.decided_mode ? ' <span class="badge b-mode">' + esc(MODE_LABEL[a.decided_mode] || a.decided_mode) + "</span>" : "";
     const test = a.placement_test_at
       ? '<p class="meta">اختبار تحديد المستوى: <b>' + esc(fmtDateTime(a.placement_test_at)) + "</b></p>" : "";
+    const placement = (a.placement_result || a.placement_level)
+      ? '<p class="meta">نتيجة اختبار تحديد المستوى: <b>' + esc(a.placement_result || "—") + "</b>" +
+        (a.placement_level ? " · المستوى المقترح: <b>" + esc(a.placement_level) + "</b>" : "") + "</p>" : "";
+    const placementForm = a.status !== "rejected" ?
+      '<div class="row-actions">' +
+        '<div class="grow"><label>نتيجة اختبار تحديد المستوى</label>' +
+          '<input type="text" id="placement-result-' + a.id + '" value="' + esc(a.placement_result || "") +
+          '" placeholder="مثال: يعرف الحروف، بيتلخبط في المتشابهات"></div>' +
+        '<div class="grow"><label>المستوى المقترح</label>' +
+          '<input type="text" id="placement-level-' + a.id + '" list="placement-levels" value="' +
+          esc(a.placement_level || "") + '" placeholder="مثال: الحركات القصيرة"></div>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="placement" data-id="' + a.id + '">حفظ نتيجة الاختبار</button>' +
+      "</div>" : "";
     const actions = a.status === "new" ?
       '<div class="row-actions">' +
         '<div class="grow"><label>موعد اختبار تحديد المستوى</label>' +
@@ -1089,7 +1283,7 @@ function renderApps(){
       " · ولي الأمر: " + esc(a.parent_name || "—") +
       ' · واتساب: <bdi>' + esc(a.parent_whatsapp || "—") + "</bdi>" +
       " · وصل: " + esc(fmtDate(a.created_at)) + "</p>" +
-      (a.note ? '<p class="meta">ملحوظة: ' + esc(a.note) + "</p>" : "") + test + actions + "</article>";
+      (a.note ? '<p class="meta">ملحوظة: ' + esc(a.note) + "</p>" : "") + test + placement + placementForm + actions + "</article>";
   }).join("");
 }
 $("#apps-list").addEventListener("click", async (e) => {
@@ -1105,6 +1299,17 @@ $("#apps-list").addEventListener("click", async (e) => {
         .update({ placement_test_at: new Date(val).toISOString() }).eq("id", id);
       if(error) throw error;
       toast("اتحفظ موعد اختبار تحديد المستوى لـ " + app.child_name);
+    }
+    if(btn.dataset.act === "placement"){
+      const row = {
+        placement_result: document.getElementById("placement-result-" + id).value.trim() || null,
+        placement_level: document.getElementById("placement-level-" + id).value.trim() || null,
+        placement_done_at: new Date().toISOString()
+      };
+      const { error } = await updateWithFallback("applications", row, id,
+        ["placement_result", "placement_level", "placement_done_at"]);
+      if(error) throw error;
+      toast("اتحفظت نتيجة اختبار " + app.child_name + (row.placement_level ? " — يبدأ من: " + row.placement_level : ""));
     }
     if(btn.dataset.act === "reject"){
       const { error } = await sb.from("applications").update({ status: "rejected" }).eq("id", id);
@@ -1139,6 +1344,27 @@ function parentCodeOf(studentId){
   const row = DB.parent_access.find(p => p.student_id === studentId);
   return row ? row.access_code : null;
 }
+function weeklySummaryLink(s){
+  const since = new Date(); since.setDate(since.getDate() - 6);
+  const sinceIso = since.toISOString().slice(0, 10);
+  const week = DB.lessons.filter(l => l.student_id === s.id && l.lesson_date >= sinceIso)
+    .sort((a, b) => String(a.lesson_date).localeCompare(String(b.lesson_date)));
+  const doneCount = track => DB.skill_states.filter(x => x.student_id === s.id &&
+    x.track === track && x.state === "done").length;
+  const totalCount = track => CURRICULUM[track].reduce((n, st) => n + st.skills.length, 0);
+  const lines = ["السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير.",
+    "ملخص أسبوع " + s.name + ":"];
+  if(week.length) week.forEach(l => lines.push("• " + fmtDate(l.lesson_date) + " (" +
+    (l.subject === "math" ? "حساب" : "عربي") + "): " +
+    (l.attended ? (l.taught || "حصة تأسيس") : "غاب عن الحصة") +
+    (l.homework ? " | واجب البطل: " + l.homework : "") +
+    (l.homework_status && l.homework_status !== "none" ? " | " + HOMEWORK_STATUS[l.homework_status] : "")));
+  else lines.push("• لسه مفيش حصص متسجلة الأسبوع ده.");
+  lines.push("التقدم في المنهج: عربي " + arNum(doneCount("arabic")) + " من " + arNum(totalCount("arabic")) +
+    " مهارة، حساب " + arNum(doneCount("math")) + " من " + arNum(totalCount("math")) + " مهارة.");
+  lines.push("شكرًا لمتابعتكم وثقتكم.");
+  return waLink(s.parent_whatsapp, lines.join("\n"));
+}
 function renderStudents(){
   const box = $("#students-list");
   if(!DB.students.length){
@@ -1153,6 +1379,10 @@ function renderStudents(){
     const codeHtml = code
       ? '<span class="code-chip">كود ولي الأمر: <bdi>' + esc(code) + "</bdi></span>"
       : '<button type="button" class="btn btn-ghost btn-sm" data-st-act="code" data-id="' + s.id + '">إنشاء كود ولي الأمر</button>';
+    const myLessons = DB.lessons.filter(l => l.student_id === s.id);
+    const absences = myLessons.filter(l => !l.attended);
+    const lastHw = myLessons.find(l => l.homework_status && l.homework_status !== "none");
+    const weekly = weeklySummaryLink(s);
     return '<article class="card"><div class="card-head"><b>' + esc(s.name) + "</b>" +
       '<span class="badge b-mode">' + esc(MODE_LABEL[s.mode] || s.mode || "—") + "</span>" +
       (s.active === false ? '<span class="badge b-off">موقوف</span>' : '<span class="badge b-ok">نشط</span>') + "</div>" +
@@ -1160,10 +1390,14 @@ function renderStudents(){
       "ولي الأمر: " + esc(s.parent_name || "—") +
       ' · واتساب: <bdi>' + esc(s.parent_whatsapp || "—") + "</bdi></p>" +
       (slots ? '<p class="meta">المواعيد: ' + esc(slots) + "</p>" : '<p class="meta">لسه مفيش مواعيد أسبوعية متسجلة.</p>') +
+      '<p class="meta">الغياب: <b>' + arNum(absences.length) + "</b>" +
+      (absences.length ? " (منهم " + arNum(absences.filter(l => l.counts_as_session).length) + " اتخصم من الاشتراك)" : "") +
+      (lastHw ? " · آخر متابعة واجب: <b>" + esc(HOMEWORK_STATUS[lastHw.homework_status] || "") + "</b>" : "") + "</p>" +
       '<div class="row-actions">' + codeHtml +
       (s.meet_link ? '<a class="btn btn-teal btn-sm" target="_blank" rel="noopener" href="' + esc(s.meet_link) + '">دخول Google Meet</a>' : "") +
       '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
         esc(waLink(s.parent_whatsapp, "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير بخصوص " + s.name)) + '">واتساب</a>' +
+      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + esc(weekly) + '">ملخص أسبوعي لولي الأمر</a>' +
       '<button type="button" class="btn btn-ghost btn-sm" data-st-act="edit" data-id="' + s.id + '">تعديل</button>' +
       '<button type="button" class="btn btn-danger btn-sm" data-st-act="toggle" data-id="' + s.id + '">' +
         (s.active === false ? "إعادة تفعيل" : "إيقاف") + "</button>" +
@@ -1290,8 +1524,10 @@ function renderToday(){
       (s.meet_link ? '<a class="btn btn-teal btn-sm" target="_blank" rel="noopener" href="' + esc(s.meet_link) + '">دخول Google Meet</a>' : "") +
       '<button type="button" class="btn btn-coral btn-sm" data-today-lesson="' + s.id + '">تسجيل الحصة</button>' +
       '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
-        esc(waLink(s.parent_whatsapp, "السلام عليكم، تذكير بحصة " + s.name + " النهاردة الساعة " + fmtTime(slot.start_time) + " مع الأستاذة خلود أبو الخير.")) +
-        '">تذكير واتساب</a>' +
+        esc(waLink(s.parent_whatsapp, "السلام عليكم، تذكير بحصة " + s.name + " النهاردة الساعة " +
+          fmtTime(slot.start_time) + " مع الأستاذة خلود أبو الخير." +
+          (s.meet_link ? "\nرابط Google Meet:\n" + s.meet_link : ""))) +
+        '">تذكير حصة واتساب</a>' +
       "</div></article>";
   }).join("");
 }
@@ -1316,6 +1552,9 @@ $("#ls-stars").addEventListener("click", (e) => {
   lessonStars = parseInt(b.dataset.star, 10); renderStarsPick();
 });
 renderStarsPick();
+$("#ls-attended").addEventListener("change", (e) => {
+  $("#ls-counts-wrap").classList.toggle("hidden", e.target.value !== "false");
+});
 
 function fillStudentSelects(){
   const opts = activeStudents().map(s =>
@@ -1339,12 +1578,16 @@ $("#lesson-form").addEventListener("submit", async (e) => {
     taught: $("#ls-taught").value.trim() || null,
     homework: $("#ls-homework").value.trim() || null,
     stars: lessonStars,
-    note: $("#ls-note").value.trim() || null
+    note: $("#ls-note").value.trim() || null,
+    homework_status: $("#ls-homework-status").value,
+    counts_as_session: $("#ls-attended").value === "true" ? true : $("#ls-counts").value === "true"
   };
-  const { error } = await sb.from("lessons").insert(row);
+  const { error } = await insertWithFallback("lessons", row, ["homework_status", "counts_as_session"]);
   if(error){ toast(dbError(error), true); return; }
   toast("اتسجلت الحصة. ولي الأمر يقدر يشوفها دلوقتي بكود الطالب.");
   $("#ls-taught").value = ""; $("#ls-homework").value = ""; $("#ls-note").value = "";
+  $("#ls-homework-status").value = "none"; $("#ls-attended").value = "true";
+  $("#ls-counts").value = "false"; $("#ls-counts-wrap").classList.add("hidden");
   await loadAll();
 });
 function renderLessons(){
@@ -1357,18 +1600,22 @@ function renderLessons(){
     const s = studentById(l.student_id);
     return '<article class="card"><div class="card-head"><b>' + esc(s.name || "طالب") + "</b>" +
       '<span class="badge b-mode">' + (l.subject === "math" ? "حساب" : "عربي") + "</span>" +
-      (l.attended ? '<span class="badge b-ok">حضر</span>' : '<span class="badge b-no">غاب</span>') +
+      (l.attended ? '<span class="badge b-ok">حضر</span>'
+        : '<span class="badge b-no">غاب — ' + (l.counts_as_session ? "اتخصم من الاشتراك" : "ما اتخصمش") + "</span>") +
       '<span style="color:var(--amber);letter-spacing:2px">' + starsText(l.stars) + "</span></div>" +
       '<p class="meta">' + esc(fmtDate(l.lesson_date)) + "</p>" +
       (l.taught ? "<p>أخد: " + esc(l.taught) + "</p>" : "") +
       (l.homework ? '<p class="meta">واجب البطل: ' + esc(l.homework) + "</p>" : "") +
+      (l.homework_status && l.homework_status !== "none"
+        ? '<p class="meta">' + esc(HOMEWORK_STATUS[l.homework_status]) + "</p>" : "") +
       "</article>";
   }).join("");
 }
 
 /* ---------- الاشتراكات ---------- */
 function consumedSessions(sub){
-  return DB.lessons.filter(l => l.student_id === sub.student_id && l.attended &&
+  return DB.lessons.filter(l => l.student_id === sub.student_id &&
+    (l.attended || l.counts_as_session === true) &&
     (!sub.start_date || l.lesson_date >= sub.start_date)).length;
 }
 function renderSubs(){
@@ -1451,15 +1698,20 @@ function renderProgress(){
     return;
   }
   const mark = { todo: "○", learning: "◐", done: "✓" };
-  box.innerHTML = CURRICULUM[progressTrack].map((s, i) =>
-    '<div class="skill-stage"><h4>' + arNum(i + 1) + ". " + esc(s.stage) + "</h4>" +
+  box.innerHTML = CURRICULUM[progressTrack].map((s, i) => {
+    const complete = s.skills.every(skill =>
+      skillState(studentId, progressTrack, s.stage, skill) === "done");
+    return '<div class="skill-stage"><h4>' + arNum(i + 1) + ". " + esc(s.stage) +
+    (complete ? ' <span class="badge b-ok">المرحلة اكتملت ✓</span>' : "") + "</h4>" +
     '<div class="skills">' + s.skills.map(skill => {
       const st = skillState(studentId, progressTrack, s.stage, skill);
       return '<button type="button" class="skill ' + st + '" data-skill="' + esc(skill) +
         '" data-stage="' + esc(s.stage) + '" data-state="' + st + '">' +
         mark[st] + " " + esc(skill) + "</button>";
-    }).join("") + "</div></div>"
-  ).join("");
+    }).join("") + "</div>" +
+    (complete ? '<div class="row-actions" style="margin-top:10px"><button type="button" class="btn btn-coral btn-sm" data-cert-stage="' +
+      esc(s.stage) + '">شهادة انتقال مستوى</button></div>' : "") + "</div>";
+  }).join("");
 }
 $("#progress-map").addEventListener("click", async (e) => {
   const btn = e.target.closest("[data-skill]"); if(!btn) return;
@@ -1480,6 +1732,33 @@ $("#progress-map").addEventListener("click", async (e) => {
   if(next === "done") toast("أتقنها! " + row.skill + " ✓");
 });
 
+
+$("#progress-map").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-cert-stage]"); if(!btn) return;
+  const student = studentById($("#pg-student").value);
+  const stage = CURRICULUM[progressTrack].find(st => st.stage === btn.dataset.certStage);
+  if(!student.id || !stage) return;
+  $("#certificate-output").innerHTML =
+    '<div class="certificate"><span class="mono" aria-hidden="true">خ</span>' +
+    "<h3>شهادة انتقال مستوى</h3>" +
+    "<p>تشهد الأستاذة خلود أبو الخير بأن البطل</p>" +
+    '<div class="cert-name">' + esc(student.name) + "</div>" +
+    "<p>أتقن مرحلة</p>" +
+    '<div class="cert-stage">«' + esc(stage.stage) + "» — " +
+      (progressTrack === "math" ? "الحساب" : "اللغة العربية") + "</div>" +
+    "<p>وعلامة إتقانه: " + esc(stage.mastery) + "</p>" +
+    "<p>«الصوت قبل الشكل… والكمية قبل الرمز»</p>" +
+    '<div class="cert-sign">التاريخ: ' + esc(fmtDate(new Date().toISOString())) +
+    "<b>الأستاذة خلود أبو الخير</b>تأسيس لغة عربية وحساب</div></div>";
+  $("#certificate-wrap").classList.remove("hidden");
+  $("#certificate-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("#cert-print").addEventListener("click", () => {
+  document.body.classList.add("printing-cert");
+  window.print();
+  setTimeout(() => document.body.classList.remove("printing-cert"), 600);
+});
+$("#cert-close").addEventListener("click", () => $("#certificate-wrap").classList.add("hidden"));
 
 /* ---------- المنهج والماتيريال ---------- */
 const KIND_LABEL = { lesson: "درس", worksheet: "ورقة عمل", homework: "واجب", assessment: "تقييم",
@@ -1520,12 +1799,15 @@ const READY_MATERIALS = [
 ];
 let matTrack = "arabic";
 function renderMatCurriculum(){
-  $("#mat-curriculum").innerHTML = CURRICULUM[matTrack].map((st, i) =>
-    '<article class="stage"><span class="step">' + arNum(i + 1) + "</span>" +
+  const stages = CURRICULUM[matTrack].filter(st => matchesSearch(
+    st.stage + " " + st.desc + " " + st.mastery + " " + st.skills.join(" ")));
+  $("#mat-curriculum").innerHTML = stages.length ? stages.map((st) => {
+    const i = CURRICULUM[matTrack].indexOf(st);
+    return '<article class="stage"><span class="step">' + arNum(i + 1) + "</span>" +
     "<h3>" + esc(st.stage) + "</h3><p>" + esc(st.desc) + "</p>" +
     '<div class="mastery"><b>علامة الإتقان:</b> ' + esc(st.mastery) + "</div>" +
-    '<p class="meta" style="margin-top:8px;color:var(--muted)">المهارات: ' + esc(st.skills.join(" · ")) + "</p></article>"
-  ).join("");
+    '<p class="meta" style="margin-top:8px;color:var(--muted)">المهارات: ' + esc(st.skills.join(" · ")) + "</p></article>";
+  }).join("") : emptyState("مفيش نتائج في المنهج", "جرّبي كلمة تانية، أو امسحي البحث عشان تشوفي كل المراحل.");
   $("#mat-track-arabic").classList.toggle("on", matTrack === "arabic");
   $("#mat-track-math").classList.toggle("on", matTrack === "math");
 }
@@ -1568,15 +1850,17 @@ function renderReadyMaterials(){
   const box = $("#ready-materials-list");
   if(!box) return;
   const opts = materialStudentOpts();
+  const found = READY_MATERIALS.filter(m => matchesSearch(
+    m.title + " " + m.stage + " " + (KIND_LABEL[m.kind] || "") + " " + (SUBJECT_LABEL[m.subject] || "")));
   const groups = [
-    ["عربي — ما بعد الحروف والدروس", READY_MATERIALS.filter(m => m.subject === "arabic")],
-    ["حساب", READY_MATERIALS.filter(m => m.subject === "math")],
-    ["عام — بطاقات وتقارير وشهادات", READY_MATERIALS.filter(m => m.subject === "both")]
+    ["عربي — ما بعد الحروف والدروس", found.filter(m => m.subject === "arabic")],
+    ["حساب", found.filter(m => m.subject === "math")],
+    ["عام — بطاقات وتقارير وشهادات", found.filter(m => m.subject === "both")]
   ];
-  box.innerHTML = groups.filter(g => g[1].length).map(g =>
+  box.innerHTML = found.length ? groups.filter(g => g[1].length).map(g =>
     '<h4 style="margin-top:18px">' + esc(g[0]) + '</h4><div class="mat-grid">' +
     g[1].map(m => materialCard(m, opts, false)).join("") + "</div>"
-  ).join("");
+  ).join("") : emptyState("مفيش ماتيريال مطابقة", "جرّبي اسم أو مهارة تانية، أو امسحي البحث.");
 }
 
 
@@ -1603,15 +1887,19 @@ function renderNoor(){
   const box = $("#noor-stages");
   if(!box) return;
   const opts = materialStudentOpts();
-  box.innerHTML = NOOR_STAGES.map((st, i) => {
-    const mats = st.ids.map(id => READY_MATERIALS.find(m => m.id === id)).filter(Boolean);
+  const stages = NOOR_STAGES.filter(st => matchesSearch(st.stage + " " + st.desc + " " +
+    st.ids.map(id => { const m = READY_MATERIALS.find(x => x.id === id); return m ? m.title + " " + m.stage : ""; }).join(" ")));
+  box.innerHTML = stages.length ? stages.map((st) => {
+    const i = NOOR_STAGES.indexOf(st);
+    const mats = st.ids.map(id => READY_MATERIALS.find(m => m.id === id)).filter(Boolean)
+      .filter(m => matchesSearch(m.title + " " + m.stage + " " + st.stage) || matchesSearch(st.stage));
     return '<article class="stage"><span class="step">' + arNum(i + 1) + "</span>" +
       "<h3>" + esc(st.stage) + "</h3><p>" + esc(st.desc) + "</p>" +
       (mats.length
         ? '<div class="mat-grid" style="margin-top:14px">' + mats.map(m => materialCard(m, opts, false)).join("") + "</div>"
         : '<p class="meta" style="margin-top:10px;color:var(--muted)">أوراق تتبّع الحروف للمرحلة دي بتتعمل من مولّد أوراق العمل، أو ارفعي درسك من مكتبة ملفاتك.</p>') +
       "</article>";
-  }).join("");
+  }).join("") : emptyState("مفيش نتائج في مسار نور البيان", "جرّبي كلمة تانية، أو امسحي البحث عشان تشوفي كل المراحل.");
 }
 function showTrack(name){
   $("#kholoud-track").classList.toggle("hidden", name !== "kholoud");
@@ -1630,6 +1918,12 @@ function renderMaterials(){
       "جدول الماتيريال لسه ما اتشغّلش في قاعدة البيانات. شغّلي ملف supabase-materials.sql مرة واحدة وهتظهر مكتبتك هنا.");
     return;
   }
+  const foundMaterials = DB.materials.filter(m => matchesSearch(
+    m.title + " " + (m.stage || "") + " " + (KIND_LABEL[m.kind] || "") + " " + (SUBJECT_LABEL[m.subject] || "")));
+  if(DB.materials.length && !foundMaterials.length){
+    box.innerHTML = emptyState("مفيش ملفات مطابقة في مكتبتك", "جرّبي اسم أو مهارة تانية، أو امسحي البحث.");
+    return;
+  }
   if(!DB.materials.length){
     box.innerHTML = emptyState("لسه مفيش ماتيريال في مكتبتك",
       "ارفعي أول ملف PDF أو صورة من النموذج اللي فوق، وهيظهر هنا جاهز للإرسال والتعيين لطلابك.");
@@ -1638,7 +1932,7 @@ function renderMaterials(){
   const studentOpts = activeStudents().length
     ? activeStudents().map(st => '<option value="' + st.id + '">' + esc(st.name) + "</option>").join("")
     : '<option value="">— لسه مفيش طلاب —</option>';
-  box.innerHTML = '<div class="mat-grid">' + DB.materials.map(m =>
+  box.innerHTML = '<div class="mat-grid">' + foundMaterials.map(m =>
     '<article class="mat-card"><b>' + esc(m.title) + "</b>" +
     '<div class="badges"><span class="badge b-mode">' + esc(SUBJECT_LABEL[m.subject] || "عربي") + "</span>" +
     '<span class="badge b-new">' + esc(KIND_LABEL[m.kind] || m.kind || "ماتيريال") + "</span></div>" +
@@ -1753,6 +2047,9 @@ $("#ready-materials-list").addEventListener("click", materialAction);
 $("#noor-stages").addEventListener("click", materialAction);
 renderReadyMaterials();
 renderNoor();
+$("#mat-search").addEventListener("input", () => {
+  renderMatCurriculum(); renderReadyMaterials(); renderNoor(); renderMaterials();
+});
 
 /* ---------- أوراق العمل ---------- */
 const WS_LABELS = { letter: "الحرف", number: "الرقم", words: "الكلمات (افصلي بينها بمسافة)" };
@@ -1828,7 +2125,10 @@ $("#parent-form").addEventListener("submit", async (e) => {
     '<div class="today-card"><h3>' + esc(summary.student_name) + " أخد إيه في آخر حصة؟</h3>" +
     '<p class="meta" style="color:#cfe3de">' + esc(fmtDate(last.date)) + " · " +
       (last.subject === "math" ? "حساب" : "عربي") + "</p>" +
-    '<p class="taught">' + esc(last.taught || "حصة تأسيس مع الأستاذة خلود") + "</p>" +
+    '<p class="taught">' + esc(last.attended === false ? "غاب عن الحصة دي، وهنعوّضها إن شاء الله." :
+      (last.taught || "حصة تأسيس مع الأستاذة خلود")) + "</p>" +
+    (last.homework_status && last.homework_status !== "none"
+      ? '<div class="hw"><b>متابعة الواجب:</b> ' + esc(HOMEWORK_STATUS[last.homework_status] || "") + "</div>" : "") +
     (last.homework ? '<div class="hw"><b>واجب البطل:</b> ' + esc(last.homework) + "</div>" : "") +
     '<div class="stars">' + starsText(last.stars) + "</div></div>"
     : '<div class="today-card"><h3>أهلًا بـ ' + esc(summary.student_name) + "</h3>" +
