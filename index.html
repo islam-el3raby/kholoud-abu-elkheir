@@ -4,977 +4,1479 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="description" content="منصة الأستاذة خلود أبو الخير — تأسيس عربي وحساب لمرحلة KG، دروس فردية أونلاين وأوفلاين">
 <link rel="icon" href="data:,">
-<title>مع الأستاذة خلود أبو الخير — تأسيس لغة عربية وحساب</title>
-<meta name="description" content="تأسيس لغة عربية وحساب لأطفال KG من الصفر، دروس فردية أونلاين وأوفلاين مع الأستاذة خلود أبو الخير.">
+<title>الأستاذة خلود أبو الخير — تأسيس عربي وحساب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --teal:#0d4f4a; --teal-2:#0a3d39; --teal-soft:#e3efec;
-  --coral:#e86a4e; --coral-dark:#cf5136; --coral-soft:#fdeee9;
-  --amber:#e9a13b; --amber-soft:#fdf3e0;
-  --cream:#fbf6ec; --paper:#fffdf8; --ink:#22312e; --muted:#5d6f6a;
-  --line:#e7ddcb; --radius:20px;
-  --shadow:0 10px 30px rgba(13,79,74,.10);
+  --teal:#0a4f4b; --teal2:#0f6f6a; --coral:#e8734a; --amber:#e9a13b;
+  --cream:#faf7f1; --paper:#fffdf8; --ink:#17302e; --muted:#5c716e;
+  --line:#e7ddd0; --soft:#eef5f2; --soft2:#fdf1e7; --danger:#b3382c; --ok:#157347;
+  --radius:18px; --shadow:0 10px 30px rgba(10,79,75,.10);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--cream); color:var(--ink);
-  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  font-size:17px; line-height:1.75;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  overflow-x:hidden;
-}
-h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.45;margin:0}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{line-height:1.35;margin:0}
 p{margin:0}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;min-height:44px}
-.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
-section{padding:64px 0 8px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);
-  color:var(--teal);font-weight:700;font-size:.86rem;padding:4px 14px;border-radius:999px;
-}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.sec-head{max-width:680px;margin-bottom:30px}
-.sec-head h2{font-size:clamp(1.55rem,4.5vw,2.2rem);margin:12px 0 8px;color:var(--teal-2)}
-.sec-head p{color:var(--muted)}
+a{color:var(--teal2)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
 
 /* ---------- top bar ---------- */
-.topbar{
-  position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-}
-.topbar-in{display:flex;align-items:center;gap:12px;padding:10px 0}
-.mini-mono{
-  width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;
-  background:var(--teal);color:#fff;border-radius:50% 50% 14px 14px;
-  font-family:"Amiri",serif;font-size:1.45rem;line-height:1;padding-top:4px;
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
-}
-.topbar .name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:.98rem;color:var(--teal-2);line-height:1.4}
-.topbar .sub{font-size:.78rem;color:var(--muted);line-height:1.4}
-.preview-pill{
-  margin-inline-start:auto;font-size:.76rem;font-weight:600;color:#8a6420;
-  background:var(--amber-soft);border:1px dashed var(--amber);
-  padding:3px 12px;border-radius:999px;white-space:nowrap;
-}
-.top-cta{
-  background:var(--coral);color:#fff;font-weight:700;font-size:.9rem;
-  padding:9px 18px;border-radius:999px;white-space:nowrap;
-  box-shadow:0 6px 16px rgba(232,106,78,.35);
-}
-@media(max-width:560px){.top-cta{display:none}.topbar .sub{display:none}}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.mono{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,var(--teal2),var(--teal) 72%);
+  color:#fff;font-family:Amiri,serif;font-size:27px;font-weight:700;line-height:1;
+  box-shadow:inset 0 0 0 2px rgba(233,161,59,.75),0 4px 12px rgba(10,79,75,.25)}
+.brand b{font-size:17px;display:block;line-height:1.3}
+.brand .brand-text span{font-size:12.5px;color:var(--muted);display:block;line-height:1.3}
+.brand .mono{display:grid;color:#fff;font-size:27px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav button,.nav a{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid transparent;
+  background:transparent;color:var(--teal);font-weight:600;font-size:15px;text-decoration:none;
+  display:inline-flex;align-items:center}
+.nav button:hover,.nav a:hover{background:var(--soft)}
+.nav .signin{background:var(--teal);color:#fff}
+.nav .signin:hover{background:var(--teal2)}
+
+/* ---------- setup banner ---------- */
+.setup-banner{background:#fff3d6;border-bottom:2px solid var(--amber);color:#6b4a08;
+  padding:12px 0;font-size:15px}
+.setup-banner b{color:#8a5a00}
+
+/* ---------- buttons & forms ---------- */
+.btn{min-height:50px;padding:11px 24px;border-radius:999px;border:2px solid transparent;
+  font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;text-decoration:none;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:#d9622f}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal2)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-wa:hover{background:#178a44}
+.btn-ghost{background:transparent;border-color:var(--teal2);color:var(--teal)}
+.btn-ghost:hover{background:var(--soft)}
+.btn-sm{min-height:44px;padding:7px 16px;font-size:14.5px}
+.btn-danger{background:transparent;border-color:#e3b3ad;color:var(--danger)}
+.btn-danger:hover{background:#fdeeec}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.field{margin-bottom:14px}
+input[type=text],input[type=tel],input[type=number],input[type=email],input[type=password],
+input[type=date],input[type=time],input[type=datetime-local],select,textarea{
+  width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(15,111,106,.25);border-color:var(--teal2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.checkline{display:flex;align-items:center;gap:9px;font-weight:600;min-height:44px;cursor:pointer}
+.checkline input{width:22px;height:22px;accent-color:var(--teal2)}
 
 /* ---------- hero ---------- */
-.hero{
-  position:relative;overflow:hidden;color:#f4efe2;
-  background:
-    radial-gradient(560px 340px at 88% -60px,rgba(233,161,59,.30),transparent 65%),
-    radial-gradient(640px 420px at -10% 115%,rgba(232,106,78,.28),transparent 65%),
-    linear-gradient(160deg,var(--teal) 0%,var(--teal-2) 78%);
-  border-radius:0 0 36px 36px;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;opacity:.16;
-  background-image:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.3px);
-  background-size:26px 26px;pointer-events:none;
-}
-.hero-letters{position:absolute;inset:0;pointer-events:none;font-family:"Amiri",serif}
-.hero-letters span{position:absolute;color:rgba(255,255,255,.10);line-height:1;animation:floaty 7s ease-in-out infinite}
-.hero-letters span:nth-child(1){top:8%;inset-inline-start:6%;font-size:5.2rem}
-.hero-letters span:nth-child(2){top:52%;inset-inline-start:3%;font-size:3.4rem;animation-delay:1.2s}
-.hero-letters span:nth-child(3){top:12%;inset-inline-end:5%;font-size:4rem;animation-delay:.6s}
-.hero-letters span:nth-child(4){bottom:10%;inset-inline-end:9%;font-size:3rem;animation-delay:1.8s}
-.hero-letters span:nth-child(5){bottom:22%;inset-inline-start:16%;font-size:2.4rem;animation-delay:2.4s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.hero-in{
-  position:relative;display:grid;gap:34px;align-items:center;
-  padding:56px 0 64px;
-}
-@media(min-width:860px){.hero-in{grid-template-columns:1.25fr .75fr;padding:76px 0 84px}}
-.hero-kicker{
-  display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
-  padding:4px 16px;border-radius:999px;font-size:.88rem;font-weight:600;
-}
-.hero h1{font-size:clamp(2rem,6.4vw,3.3rem);font-weight:800;margin:18px 0 10px}
-.hero h1 .accent{color:var(--amber)}
-.hero .lead{font-size:clamp(1.05rem,2.6vw,1.25rem);color:#e8e2d2;max-width:560px}
-.motto{
-  margin:24px 0 6px;font-family:"Amiri",serif;font-style:italic;
-  font-size:clamp(1.3rem,3.6vw,1.7rem);color:#ffd9a8;
-}
-.motto small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:.85rem;color:#cfd8cf;margin-top:2px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;
-  padding:14px 28px;font-size:1.02rem;font-weight:700;min-height:52px;
-  transition:transform .18s ease,box-shadow .18s ease;
-}
-.btn:active{transform:scale(.98)}
-.btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 26px rgba(232,106,78,.40)}
-.btn-coral:hover{background:var(--coral-dark)}
-.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
-.btn svg{width:20px;height:20px;flex:0 0 auto}
-.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
-.hero-points li{
-  display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;
-  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
-  padding:7px 16px;border-radius:999px;
-}
-.hero-points svg{width:17px;height:17px;color:var(--amber)}
-/* monogram arch */
-.mono-stage{display:flex;justify-content:center}
-.arch{
-  position:relative;width:min(280px,72vw);aspect-ratio:4/5;
-  border-radius:999px 999px 28px 28px;
-  background:linear-gradient(170deg,#fffdf6,#f6ecd7);
-  box-shadow:0 30px 60px rgba(0,0,0,.30);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:34px 20px 26px;text-align:center;color:var(--teal-2);
-}
-.arch::before{
-  content:"";position:absolute;inset:12px;border:1.5px dashed rgba(13,79,74,.35);
-  border-radius:999px 999px 20px 20px;pointer-events:none;
-}
-.arch .kha{
-  font-family:"Amiri",serif;font-size:7.2rem;line-height:1.05;color:var(--teal);
-  text-shadow:3px 3px 0 rgba(233,161,59,.45);
-}
-.arch .arch-name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.12rem}
-.arch .arch-sub{font-size:.86rem;color:var(--muted);font-weight:600}
-.arch .dots{display:flex;gap:7px;margin-top:12px}
-.arch .dots i{width:9px;height:9px;border-radius:50%}
-.arch .dots i:nth-child(1){background:var(--teal)}
-.arch .dots i:nth-child(2){background:var(--coral)}
-.arch .dots i:nth-child(3){background:var(--amber)}
+.hero{background:linear-gradient(160deg,var(--teal) 0%,#083c39 78%);color:#fdfaf3;
+  padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-120px;top:-120px;width:380px;height:380px;
+  border-radius:50%;border:2px solid rgba(233,161,59,.35);
+  box-shadow:0 0 0 34px rgba(233,161,59,.07),0 0 0 78px rgba(233,161,59,.05)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;text-align:center}}
+.hero .mono-big{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#12837c,var(--teal) 74%);
+  font-family:Amiri,serif;font-size:66px;font-weight:700;color:#fff;line-height:1;
+  box-shadow:inset 0 0 0 3px rgba(233,161,59,.8),0 14px 34px rgba(0,0,0,.3)}
+.hero h1{font-size:clamp(30px,5.4vw,46px);font-weight:700}
+.hero .slogan{font-size:clamp(19px,3.4vw,25px);color:var(--amber);font-weight:700;margin:10px 0 6px}
+.hero .sub{color:#d8e8e3;font-size:17px;max-width:560px}
+@media(max-width:820px){.hero .sub{margin:0 auto}}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:820px){.hero-cta{justify-content:center}}
+.hero-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:820px){.hero-facts{justify-content:center}}
+.fact{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:6px 16px;font-size:14.5px;font-weight:600}
+.hero-card{background:rgba(255,253,248,.97);color:var(--ink);border-radius:22px;padding:26px;
+  box-shadow:0 20px 44px rgba(0,0,0,.28);text-align:center}
+.hero-card h3{color:var(--teal);font-size:19px;margin-bottom:6px}
+.hero-card p{color:var(--muted);font-size:15px}
+.rituals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ritual{background:var(--soft);border-radius:14px;padding:12px 8px;font-weight:700;color:var(--teal);font-size:15.5px}
+.ritual:nth-child(2){background:var(--soft2);color:#a34a22}
+.ritual:nth-child(3){background:#fdf6e3;color:#8a5a00}
+.ritual:nth-child(4){background:#f3ecfb;color:#5b4390}
 
-/* ---------- rules ---------- */
-.rules{display:grid;gap:16px}
-@media(min-width:700px){.rules{grid-template-columns:1fr 1fr}}
-@media(min-width:1020px){.rules{grid-template-columns:repeat(4,1fr)}}
-.rule{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
-}
-.rule::after{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:5px;background:var(--c,var(--teal))}
-.rule .ic{
-  width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
-  background:var(--cs,var(--teal-soft));color:var(--c,var(--teal));margin-bottom:14px;
-}
-.rule .ic svg{width:27px;height:27px}
-.rule h3{font-size:1.12rem;color:var(--teal-2);margin-bottom:6px}
-.rule p{color:var(--muted);font-size:.96rem}
+/* ---------- sections ---------- */
+section{padding:56px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
+.sec-head h2{font-size:clamp(25px,4.4vw,34px);color:var(--teal)}
+.sec-head p{color:var(--muted);margin-top:8px;font-size:16.5px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;
+  box-shadow:var(--shadow)}
+.rule .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;
+  font-size:19px;color:#fff;background:var(--teal2);margin-bottom:12px}
+.rule:nth-child(2) .num{background:var(--coral)}
+.rule:nth-child(3) .num{background:var(--amber)}
+.rule:nth-child(4) .num{background:#7a5fb5}
+.rule h3{font-size:18px;color:var(--teal);margin-bottom:6px}
+.rule p{color:var(--muted);font-size:15px}
 
-/* ---------- curriculum ---------- */
-.tabs{
-  display:flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;
-  padding:5px;max-width:460px;margin-bottom:30px;box-shadow:var(--shadow);
-}
-.tabs button{
-  flex:1;border:0;background:transparent;border-radius:999px;padding:11px 10px;
-  font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:1.02rem;color:var(--muted);
-  transition:background .2s,color .2s;
-}
-.tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
-.tabs button.math[aria-selected="true"]{background:var(--coral)}
-.panel[hidden]{display:none}
-.timeline{position:relative;display:grid;gap:16px}
-.timeline::before{
-  content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:27px;
-  width:3px;border-radius:3px;
-  background:repeating-linear-gradient(var(--tc,var(--teal)) 0 7px,transparent 7px 14px);opacity:.45;
-}
-.level{
-  position:relative;display:flex;gap:18px;background:var(--paper);
-  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-  box-shadow:var(--shadow);
-}
-.level .num{
-  flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
-  background:var(--tc,var(--teal));color:#fff;font-family:"Noto Kufi Arabic",sans-serif;
-  font-weight:800;font-size:1.15rem;box-shadow:0 0 0 6px var(--cream);z-index:1;
-}
-.level h3{font-size:1.1rem;color:var(--teal-2)}
-.level .tag{font-size:.8rem;font-weight:700;color:var(--tc,var(--teal))}
-.level p{color:var(--muted);font-size:.97rem;margin-top:4px}
-.level ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
-.level ul li{
-  font-size:.85rem;font-weight:600;background:var(--ts,var(--teal-soft));
-  color:var(--teal-2);padding:3px 13px;border-radius:999px;
-}
-.math-panel{--tc:var(--coral);--ts:var(--coral-soft)}
+.toggle{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;
+  max-width:420px;margin:0 auto 30px}
+.toggle button{flex:1;min-height:50px;border:0;border-radius:999px;background:transparent;
+  font-weight:700;font-size:17px;color:var(--muted)}
+.toggle button.on{background:var(--teal);color:#fff}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.stages{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stages{grid-template-columns:1fr}}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);position:relative}
+.stage .step{position:absolute;top:16px;inset-inline-end:18px;font-family:Amiri,serif;font-size:30px;
+  color:var(--amber);font-weight:700;line-height:1}
+.stage h3{color:var(--teal);font-size:18px;margin-bottom:6px;padding-inline-end:44px}
+.stage p{color:var(--muted);font-size:15px}
+.stage .mastery{margin-top:14px;background:var(--soft);border-radius:12px;padding:10px 14px;
+  font-size:14.5px;color:var(--teal)}
+.stage .mastery b{color:var(--coral)}
 
-/* ---------- lesson ---------- */
-.steps{display:grid;gap:16px}
-@media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
-@media(min-width:1020px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px 22px;box-shadow:var(--shadow);
-}
-.step .n{
-  font-family:"Amiri",serif;font-size:2.1rem;line-height:1;color:var(--amber);
-  font-weight:700;
-}
-.step h3{font-size:1.05rem;color:var(--teal-2);margin:8px 0 5px}
-.step p{color:var(--muted);font-size:.95rem}
-.modes{display:grid;gap:16px;margin-top:16px}
-@media(min-width:700px){.modes{grid-template-columns:1fr 1fr}}
-.mode{border-radius:var(--radius);padding:26px 24px;color:#fff;position:relative;overflow:hidden}
-.mode.online{background:linear-gradient(150deg,var(--teal),var(--teal-2))}
-.mode.offline{background:linear-gradient(150deg,#b4502f,var(--coral-dark))}
-.mode h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
-.mode h3 svg{width:24px;height:24px}
-.mode p{color:rgba(255,255,255,.88);font-size:.97rem;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:st}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
+.step-card .n{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:var(--soft2);color:var(--coral);font-weight:700;font-size:20px;
+  box-shadow:inset 0 0 0 2px rgba(232,115,74,.4)}
+.step-card h3{font-size:16.5px;color:var(--teal);margin-bottom:5px}
+.step-card p{font-size:14.5px;color:var(--muted)}
 
-/* ---------- samples ---------- */
-.samples{display:grid;gap:18px}
-@media(min-width:640px){.samples{grid-template-columns:1fr 1fr}}
-@media(min-width:1020px){.samples{grid-template-columns:repeat(3,1fr)}}
-.sample{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
-}
-.sample h3{font-size:1rem;color:var(--teal-2)}
-.sample>p{color:var(--muted);font-size:.92rem;margin-top:-8px}
-.doc{
-  position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;
-  padding:16px 16px 14px;min-height:196px;overflow:hidden;
-  background-image:repeating-linear-gradient(transparent 0 30px,rgba(13,79,74,.05) 30px 31px);
-}
-.doc .doc-head{
-  display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--teal-soft);
-  padding-bottom:9px;margin-bottom:11px;
-}
-.doc .doc-mono{
-  width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center;border-radius:50% 50% 9px 9px;
-  background:var(--teal);color:#fff;font-family:"Amiri",serif;font-size:1rem;padding-top:3px;
-}
-.doc .doc-head b{font-size:.78rem;color:var(--teal-2);line-height:1.5}
-.doc .doc-head small{display:block;font-size:.66rem;color:var(--muted);font-weight:600}
-.model-tag{
-  position:absolute;top:12px;inset-inline-end:12px;font-size:.66rem;font-weight:700;
-  color:#8a6420;background:var(--amber-soft);border:1px dashed var(--amber);
-  padding:1px 9px;border-radius:999px;
-}
-.big-letter{font-family:"Amiri",serif;font-size:4.4rem;line-height:1.15;color:var(--teal);text-align:center}
-.sound-row{display:flex;justify-content:center;gap:10px;margin-top:4px}
-.sound-row span{
-  font-family:"Amiri",serif;font-size:1.5rem;background:var(--teal-soft);color:var(--teal-2);
-  width:48px;height:48px;display:grid;place-items:center;border-radius:12px;
-}
-.trace-row{font-family:"Amiri",serif;font-size:1.9rem;text-align:center;color:#b9c6c0;letter-spacing:.35em;margin-top:8px}
-.stars{display:flex;justify-content:center;gap:6px;font-size:1.7rem;color:var(--amber);line-height:1.3}
-.math-eq{text-align:center;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.35rem;color:var(--teal-2);margin-top:6px}
-.math-eq .c{color:var(--coral)}
-.bar-row{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px;font-size:.8rem;font-weight:700;color:var(--teal-2);margin-top:12px}
-.bar{height:12px;background:var(--teal-soft);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
-.bar.coral{background:var(--coral-soft)} .bar.coral i{background:var(--coral)}
-.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px;font-size:.84rem;color:var(--muted);font-weight:600}
-.checks li{display:flex;gap:8px;align-items:center}
-.checks svg{width:16px;height:16px;color:var(--teal);flex:0 0 auto}
-.checks .todo{color:#b7a98c}
-.report-line{font-size:.86rem;color:var(--muted);margin-top:9px}
-.report-line b{color:var(--teal-2)}
-.cert{text-align:center;padding-top:6px}
-.cert .cert-title{font-family:"Amiri",serif;font-size:1.55rem;color:var(--teal);font-weight:700}
-.cert .cert-name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;color:var(--ink);border-bottom:2px dotted var(--amber);display:inline-block;padding:0 26px 2px;margin:8px 0}
-.cert .seal{
-  width:56px;height:56px;margin:10px auto 0;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#f6c26b,var(--amber) 70%);color:#fff;
-  font-family:"Amiri",serif;font-size:1.5rem;box-shadow:0 6px 14px rgba(233,161,59,.45);
-  border:2px dashed rgba(255,255,255,.75);outline:3px solid var(--amber-soft);
-}
-.sample.wide{grid-column:1/-1}
-@media(min-width:1020px){.sample.wide{grid-column:auto}}
+.register-box{background:var(--paper);border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);padding:32px;max-width:760px;margin:0 auto}
+@media(max-width:560px){.register-box{padding:22px 18px}}
+.mode-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode-pick label{margin:0}
+.mode-pick input{position:absolute;opacity:0;pointer-events:none}
+.mode-pick span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;text-align:center}
+.mode-pick input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.mode-pick input:focus-visible+span{outline:3px solid rgba(15,111,106,.35)}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.form-actions .btn{flex:1;min-width:200px}
+.form-note{color:var(--muted);font-size:14.5px;margin-top:14px;text-align:center}
 
-/* ---------- booking ---------- */
-.booking{
-  background:linear-gradient(155deg,var(--teal) 0%,var(--teal-2) 80%);
-  border-radius:28px;color:#f4efe2;padding:38px 26px;position:relative;overflow:hidden;
-}
-.booking::before{
-  content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.3px);
-  background-size:26px 26px;
-}
-.booking-in{position:relative;display:grid;gap:30px}
-@media(min-width:900px){.booking-in{grid-template-columns:1.15fr .85fr;align-items:center}}
-.booking h2{font-size:clamp(1.5rem,4.4vw,2.1rem);margin-bottom:8px}
-.booking .lead{color:#ddd6c2}
-.start-steps{display:grid;gap:14px;margin-top:24px}
-.start-step{display:flex;gap:14px;align-items:flex-start}
-.start-step .n{
-  flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);
-  font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;
-}
-.start-step b{display:block;font-family:"Noto Kufi Arabic",sans-serif}
-.start-step p{color:#cfd8cf;font-size:.94rem}
-.book-card{
-  background:var(--paper);color:var(--ink);border-radius:22px;padding:28px 24px;
-  box-shadow:0 24px 48px rgba(0,0,0,.28);text-align:center;
-}
-.book-card .price-note{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.25rem;color:var(--teal-2)}
-.book-card p{color:var(--muted);font-size:.94rem;margin:6px 0 18px}
-.book-card .btn{width:100%;justify-content:center}
-.book-note{font-size:.84rem;color:#8a6420;background:var(--amber-soft);border:1px dashed var(--amber);border-radius:12px;padding:8px 12px;margin-top:14px;font-weight:600}
-.wa-contact{
-  display:inline-flex;align-items:center;gap:14px;margin-top:28px;
-  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);
-  border-radius:18px;padding:14px 22px;transition:background .18s ease;
-}
-.wa-contact:hover{background:rgba(255,255,255,.20)}
-.wa-contact svg{width:30px;height:30px;flex:0 0 auto;color:#7fe3b1}
-.wa-contact-label{display:block;font-size:.86rem;font-weight:600;color:#cfd8cf;line-height:1.5}
-.wa-contact-number{
-  display:block;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;
-  font-size:1.4rem;color:#fff;letter-spacing:.05em;line-height:1.4;text-align:end;
-}
+footer{background:var(--teal);color:#d8e8e3;padding:38px 0;text-align:center}
+footer .mono{margin:0 auto 12px}
+footer b{color:#fff}
+footer p{font-size:15px}
 
+/* ---------- login / parent ---------- */
+.center-card{max-width:480px;margin:48px auto;background:var(--paper);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding:34px 30px}
+.center-card .mono{width:76px;height:76px;font-size:42px;margin:0 auto 14px}
+.center-card h2{text-align:center;color:var(--teal);font-size:25px}
+.center-card .lead{text-align:center;color:var(--muted);margin:8px 0 22px;font-size:15.5px}
+.center-card .btn{width:100%}
+.back-link{display:block;text-align:center;margin-top:16px;font-weight:600;min-height:44px;
+  background:none;border:0;color:var(--teal2);width:100%;font-size:15.5px}
 
-/* ---------- mastery + rituals ---------- */
-.mastery{margin-top:12px;font-size:.9rem;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:12px;padding:8px 14px;display:inline-block}
-.ritual-note{color:var(--muted);max-width:680px;margin:-14px 0 22px}
-.step .ritual-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--cs,var(--teal-soft));color:var(--c,var(--teal));margin-bottom:12px}
-.step .ritual-ic svg{width:26px;height:26px}
+/* ---------- dashboard ---------- */
+.dash-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:26px 0 6px}
+.dash-head h2{color:var(--teal);font-size:27px}
+.dash-head .who{color:var(--muted);font-size:14.5px}
+.dash-head .spacer{margin-inline-start:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 8px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;color:var(--teal);line-height:1.2}
+.stat span{color:var(--muted);font-size:14.5px;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tabs button{min-height:50px;padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;font-weight:700;font-size:15.5px;color:var(--muted)}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:26px;margin-bottom:40px}
+@media(max-width:560px){.panel{padding:20px 16px}}
+.panel h3{color:var(--teal);font-size:21px;margin-bottom:16px}
+.panel h4{color:var(--teal);font-size:17px;margin:22px 0 12px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;background:#fff}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.card-head b{font-size:18px;color:var(--teal)}
+.card .meta{color:var(--muted);font-size:14.5px}
+.card .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:end}
+.card .row-actions .grow{flex:1;min-width:180px}
+.badge{display:inline-flex;align-items:center;min-height:30px;padding:2px 13px;border-radius:999px;
+  font-size:13.5px;font-weight:700}
+.b-new{background:#fdf6e3;color:#8a5a00}
+.b-ok{background:#e4f4ea;color:var(--ok)}
+.b-no{background:#fdeeec;color:var(--danger)}
+.b-mode{background:var(--soft);color:var(--teal)}
+.b-off{background:#eee;color:#666}
+.empty{text-align:center;padding:38px 18px;color:var(--muted)}
+.empty .big{font-family:Amiri,serif;font-size:44px;color:var(--amber);line-height:1.2}
+.empty b{color:var(--teal);display:block;font-size:18px;margin:6px 0 4px}
+.code-chip{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1.5px dashed var(--teal2);
+  border-radius:12px;padding:7px 16px;font-weight:700;color:var(--teal);font-size:17px;letter-spacing:1px}
+.progress-bar{height:12px;background:#efe7da;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--coral));
+  border-radius:999px;transition:width .4s ease}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.days label{margin:0}
+.days input{position:absolute;opacity:0;pointer-events:none}
+.days span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:48px;
+  padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
+.days input:checked+span{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.days input:focus-visible+span{outline:3px solid rgba(15,111,106,.35)}
+.stars-pick{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+.stars-pick button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;font-size:24px;color:#d8cdbd;line-height:1}
+.stars-pick button.on{color:var(--amber);border-color:var(--amber);background:#fdf6e3}
+.skill-stage{margin-bottom:20px}
+.skill-stage h4{margin:0 0 10px}
+.skills{display:flex;gap:9px;flex-wrap:wrap}
+.skill{min-height:48px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;font-weight:600;font-size:15px;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
+.skill.learning{background:#fdf6e3;border-color:var(--amber);color:#8a5a00}
+.skill.done{background:#e4f4ea;border-color:#9fd4b4;color:var(--ok)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-inline-end:5px}
 
-/* ---------- acceptance ---------- */
-.accept{display:grid;gap:16px}
-@media(min-width:700px){.accept{grid-template-columns:1fr 1fr}}
-@media(min-width:1020px){.accept{grid-template-columns:repeat(5,1fr)}}
-.accept-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);position:relative}
-.accept-card .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:12px}
-.accept-card:nth-child(even) .n{background:var(--coral)}
-.accept-card h3{font-size:1.02rem;color:var(--teal-2);margin-bottom:5px}
-.accept-card p{color:var(--muted);font-size:.93rem}
+/* ---------- worksheet ---------- */
+.sheet{border:2px solid var(--line);border-radius:18px;background:#fff;padding:28px 24px;margin-top:18px}
+.sheet-head{display:flex;align-items:center;gap:12px;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:18px}
+.sheet-head .mono{width:52px;height:52px;font-size:29px}
+.sheet-head b{color:var(--teal);font-size:18px;display:block;line-height:1.4}
+.sheet-head span{color:var(--muted);font-size:14px}
+.sheet .name-line{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin-bottom:8px}
+.sheet .name-line b{color:var(--ink);border-bottom:1.5px dotted #cbbfa9;padding:0 34px}
+.trace-row{display:flex;gap:14px;justify-content:space-between;padding:14px 4px;
+  border-bottom:1.5px solid #f0e7d8;direction:rtl}
+.trace-row span{font-family:Amiri,serif;font-size:clamp(38px,8vw,58px);line-height:1.25;
+  color:#e8ddcb;-webkit-text-stroke:1.5px #b9a888}
+.trace-row span.solid{color:var(--teal);-webkit-text-stroke:0}
+.sheet-foot{text-align:center;color:var(--muted);font-size:14.5px;margin-top:18px}
+.sheet-foot .stars{font-size:26px;color:var(--amber);letter-spacing:6px}
 
-/* ---------- registration form ---------- */
-.reg-form{display:grid;gap:14px;text-align:start;margin-top:18px}
-.reg-form label{font-weight:700;color:var(--teal-2);font-size:.95rem;display:grid;gap:6px}
-.reg-form input[type="text"],.reg-form input[type="tel"],.reg-form input[type="number"]{
-  width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;
-  padding:13px 16px;font-family:inherit;font-size:1rem;color:var(--ink);min-height:52px;
+/* ---------- parent result ---------- */
+.parent-result{max-width:640px;margin:0 auto 48px}
+.today-card{background:linear-gradient(155deg,var(--teal),#083c39);color:#fdfaf3;border-radius:22px;
+  padding:28px;box-shadow:var(--shadow);margin-bottom:16px}
+.today-card h3{color:var(--amber);font-size:20px;margin-bottom:8px}
+.today-card .taught{font-size:19px;font-weight:600}
+.today-card .hw{margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:12px 16px}
+.today-card .stars{color:var(--amber);font-size:24px;letter-spacing:4px;margin-top:10px}
+.prog-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:24px}
+.prog-card h3{color:var(--teal);margin-bottom:14px}
+.prog-line{display:flex;justify-content:space-between;font-weight:700;color:var(--teal);font-size:15.5px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline:0;margin:0 auto;width:fit-content;max-width:min(92vw,520px);z-index:100;
+  background:var(--teal);color:#fff;font-weight:700;font-size:16px;text-align:center;
+  padding:14px 26px;border-radius:16px;box-shadow:0 16px 38px rgba(0,0,0,.28);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#toast.show{opacity:1;transform:none}
+#toast.err{background:var(--danger)}
+
+@media print{
+  body{background:#fff;padding:0}
+  .topbar,.setup-banner,#toast,.no-print{display:none!important}
+  .panel{border:0;box-shadow:none;padding:0;margin:0}
+  .sheet{border:0;margin:0;padding:10px}
 }
-.reg-form input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice label{position:relative;cursor:pointer}
-.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.choice span{display:grid;place-items:center;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;color:var(--muted);transition:.18s}
-.choice input:checked + span{background:var(--teal);border-color:var(--teal);color:#fff}
-.choice input:focus-visible + span{outline:2px solid var(--amber);outline-offset:2px}
-.form-note{font-size:.86rem;color:var(--muted)}
-.msg-preview{display:none;text-align:start;background:var(--teal-soft);border:1.5px dashed var(--teal);border-radius:16px;padding:16px 18px;margin-top:16px}
-.msg-preview.show{display:block}
-.msg-preview b{color:var(--teal-2);font-family:"Noto Kufi Arabic",sans-serif}
-.msg-preview pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;color:var(--ink);margin:8px 0 14px;line-height:1.8}
-.btn-teal{background:var(--teal);color:#fff}
-.btn-teal:hover{background:var(--teal-2)}
-.msg-actions{display:flex;flex-wrap:wrap;gap:10px}
-.msg-actions .btn{padding:11px 22px;min-height:48px;font-size:.95rem}
-
-/* ---------- faq ---------- */
-.faq{display:grid;gap:12px;max-width:820px}
-details{
-  background:var(--paper);border:1px solid var(--line);border-radius:16px;
-  padding:4px 22px;box-shadow:var(--shadow);
-}
-summary{
-  cursor:pointer;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;
-  color:var(--teal-2);padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;color:var(--coral);line-height:1;transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);padding-bottom:18px;font-size:.97rem}
-
-/* ---------- footer ---------- */
-footer{margin-top:72px;background:var(--teal-2);color:#e8e2d2;border-radius:36px 36px 0 0}
-.foot-in{padding:56px 0 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.foot-mono{
-  width:72px;height:72px;display:grid;place-items:center;border-radius:50% 50% 20px 20px;
-  background:rgba(255,255,255,.10);border:1.5px dashed rgba(255,255,255,.4);
-  font-family:"Amiri",serif;font-size:2.5rem;color:#ffd9a8;padding-top:8px;
-}
-footer h2{font-size:clamp(1.4rem,4vw,1.9rem)}
-footer .motto{margin:2px 0 10px}
-.foot-small{font-size:.82rem;color:#9db3ac;margin-top:22px}
-.toast{
-  position:fixed;inset-inline:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  z-index:90;background:var(--teal-2);color:#fff;border-radius:16px;padding:14px 20px;
-  font-weight:600;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.3);
-  opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s ease;
-  max-width:520px;margin-inline:auto;
-}
-.toast.show{opacity:1;transform:none}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .hero-letters span{animation:none}
+  *{transition:none!important}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar no-print">
   <div class="wrap topbar-in">
-    <div class="mini-mono" aria-hidden="true">خ</div>
-    <div>
-      <div class="name">الأستاذة خلود أبو الخير</div>
-      <div class="sub">تأسيس لغة عربية وحساب من الصفر</div>
-    </div>
-    <span class="preview-pill">التسجيل مفتوح</span>
-    <a class="top-cta" href="#register">سجّلي اهتمامك</a>
+    <a class="brand" href="#" id="brand-home">
+      <span class="mono" aria-hidden="true">خ</span>
+      <span class="brand-text"><b>الأستاذة خلود أبو الخير</b><span>تأسيس عربي وحساب — KG</span></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="#curriculum" data-nav="public">المنهج</a>
+      <a href="#register" data-nav="public">التسجيل</a>
+      <button type="button" id="nav-parent">ولي الأمر</button>
+      <button type="button" id="nav-signin" class="signin">Sign in</button>
+    </nav>
   </div>
 </header>
 
-<!-- 1) Hero -->
-<div class="hero">
-  <div class="hero-letters" aria-hidden="true"><span>ب</span><span>٥</span><span>ت</span><span>٣</span><span>م</span></div>
-  <div class="wrap hero-in">
-    <div>
-      <span class="hero-kicker">تأسيس أطفال KG من الصفر</span>
-      <h1>مع الأستاذة <span class="accent">خلود أبو الخير</span></h1>
-      <p class="lead">تأسيس لغة عربية وحساب خطوة بخطوة، بمنهج خاص بها يمشي مع طفلك من أول صوت حرف وأول عدّ، لحد ما يقرأ ويكتب ويحسب بثقة.</p>
-      <p class="motto">«الصوت قبل الشكل… والكمية قبل الرمز»
-        <small>شعار منهجها في العربي والحساب</small>
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-coral" href="#register">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          سجّلي اهتمامك بحصة تعريفية
-        </a>
-        <a class="btn btn-ghost" href="#curriculum">شوفي خريطة المنهج</a>
-      </div>
-      <ul class="hero-points">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>دروس فردية، طالب طالب</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-3v10l-7-3"/></svg>أونلاين على Google Meet وأوفلاين</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>اشتراك شهري</li>
-      </ul>
-    </div>
-    <div class="mono-stage" aria-hidden="true">
-      <div class="arch">
-        <div class="kha">خ</div>
-        <div class="arch-name">الأستاذة خلود أبو الخير</div>
-        <div class="arch-sub">تأسيس لغة عربية • حساب</div>
-        <div class="dots"><i></i><i></i><i></i></div>
-      </div>
-    </div>
-  </div>
+<div class="setup-banner hidden no-print" id="setup-banner">
+  <div class="wrap"><b>الإعدادات لسه ما اتحطتش:</b> الصفحة شغالة للعرض والتسجيل عبر واتساب،
+  لكن حفظ البيانات والدخول هيشتغلوا بعد ما تتحط قيم Supabase في أول الكود
+  (SUPABASE_URL و SUPABASE_ANON_KEY).</div>
 </div>
 
-<main class="wrap">
-
-  <!-- 2) Why different -->
-  <section id="why">
-    <div class="sec-head reveal">
-      <span class="eyebrow">ليه منهجها مختلف؟</span>
-      <h2>أربع قواعد بتبني عليها كل حصة</h2>
-      <p>مش حفظ وتلقين، ولا استعجال على الكتابة. كل مهارة بتتبني على اللي قبلها، والطفل ما بيتنقلش لخطوة جديدة غير وهو متقن اللي قبلها.</p>
-    </div>
-    <div class="rules">
-      <article class="rule reveal" style="--c:var(--teal);--cs:var(--teal-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></div>
-        <h3>الصوت قبل الشكل</h3>
-        <p>الطفل يسمع صوت الحرف من مخرجه الصحيح وينطقه الأول، وبعدين يتعرف على شكله. كده القراءة بتطلع سليمة من أول يوم.</p>
-      </article>
-      <article class="rule reveal" style="--c:var(--coral);--cs:var(--coral-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-        <h3>اليد قبل القلم</h3>
-        <p>قبل الحروف، تجهيز لعضلات اليد ومسكة القلم الصحيحة بأنشطة وخطوط بسيطة، عشان الكتابة تيجي سهلة مش معاناة.</p>
-      </article>
-      <article class="rule reveal" style="--c:#c07f1d;--cs:var(--amber-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg></div>
-        <h3>الكمية قبل الرمز</h3>
-        <p>في الحساب، الطفل يعدّ ويلمس الكمية بحاجات حقيقية الأول، وبعدين يربطها بالرقم وكتابته. الرقم عنده معنى، مش رسمة.</p>
-      </article>
-      <article class="rule reveal" style="--c:var(--teal);--cs:var(--teal-soft)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></div>
-        <h3>الإتقان قبل الانتقال</h3>
-        <p>كل مرحلة ليها علامة إتقان واضحة، وما فيش انتقال للخطوة اللي بعدها غير لما الطفل يعديها بثقة. مفيش فجوات بتتراكم.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 3) Curriculum map -->
-  <section id="curriculum">
-    <div class="sec-head reveal">
-      <span class="eyebrow">خريطة المنهج</span>
-      <h2>مساران واضحان، وطفلك ماشي فيهم على مقاسه</h2>
-      <p>كل طفل له مستواه في العربي ومستواه في الحساب لوحدهم، وبيبدأ من النقطة اللي هو واقف عندها فعلًا، مش من أول الكتاب وخلاص.</p>
-    </div>
-
-    <div class="tabs reveal" role="tablist" aria-label="اختيار المادة">
-      <button role="tab" id="tab-ar" aria-selected="true" aria-controls="panel-ar">مسار العربي</button>
-      <button role="tab" id="tab-math" class="math" aria-selected="false" aria-controls="panel-math">مسار الحساب</button>
-    </div>
-
-    <div class="panel" id="panel-ar" role="tabpanel" aria-labelledby="tab-ar">
-      <div class="timeline">
-        <article class="level">
-          <div class="num">١</div>
-          <div>
-            <span class="tag">قبل الحروف</span>
-            <h3>الكلام واليد</h3>
-            <p>بنبدأ من الطفل نفسه، مش من الحرف: كلام وتعبير شفوي ومفردات من حياته اليومية، سماع أصوات الحروف وتمييزها، وتجهيز اليد ومسكة القلم الصحيحة وخطوط ما قبل الكتابة من اليمين لليسار.</p>
-            <ul><li>تعبير شفوي</li><li>تمييز الأصوات</li><li>مسكة القلم</li><li>خطوط وقوس ودائرة</li></ul>
-            <span class="mastery">علامة الإتقان: يمسك القلم صح ويميز أصواتًا يسمعها</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٢</div>
-          <div>
-            <span class="tag">الحروف</span>
-            <h3>الحروف والأصوات</h3>
-            <p>كل حرف بصوته من مخرجه الصحيح الأول، وبعدين شكله في أول الكلمة ووسطها وآخرها، والفرق بين الحروف المتشابهة في الرسم بالنقط، بأمثلة من يوم الطفل.</p>
-            <ul><li>أصوات من مخارجها</li><li>أشكال الحرف</li><li>حروف متشابهة</li><li>كلمات من حياته</li></ul>
-            <span class="mastery">علامة الإتقان: ينطق الحرف ويميز شكله في أي موضع</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٣</div>
-          <div>
-            <span class="tag">ما بعد الحروف</span>
-            <h3>الحركات القصيرة</h3>
-            <p>الفتحة والكسرة والضمة على الحروف، وتركيب الأصوات لكلمات ثلاثية مشكولة يقرأها بنفسه: كَـتَـبَ، لَـعِـبَ، قُـرِئَ… القراءة الحقيقية بتبدأ هنا.</p>
-            <ul><li>فتحة وكسرة وضمة</li><li>كلمات ثلاثية مشكولة</li><li>تركيب الأصوات</li></ul>
-            <span class="mastery">علامة الإتقان: يقرأ كلمة ثلاثية مشكولة من غير وقوف</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٤</div>
-          <div>
-            <span class="tag">ما بعد الحروف</span>
-            <h3>المدود</h3>
-            <p>المد بالألف والياء والواو، والفرق اللي بيتلخبط فيه أطفال كتير بين الحركة القصيرة والمد الطويل، بسماع ونطق وكلمات من حياته: باب، عيد، نور.</p>
-            <ul><li>مد الألف</li><li>مد الياء</li><li>مد الواو</li><li>قصير × طويل</li></ul>
-            <span class="mastery">علامة الإتقان: يميز المد من الحركة القصيرة سماعًا وقراءة</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٥</div>
-          <div>
-            <span class="tag">ما بعد الحروف</span>
-            <h3>السكون</h3>
-            <p>الحرف الساكن ووقفته القصيرة، وقراءة كلمات فيها سكون من غير ما يزوّد حركة من عنده: مَدْرَسَة، مَكْتَب، شَمْس.</p>
-            <ul><li>الحرف الساكن</li><li>مقاطع مغلقة</li><li>كلمات بالسكون</li></ul>
-            <span class="mastery">علامة الإتقان: يقرأ كلمة فيها سكون من غير حركة زائدة</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٦</div>
-          <div>
-            <span class="tag">ما بعد الحروف</span>
-            <h3>التنوين</h3>
-            <p>تنوين الفتح والضم والكسر: صوته «ن» خفيفة في آخر الكلمة وشكله على الحرف، وقراءة كلمات منونة وكتابتها صح.</p>
-            <ul><li>تنوين فتح</li><li>تنوين ضم</li><li>تنوين كسر</li></ul>
-            <span class="mastery">علامة الإتقان: يقرأ التنوين بأنواعه ويميزه عن النون</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٧</div>
-          <div>
-            <span class="tag">ما بعد الحروف</span>
-            <h3>الشدة واللام الشمسية والقمرية</h3>
-            <p>الحرف المشدد حرفين في حرف واحد، واللام اللي بتتنطق واللي بتستخبى ورا الشدة: الشَّمْس والقَمَر، بتمييز سماعي قبل القاعدة.</p>
-            <ul><li>الشدة</li><li>لام شمسية</li><li>لام قمرية</li></ul>
-            <span class="mastery">علامة الإتقان: يقرأ كلمة مشددة ويميز اللامين</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٨</div>
-          <div>
-            <span class="tag">القراءة المتصلة</span>
-            <h3>قراءة جمل ونصوص قصيرة</h3>
-            <p>من الكلمة للجملة للقصة القصيرة المشكولة، بفهم مش تسميع: يقرأ ويجاوب، ويحكي اللي فهمه بكلامه.</p>
-            <ul><li>جمل مشكولة</li><li>قصص قصيرة</li><li>أسئلة فهم</li></ul>
-            <span class="mastery">علامة الإتقان: يقرأ نصًا قصيرًا ويفهم معناه</span>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٩</div>
-          <div>
-            <span class="tag">الكتابة</span>
-            <h3>الإملاء والكتابة</h3>
-            <p>إملاء منظور ثم غير منظور، وكتابة كلمات وجمل على السطر بخط سليم، وتعبير بسيط من عنده، واستعداد هادي لنحو التأسيس: اسم وفعل وحرف، مذكر ومؤنث، مفرد وجمع.</p>
-            <ul><li>إملاء منظور وغير منظور</li><li>كتابة على السطر</li><li>تعبير بسيط</li><li>استعداد نحو</li></ul>
-            <span class="mastery">علامة الإتقان: يكتب جملة إملاءً على السطر بخط سليم</span>
-          </div>
-        </article>
+<!-- ===================== الواجهة العامة ===================== -->
+<main id="view-public">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="mono-big" aria-hidden="true">خ</div>
+        <h1>الأستاذة خلود أبو الخير</h1>
+        <p class="slogan">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
+        <p class="sub">تأسيس عربي وحساب لمرحلة KG من الصفر، دروس فردية لكل طفل على قدّه:
+        أونلاين عبر Google Meet أو أوفلاين، باشتراك شهري ومتابعة مستمرة مع ولي الأمر.</p>
+        <div class="hero-cta">
+          <a class="btn btn-coral" href="#register">سجّل ابنك دلوقتي</a>
+        </div>
+        <div class="hero-facts">
+          <span class="fact">دروس فردية</span>
+          <span class="fact">أونلاين Google Meet</span>
+          <span class="fact">أوفلاين</span>
+          <span class="fact">اشتراك شهري</span>
+          <span class="fact">متابعة لولي الأمر</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>طقوس كل حصة</h3>
+        <p>إيقاع ثابت الطفل بيحفظه وبيستناه كل مرة</p>
+        <div class="rituals">
+          <div class="ritual">اسمع وانطق</div>
+          <div class="ritual">شوف وميّز</div>
+          <div class="ritual">العب وطبّق</div>
+          <div class="ritual">واجب البطل</div>
+        </div>
+        <p style="margin-top:16px">كل مرحلة ليها علامة إتقان واضحة،
+        والطفل ما بينتقلش للي بعدها غير لما يعدّيها.</p>
       </div>
     </div>
+  </div>
 
-    <div class="panel math-panel" id="panel-math" role="tabpanel" aria-labelledby="tab-math" hidden>
-      <div class="timeline">
-        <article class="level">
-          <div class="num">١</div>
-          <div>
-            <span class="tag">المستوى التمهيدي</span>
-            <h3>الحس العددي</h3>
-            <p>فرز ومطابقة ومقارنة (كبير وصغير، أكثر وأقل)، ألوان وأشكال، وعدّ أشياء حقيقية، مع نفس تجهيز اليد ومسكة القلم.</p>
-            <ul><li>فرز ومطابقة</li><li>أكثر وأقل</li><li>أشكال وألوان</li><li>عدّ حقيقي</li></ul>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٢</div>
-          <div>
-            <span class="tag">المستوى الأول</span>
-            <h3>الأعداد من ٠ إلى ١٠</h3>
-            <p>الكمية الأول بحاجات يلمسها ويعدّها، بعدين الرمز وكتابته بالتتبع ثم لوحده، والمقارنة والترتيب والصفر والزوجي والفردي.</p>
-            <ul><li>كمية ورمز</li><li>كتابة الرقم</li><li>الصفر</li><li>زوجي وفردي</li></ul>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٣</div>
-          <div>
-            <span class="tag">المستوى الثاني</span>
-            <h3>حتى ٢٠ والقيمة المكانية</h3>
-            <p>الأعداد من ١١ إلى ٢٠ كبناء (١٠ و١)، والعشرات، والقيمة المكانية آحاد وعشرات بحاجات محسوسة قبل الكتابة.</p>
-            <ul><li>١١ – ٢٠</li><li>العشرات</li><li>آحاد وعشرات</li></ul>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٤</div>
-          <div>
-            <span class="tag">المستوى الثالث</span>
-            <h3>الجمع والطرح</h3>
-            <p>يبني العملية بحاجات في إيده، يرسمها، وبعدين يكتبها أرقامًا. ومعاه روابط الأعداد: ١٠ تتفكك ٧ و٣ أو ٦ و٤، وهي أساس الحساب الذهني.</p>
-            <ul><li>محسوس ثم صورة ثم رمز</li><li>روابط الأعداد</li><li>إكمال العشرة</li></ul>
-          </div>
-        </article>
-        <article class="level">
-          <div class="num">٥</div>
-          <div>
-            <span class="tag">المستوى الرابع</span>
-            <h3>بداية الضرب</h3>
-            <p>مجموعات متساوية وعدّ قفزي (٢، ٤، ٦… و٥، ١٠، ١٥) قبل حفظ الجدول، فالضرب يبقى جمعًا متكررًا فاهمه مش حافظه، وتمهيد القسمة كمشاركة بالتساوي.</p>
-            <ul><li>مجموعات متساوية</li><li>عدّ قفزي</li><li>تمهيد القسمة</li></ul>
-          </div>
-        </article>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>قواعد المنهج الأربع</h2>
+        <p>أربع قواعد ثابتة بتحكم كل درس، من أول حصة لحد ما الطفل يقرأ ويكتب ويحسب بثقة.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><div class="num">١</div><h3>الصوت قبل الشكل</h3>
+          <p>الطفل يسمع صوت الحرف وينطقه صح قبل ما يشوف شكله، فالقراءة تبقى صوت مفهوم مش رسم محفوظ.</p></div>
+        <div class="rule"><div class="num">٢</div><h3>الكمية قبل الرمز</h3>
+          <p>في الحساب بنبدأ بالعدّ الحقيقي بالأشياء والأصابع، وبعدين ييجي الرقم كرمز لكمية الطفل حسّها بنفسه.</p></div>
+        <div class="rule"><div class="num">٣</div><h3>إتقان قبل الانتقال</h3>
+          <p>كل مرحلة ليها علامة إتقان واضحة. مفيش استعجال ومفيش قفز، التقدم ثابت ومتين.</p></div>
+        <div class="rule"><div class="num">٤</div><h3>ولي الأمر شريك</h3>
+          <p>بعد كل حصة ولي الأمر يعرف ابنه أخد إيه وواجبه إيه، وتقرير تقدم يوضح مكانه بالظبط في المنهج.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 4) The lesson -->
-  <section id="lesson">
-    <div class="sec-head reveal">
-      <span class="eyebrow">الحصة شكلها إيه؟</span>
-      <h2>حصة فردية مركزة، بطقوس ثابتة يحفظها طفلك</h2>
-      <p>لأن الدرس طالب طالب، الحصة كلها على مقاس طفلك: سرعته، ونقطة وقوفه، وطريقة استيعابه. وكل درس ماشي بنفس الإيقاع اللي هيحبه ويتوقعه:</p>
-    </div>
-    <div class="steps">
-      <article class="step reveal" style="--c:var(--teal);--cs:var(--teal-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></div><h3>١ — اسمع وانطق</h3><p>الصوت الأول من مخرجه الصحيح: يسمعه من الأستاذة خلود ويردده، قبل ما يشوف شكله.</p></article>
-      <article class="step reveal" style="--c:var(--coral);--cs:var(--coral-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>٢ — شوف وميّز</h3><p>يشوف الشكل ويميزه عن اللي شبهه، بالنقط وبالموضع في الكلمة، بألوان منهجها.</p></article>
-      <article class="step reveal" style="--c:#c07f1d;--cs:var(--amber-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.1 4.9L19.5 9l-4 3.7 1.1 5.3L12 15.4 7.4 18 8.5 12.7 4.5 9l5.4-1.1z"/></svg></div><h3>٣ — العب وطبّق</h3><p>لعبة وتدريب من حياة الطفل يثبّتوا المهارة، ونجوم على قد إتقانه، من غير ملل ولا ضغط.</p></article>
-      <article class="step reveal" style="--c:var(--teal);--cs:var(--teal-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>٤ — واجب البطل</h3><p>واجب صغير ومحدد يراجع اللي اتاخد، بتوقيعها ونجومه، من غير ما يبقى عبء على البيت.</p></article>
-    </div>
-    <div class="modes">
-      <article class="mode online reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-3v10l-7-3"/></svg>أونلاين على Google Meet</h3>
-        <p>رابط الحصة بيوصلك قبل المعاد، وورقة العمل بتتبعت لولي الأمر جاهزة للطباعة أو الحل على الشاشة. كل اللي الطفل محتاجه مكان هادي وكراسته وقلمه.</p>
-      </article>
-      <article class="mode offline reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>أوفلاين وجهًا لوجه</h3>
-        <p>نفس المنهج ونفس المتابعة، بأوراق عمل مطبوعة باسمها والطفل يحلها معاها في الحصة أو واجبًا في البيت.</p>
-      </article>
+  <section id="curriculum" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>خريطة المنهج</h2>
+        <p>مساران كاملان من الصفر، وكل مرحلة بعلامة إتقانها. اختار المسار وشوف الرحلة كلها.</p>
+      </div>
+      <div class="toggle" role="tablist" aria-label="اختيار المسار">
+        <button type="button" id="toggle-arabic" class="on">العربي</button>
+        <button type="button" id="toggle-math">الحساب</button>
+      </div>
+      <div class="stages" id="stages"></div>
     </div>
   </section>
 
-  <!-- 5) Samples -->
-  <section id="samples">
-    <div class="sec-head reveal">
-      <span class="eyebrow">ولي الأمر هيشوف إيه؟</span>
-      <h2>شغل منظم باسمها، بيوصلك أول بأول</h2>
-      <p>مش درس وخلاص. أوراق عمل وبطاقة متابعة وتقرير شهري وشهادة إتمام، كلها بهويتها واسم منهجها، عشان تشوفي تقدم طفلك بعينك.</p>
-    </div>
-    <div class="samples">
-
-      <article class="sample reveal">
-        <div class="doc">
-          <span class="model-tag">نموذج</span>
-          <div class="doc-head"><div class="doc-mono">خ</div><b>ورقة عمل — لغة عربية<small>منهج الأستاذة خلود أبو الخير</small></b></div>
-          <div class="big-letter">ب</div>
-          <div class="sound-row"><span>بَ</span><span>بِ</span><span>بُ</span></div>
-          <div class="trace-row">ب ب ب</div>
-        </div>
-        <h3>ورقة عمل عربي</h3>
-        <p>اسمع وانطق من المخرج، أشكال الحرف في الكلمة، تتبّع وتوصيل، وواجب وتقييم بالنجوم.</p>
-      </article>
-
-      <article class="sample reveal">
-        <div class="doc">
-          <span class="model-tag">نموذج</span>
-          <div class="doc-head"><div class="doc-mono">خ</div><b>ورقة عمل — حساب<small>منهج الأستاذة خلود أبو الخير</small></b></div>
-          <div class="big-letter" style="color:var(--coral)">٥</div>
-          <div class="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
-          <div class="math-eq">٥ = <span class="c">٢</span> + <span class="c">٣</span></div>
-        </div>
-        <h3>ورقة عمل حساب</h3>
-        <p>عدّ ولوّن، وصّل الكمية بالرمز، اكتب الرقم، قارن أكبر وأصغر، وفكّك العدد.</p>
-      </article>
-
-      <article class="sample reveal">
-        <div class="doc">
-          <span class="model-tag">نموذج</span>
-          <div class="doc-head"><div class="doc-mono">خ</div><b>بطاقة متابعة طالب<small>اسم الطالب: …………………</small></b></div>
-          <div class="bar-row"><span>العربي</span><div class="bar"><i style="width:62%"></i></div></div>
-          <div class="bar-row"><span>الحساب</span><div class="bar coral"><i style="width:45%"></i></div></div>
-          <ul class="checks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مرحلة أتقنها</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مرحلة أتقنها</li>
-            <li class="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>الخطوة الجاية</li>
-          </ul>
-        </div>
-        <h3>بطاقة متابعة</h3>
-        <p>مستوى طفلك في العربي والحساب منفصلين، ومراحل المنهج وحالة كل مرحلة، والخطوة الجاية واضحة.</p>
-      </article>
-
-      <article class="sample reveal">
-        <div class="doc">
-          <span class="model-tag">نموذج</span>
-          <div class="doc-head"><div class="doc-mono">خ</div><b>تقرير ولي الأمر الشهري<small>مع الأستاذة خلود أبو الخير</small></b></div>
-          <p class="report-line"><b>اتعلم إيه الشهر ده:</b> ……………………</p>
-          <p class="report-line"><b>نقاط قوته:</b> ……………………</p>
-          <p class="report-line"><b>خطة الشهر الجاي:</b> ……………………</p>
-          <p class="report-line"><b>دور البيت في عشر دقايق:</b> ……………</p>
-        </div>
-        <h3>تقرير شهري لولي الأمر</h3>
-        <p>تقدم المادتين ونقاط القوة واللي جاي، بصوتها هي، بيوصلك جاهز على واتساب كل شهر.</p>
-      </article>
-
-      <article class="sample reveal">
-        <div class="doc">
-          <span class="model-tag">نموذج</span>
-          <div class="cert">
-            <div class="cert-title">شهادة بطل التأسيس</div>
-            <div class="cert-name">اسم الطالب</div>
-            <p style="font-size:.84rem;color:var(--muted)">أتمّ مستوى من منهج الأستاذة خلود أبو الخير بنجاح</p>
-            <div class="seal">خ</div>
-          </div>
-        </div>
-        <h3>شهادة إتمام مستوى</h3>
-        <p>كل مستوى بيخلص بشهادة باسم الطفل، لحظة فخر له وليكي، ودافع يكمل اللي بعده.</p>
-      </article>
-
-      <article class="sample reveal">
-        <div class="doc">
-          <span class="model-tag">نموذج</span>
-          <div class="doc-head"><div class="doc-mono">خ</div><b>اختبار إتقان مرحلة<small>قبل الانتقال للخطوة الجاية</small></b></div>
-          <ul class="checks" style="margin-top:16px">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>يقرأ كلمة ثلاثية من غير وقوف</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>يميز أصوات الحروف المتشابهة</li>
-            <li class="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>يكتب الحرف في أشكاله</li>
-          </ul>
-        </div>
-        <h3>اختبار إتقان قصير</h3>
-        <p>آخر كل مرحلة اختبار بسيط، الطفل ما بيتنقلش للي بعدها غير لما يعديه بثقة.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 6) How acceptance works -->
-  <section id="acceptance">
-    <div class="sec-head reveal">
-      <span class="eyebrow">إزاي بيتم القبول؟</span>
-      <h2>من أول رسالة لحد أول حصة، خطوات واضحة</h2>
-      <p>مفيش التزام من أول لحظة. بنتعرف على طفلك ومستواه الأول، وبعدها القرار ليكي على بينة.</p>
-    </div>
-    <div class="accept">
-      <article class="accept-card reveal"><div class="n">١</div><h3>تسجيل الاهتمام</h3><p>املي نموذج التسجيل تحت: اسم الطفل وسنه وتفضيلك أونلاين ولا أوفلاين ورقم واتسابك، وابعتي الرسالة الجاهزة.</p></article>
-      <article class="accept-card reveal"><div class="n">٢</div><h3>اختبار تحديد مستوى</h3><p>حصة تعريفية تشوف فيها الأستاذة خلود طفلك واقف فين بالظبط في العربي والحساب، كل مادة لوحدها.</p></article>
-      <article class="accept-card reveal"><div class="n">٣</div><h3>قرار أونلاين ولا أوفلاين</h3><p>على حسب مستوى الطفل وظروف البيت، بتتفقوا على الشكل الأنسب له والمواعيد الثابتة.</p></article>
-      <article class="accept-card reveal"><div class="n">٤</div><h3>بداية الاشتراك الشهري</h3><p>خطة على مقاسه بمراحل منهجها تبدأ من نقطته هو، ودروس فردية طالب طالب.</p></article>
-      <article class="accept-card reveal"><div class="n">٥</div><h3>متابعة كل حصة</h3><p>بعد كل حصة تعرفي «النهاردة أخد كذا» والواجب المطلوب، وكل شهر تقرير كامل بتقدمه في المادتين.</p></article>
-    </div>
-  </section>
-
-  <!-- 7) Registration -->
-  <section id="register">
-    <div class="booking reveal">
-      <div class="booking-in">
-        <div>
-          <h2>التسجيل مفتوح</h2>
-          <p class="lead">سجّلي اهتمامك بحصة تعريفية لطفلك، والأستاذة خلود تتواصل معاكي على واتساب بالمواعيد المتاحة وخطوة تحديد المستوى.</p>
-          <div class="start-steps">
-            <div class="start-step"><div class="n">١</div><div><b>املي النموذج</b><p>اسم الطفل وسنه وتفضيلك أونلاين ولا أوفلاين ورقم واتسابك.</p></div></div>
-            <div class="start-step"><div class="n">٢</div><div><b>ابعتي على واتساب على طول</b><p>زرار التسجيل بيفتح واتساب الأستاذة خلود مباشرة برسالة جاهزة فيها بيانات طفلك، دوسي إرسال وخلاص.</p></div></div>
-            <div class="start-step"><div class="n">٣</div><div><b>استني ردها</b><p>هي ترد عليكي بموعد الحصة التعريفية وتحديد مستوى طفلك.</p></div></div>
-          </div>
-          <a class="wa-contact" href="https://wa.me/201156413318" target="_blank" rel="noopener" aria-label="مراسلة الأستاذة خلود أبو الخير على واتساب">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-            <span>
-              <span class="wa-contact-label">واتساب الأستاذة خلود للتسجيل والاستفسار</span>
-              <span class="wa-contact-number" dir="ltr">01156413318</span>
-            </span>
-          </a>
-        </div>
-        <div class="book-card">
-          <div class="price-note">نموذج تسجيل اهتمام</div>
-          <p>اشتراك شهري بدروس فردية — تفاصيله وعدد الحصص تتفقوا عليها بعد تحديد المستوى.</p>
-          <form class="reg-form" id="regForm" novalidate>
-            <label>اسم الطفل
-              <input type="text" id="childName" name="childName" autocomplete="off" placeholder="مثال: يوسف أحمد" required>
-            </label>
-            <label>سن الطفل
-              <input type="number" id="childAge" name="childAge" min="3" max="12" inputmode="numeric" placeholder="مثال: ٥" required>
-            </label>
-            <div>
-              <span style="font-weight:700;color:var(--teal-2);font-size:.95rem;display:block;margin-bottom:6px">تفضلي الحصص إزاي؟</span>
-              <div class="choice" role="radiogroup" aria-label="أونلاين أو أوفلاين">
-                <label><input type="radio" name="mode" value="أونلاين" checked><span>أونلاين</span></label>
-                <label><input type="radio" name="mode" value="أوفلاين"><span>أوفلاين</span></label>
-              </div>
-            </div>
-            <label>رقم واتساب ولي الأمر
-              <input type="tel" id="parentPhone" name="parentPhone" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
-            </label>
-            <button class="btn btn-coral" type="submit" style="justify-content:center">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-              ابعتي التسجيل على واتساب الأستاذة خلود
-            </button>
-            <p class="form-note">النموذج ما بيخزّنش أي بيانات في أي مكان — بيفتح واتساب على جهازك برسالة جاهزة، وإنتي اللي تدوسي إرسال بنفسك.</p>
-          </form>
-          <div class="msg-preview" id="msgPreview" aria-live="polite">
-            <b>رسالتك جاهزة للإرسال:</b>
-            <pre id="msgText"></pre>
-            <div class="msg-actions">
-              <a class="btn btn-teal" id="waLink" href="#" target="_blank" rel="noopener" hidden>افتحي واتساب وابعتى</a>
-              <button class="btn btn-teal" id="copyBtn" type="button">انسخي الرسالة</button>
-            </div>
-          </div>
-        </div>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>إزاي بيتم القبول؟</h2>
+        <p>خمس خطوات بسيطة من أول التسجيل لحد أول حصة.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card"><div class="n">١</div><h3>التسجيل</h3>
+          <p>املأ نموذج التسجيل تحت أو ابعت واتساب، وهنرد عليك بسرعة.</p></div>
+        <div class="step-card"><div class="n">٢</div><h3>اختبار تحديد مستوى</h3>
+          <p>لقاء قصير ولطيف نعرف فيه مستوى الطفل ونقطة البداية الصح.</p></div>
+        <div class="step-card"><div class="n">٣</div><h3>قرار أونلاين ولا أوفلاين</h3>
+          <p>نتفق على الطريقة الأنسب للطفل والمواعيد الأسبوعية الثابتة.</p></div>
+        <div class="step-card"><div class="n">٤</div><h3>بداية الاشتراك</h3>
+          <p>اشتراك شهري واضح بعدد حصص معروف، وتبدأ الحصص الفردية.</p></div>
+        <div class="step-card"><div class="n">٥</div><h3>متابعة مستمرة</h3>
+          <p>بعد كل حصة تعرف ابنك أخد إيه وواجبه، وتقرير تقدم دوري.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 8) FAQ -->
-  <section id="faq">
-    <div class="sec-head reveal">
-      <span class="eyebrow">أسئلة بتتسأل كتير</span>
-      <h2>قبل ما تحجزي، اطمني</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal">
-        <summary>ابني لسه ما بيمسكش القلم، ينفع يبدأ؟</summary>
-        <p>أيوه، وده أصلًا أول شغلنا. المنهج بيبدأ بتجهيز اليد ومسكة القلم الصحيحة بأنشطة بسيطة قبل أي حرف، فالطفل يدخل الكتابة وهو جاهز، مش وهو بيعاني.</p>
-      </details>
-      <details class="reveal">
-        <summary>الأونلاين ينفع لسن صغير؟</summary>
-        <p>ينفع لأن الحصة فردية ومركزة على طفلك لوحده، ومتقسمة مراجعة وجديد بالحواس وتدريب ولعبة، فالانتباه ما بيقعش. ولو حسيتي إن الأوفلاين أنسب له، نفس المنهج والمتابعة متاحين وجهًا لوجه.</p>
-      </details>
-      <details class="reveal">
-        <summary>بتتابعي تقدمه إزاي؟</summary>
-        <p>كل طفل له بطاقة متابعة بمستواه في العربي والحساب منفصلين ومراحل المنهج وحالة كل مرحلة، وكل شهر بيوصلك تقرير على واتساب: اتعلم إيه، نقاط قوته، وخطة الشهر الجاي.</p>
-      </details>
-      <details class="reveal">
-        <summary>ابني متأخر عن سنه، هيبدأ من الصفر؟</summary>
-        <p>هيبدأ من النقطة اللي هو واقف عندها فعلًا، مش من الصفر وخلاص. الحصة التعريفية بتحدد مستواه في كل مادة، والخطة بتتبني على مقاسه، والإتقان قبل الانتقال بيضمن إن مفيش فجوات قديمة تفضل معاه.</p>
-      </details>
+  <section id="register" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>نموذج التسجيل</h2>
+        <p>املأ البيانات وهنكلمك نحدد موعد اختبار تحديد المستوى.</p>
+      </div>
+      <form class="register-box" id="register-form">
+        <div class="grid2">
+          <div class="field"><label for="reg-child">اسم الطفل</label>
+            <input type="text" id="reg-child" required autocomplete="off" placeholder="مثال: يوسف أحمد"></div>
+          <div class="field"><label for="reg-age">سن الطفل</label>
+            <input type="number" id="reg-age" required min="3" max="9" placeholder="مثال: ٥"></div>
+          <div class="field"><label for="reg-parent">اسم ولي الأمر</label>
+            <input type="text" id="reg-parent" required autocomplete="off" placeholder="اسم الأب أو الأم"></div>
+          <div class="field"><label for="reg-wa">رقم واتساب ولي الأمر</label>
+            <input type="tel" id="reg-wa" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div class="field">
+          <label>تفضّل الحصص إزاي؟</label>
+          <div class="mode-pick">
+            <label><input type="radio" name="reg-mode" value="online" checked><span>أونلاين</span></label>
+            <label><input type="radio" name="reg-mode" value="offline"><span>أوفلاين</span></label>
+            <label><input type="radio" name="reg-mode" value="either"><span>اللي يناسبكم</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="reg-note">ملحوظة (اختياري)</label>
+          <textarea id="reg-note" placeholder="أي حاجة تحب الأستاذة تعرفها عن الطفل قبل الاختبار"></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-wa" id="reg-submit">إرسال طلب التسجيل عبر واتساب</button>
+        </div>
+      </form>
     </div>
   </section>
 
+  <footer>
+    <div class="wrap">
+      <div class="mono" aria-hidden="true">خ</div>
+      <p><b>الأستاذة خلود أبو الخير</b> — تأسيس عربي وحساب KG</p>
+      <p>«الصوت قبل الشكل… والكمية قبل الرمز»</p>
+      <p style="margin-top:8px">واتساب:
+        <a href="https://wa.me/201156413318" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700"><bdi>01156413318</bdi></a></p>
+    </div>
+  </footer>
 </main>
 
-<!-- 9) Closing -->
-<footer>
-  <div class="wrap foot-in">
-    <div class="foot-mono" aria-hidden="true">خ</div>
-    <h2>مع الأستاذة خلود أبو الخير</h2>
-    <p class="motto">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
-    <p style="color:#cfd8cf;max-width:520px">تأسيس لغة عربية وحساب من الصفر، دروس فردية أونلاين وأوفلاين، ومتابعة توصلك كل شهر.</p>
-    <a class="btn btn-coral" href="#register" style="margin-top:16px">سجّلي اهتمامك بحصة تعريفية</a>
-    <p class="foot-small">التسجيل مفتوح — دروس فردية أونلاين وأوفلاين، ومتابعة توصلك كل شهر</p>
+<!-- ===================== دخول الأستاذة ===================== -->
+<main id="view-login" class="hidden">
+  <div class="wrap">
+    <form class="center-card" id="login-form">
+      <div class="mono" aria-hidden="true">خ</div>
+      <h2>دخول الأستاذة</h2>
+      <p class="lead">أهلًا بيكي يا أستاذة خلود. ادخلي بالإيميل والباسورد بتوعك عشان توصلي لداشبوردك.</p>
+      <div class="field"><label for="login-email">الإيميل</label>
+        <input type="email" id="login-email" required autocomplete="username" dir="ltr" placeholder="name@example.com"></div>
+      <div class="field"><label for="login-pass">الباسورد</label>
+        <input type="password" id="login-pass" required autocomplete="current-password" dir="ltr"></div>
+      <button type="submit" class="btn btn-teal" id="login-submit">Sign in — دخول</button>
+      <button type="button" class="back-link" data-go="public">رجوع للصفحة الرئيسية</button>
+    </form>
   </div>
-</footer>
+</main>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- ===================== داشبورد الأستاذة ===================== -->
+<main id="view-dashboard" class="hidden">
+  <div class="wrap">
+    <div class="dash-head">
+      <span class="mono" aria-hidden="true">خ</span>
+      <div>
+        <h2>داشبورد الأستاذة خلود</h2>
+        <p class="who" id="dash-who"></p>
+      </div>
+      <div class="spacer">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">تحديث البيانات</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-signout">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-students">٠</b><span>طالب نشط</span></div>
+      <div class="stat"><b id="stat-today">٠</b><span>حصة النهاردة</span></div>
+      <div class="stat"><b id="stat-apps">٠</b><span>طلب تسجيل جديد</span></div>
+      <div class="stat"><b id="stat-unpaid">٠</b><span>اشتراك مستحق</span></div>
+    </div>
+
+    <nav class="tabs no-print" aria-label="أقسام الداشبورد">
+      <button type="button" data-tab="apps" class="on">طلبات التسجيل</button>
+      <button type="button" data-tab="students">طلابي</button>
+      <button type="button" data-tab="today">حصص النهاردة</button>
+      <button type="button" data-tab="lesson">تسجيل حصة</button>
+      <button type="button" data-tab="subs">الاشتراكات</button>
+      <button type="button" data-tab="progress">خريطة التقدم</button>
+      <button type="button" data-tab="worksheets">أوراق العمل</button>
+    </nav>
+
+    <!-- طلبات التسجيل -->
+    <section class="panel" data-panel="apps">
+      <h3>طلبات التسجيل</h3>
+      <div id="apps-list"></div>
+    </section>
+
+    <!-- طلابي -->
+    <section class="panel hidden" data-panel="students">
+      <h3 id="student-form-title">إضافة طالب جديد</h3>
+      <form id="student-form">
+        <input type="hidden" id="st-id">
+        <div class="grid2">
+          <div class="field"><label for="st-name">اسم الطالب</label>
+            <input type="text" id="st-name" required></div>
+          <div class="field"><label for="st-age">السن</label>
+            <input type="number" id="st-age" min="3" max="12"></div>
+          <div class="field"><label for="st-parent">اسم ولي الأمر</label>
+            <input type="text" id="st-parent"></div>
+          <div class="field"><label for="st-wa">واتساب ولي الأمر</label>
+            <input type="tel" id="st-wa" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label for="st-mode">طريقة الحصص</label>
+            <select id="st-mode"><option value="online">أونلاين</option><option value="offline">أوفلاين</option></select></div>
+          <div class="field"><label for="st-meet">رابط Google Meet (لو أونلاين)</label>
+            <input type="text" id="st-meet" dir="ltr" placeholder="https://meet.google.com/..."></div>
+        </div>
+        <div id="st-new-extras">
+          <div class="field"><label>أيام الحصص الأسبوعية</label>
+            <div class="days" id="st-days"></div></div>
+          <div class="grid2">
+            <div class="field"><label for="st-time">ميعاد الحصة</label>
+              <input type="time" id="st-time" value="17:00"></div>
+            <div class="field"><label for="st-duration">مدة الحصة (دقيقة)</label>
+              <input type="number" id="st-duration" value="45" min="15" max="180"></div>
+            <div class="field"><label for="st-amount">قيمة الاشتراك الشهري (جنيه)</label>
+              <input type="number" id="st-amount" min="0" placeholder="مثال: ٨٠٠"></div>
+            <div class="field"><label for="st-sessions">عدد حصص الاشتراك</label>
+              <input type="number" id="st-sessions" min="1" value="8"></div>
+            <div class="field"><label for="st-start">تاريخ بداية الاشتراك</label>
+              <input type="date" id="st-start"></div>
+            <div class="field"><label class="checkline" style="margin-top:26px">
+              <input type="checkbox" id="st-paid"> الاشتراك مدفوع</label></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-teal" id="st-submit">حفظ الطالب</button>
+          <button type="button" class="btn btn-ghost hidden" id="st-cancel-edit">إلغاء التعديل</button>
+        </div>
+      </form>
+      <h4>كل الطلاب</h4>
+      <div id="students-list"></div>
+    </section>
+
+    <!-- حصص النهاردة -->
+    <section class="panel hidden" data-panel="today">
+      <h3 id="today-title">حصص النهاردة</h3>
+      <div id="today-list"></div>
+    </section>
+
+    <!-- تسجيل حصة -->
+    <section class="panel hidden" data-panel="lesson">
+      <h3>تسجيل حصة</h3>
+      <form id="lesson-form">
+        <div class="grid2">
+          <div class="field"><label for="ls-student">الطالب</label>
+            <select id="ls-student" required></select></div>
+          <div class="field"><label for="ls-date">تاريخ الحصة</label>
+            <input type="date" id="ls-date" required></div>
+          <div class="field"><label for="ls-subject">المادة</label>
+            <select id="ls-subject"><option value="arabic">عربي</option><option value="math">حساب</option></select></div>
+          <div class="field"><label for="ls-attended">الحضور</label>
+            <select id="ls-attended"><option value="true">حضر</option><option value="false">غاب</option></select></div>
+        </div>
+        <div class="field"><label for="ls-taught">أخد إيه النهاردة؟</label>
+          <textarea id="ls-taught" placeholder="مثال: حرف الباء بالفتحة، قرأ كلمات: باب، بطّة، كتاب"></textarea></div>
+        <div class="field"><label for="ls-homework">واجب البطل</label>
+          <textarea id="ls-homework" placeholder="مثال: تتبّع حرف الباء صفحة كاملة وقراءة الكلمات ثلاث مرات"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label>نجوم النهاردة</label>
+            <div class="stars-pick" id="ls-stars" role="radiogroup" aria-label="عدد النجوم"></div></div>
+          <div class="field"><label for="ls-note">ملحوظة داخلية (مش بتظهر لولي الأمر)</label>
+            <input type="text" id="ls-note"></div>
+        </div>
+        <button type="submit" class="btn btn-coral" style="width:100%">حفظ الحصة</button>
+      </form>
+      <h4>آخر الحصص المسجلة</h4>
+      <div id="lessons-list"></div>
+    </section>
+
+    <!-- الاشتراكات -->
+    <section class="panel hidden" data-panel="subs">
+      <h3>الاشتراكات</h3>
+      <div id="subs-list"></div>
+      <h4>إضافة اشتراك جديد لطالب موجود</h4>
+      <form id="sub-form">
+        <div class="grid2">
+          <div class="field"><label for="sb-student">الطالب</label>
+            <select id="sb-student" required></select></div>
+          <div class="field"><label for="sb-amount">القيمة (جنيه)</label>
+            <input type="number" id="sb-amount" min="0" required></div>
+          <div class="field"><label for="sb-sessions">عدد الحصص</label>
+            <input type="number" id="sb-sessions" min="1" value="8" required></div>
+          <div class="field"><label for="sb-start">تاريخ البداية</label>
+            <input type="date" id="sb-start" required></div>
+        </div>
+        <label class="checkline"><input type="checkbox" id="sb-paid"> مدفوع</label>
+        <button type="submit" class="btn btn-teal" style="width:100%;margin-top:10px">حفظ الاشتراك</button>
+      </form>
+    </section>
+
+    <!-- خريطة التقدم -->
+    <section class="panel hidden" data-panel="progress">
+      <h3>خريطة تقدم الطالب</h3>
+      <div class="grid2">
+        <div class="field"><label for="pg-student">الطالب</label>
+          <select id="pg-student"></select></div>
+        <div class="field"><label>المسار</label>
+          <div class="toggle" style="margin:0;max-width:none">
+            <button type="button" id="pg-arabic" class="on">العربي</button>
+            <button type="button" id="pg-math">الحساب</button>
+          </div></div>
+      </div>
+      <p class="legend">
+        <span><i style="background:#e8ddcb"></i>لسه ما بدأش</span>
+        <span><i style="background:var(--amber)"></i>بيتعلمها دلوقتي</span>
+        <span><i style="background:var(--ok)"></i>أتقنها</span>
+        <span>دوسي على المهارة عشان تنقليها للمرحلة اللي بعدها، وبتتحفظ على طول.</span>
+      </p>
+      <div id="progress-map"></div>
+    </section>
+
+    <!-- أوراق العمل -->
+    <section class="panel hidden" data-panel="worksheets">
+      <h3 class="no-print">مولّد أوراق العمل</h3>
+      <form id="ws-form" class="no-print">
+        <div class="grid2">
+          <div class="field"><label for="ws-type">نوع الورقة</label>
+            <select id="ws-type">
+              <option value="letter">تتبّع حرف</option>
+              <option value="number">تتبّع رقم</option>
+              <option value="words">قراءة وتتبّع كلمات</option>
+            </select></div>
+          <div class="field"><label for="ws-value" id="ws-value-label">الحرف</label>
+            <input type="text" id="ws-value" value="ب" maxlength="40"></div>
+          <div class="field"><label for="ws-student">اسم الطالب (اختياري)</label>
+            <input type="text" id="ws-student" placeholder="اسم البطل"></div>
+          <div class="field"><label for="ws-rows">عدد الصفوف</label>
+            <select id="ws-rows"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-teal">اعملي الورقة</button>
+          <button type="button" class="btn btn-coral" id="ws-print">طباعة الورقة</button>
+        </div>
+      </form>
+      <div id="ws-output"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== ولي الأمر ===================== -->
+<main id="view-parent" class="hidden">
+  <div class="wrap">
+    <form class="center-card" id="parent-form">
+      <div class="mono" aria-hidden="true">خ</div>
+      <h2>صفحة ولي الأمر</h2>
+      <p class="lead">ادخل كود الطالب اللي استلمته من الأستاذة خلود،
+      وهتشوف ابنك أخد إيه في آخر حصة وواجبه وتقدمه في المنهج.</p>
+      <div class="field"><label for="parent-code">كود الطالب</label>
+        <input type="text" id="parent-code" required autocomplete="off" dir="ltr"
+          style="text-align:center;font-size:22px;letter-spacing:3px;font-weight:700" placeholder="••••••"></div>
+      <button type="submit" class="btn btn-teal" id="parent-submit">عرض تقدم ابني</button>
+      <button type="button" class="back-link" data-go="public">رجوع للصفحة الرئيسية</button>
+    </form>
+    <div class="parent-result hidden" id="parent-result"></div>
+  </div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
-  // Curriculum tabs
-  var tabAr=document.getElementById('tab-ar'), tabMath=document.getElementById('tab-math');
-  var panelAr=document.getElementById('panel-ar'), panelMath=document.getElementById('panel-math');
-  function select(math){
-    tabAr.setAttribute('aria-selected', String(!math));
-    tabMath.setAttribute('aria-selected', String(math));
-    panelAr.hidden=math; panelMath.hidden=!math;
-  }
-  tabAr.addEventListener('click',function(){select(false)});
-  tabMath.addEventListener('click',function(){select(true)});
+/* ============================================================
+   إعدادات Supabase — حط القيم هنا بعد إنشاء المشروع
+   من Supabase → Settings → API
+   ============================================================ */
+const SUPABASE_URL = "https://swzydqzmyokzmgqpnjlz.supabase.co"; // من Supabase → Settings → API → Project URL
+const SUPABASE_ANON_KEY = "sb_publishable_15i6s8XFVpwSVbapQdsGYw_hIwB_zIf"; // من نفس المكان → anon public key
 
-// Registration interest form: opens WhatsApp to the teacher with a ready
-  // message built on-device from the form. Nothing is stored anywhere.
-  var TEACHER_WHATSAPP = '201156413318';
-  var toast=document.getElementById('toast'), timer=null;
-  function showToast(text){
-    toast.textContent=text;
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer=setTimeout(function(){toast.classList.remove('show')},3800);
-  }
-  var regForm=document.getElementById('regForm');
-  regForm.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var name=document.getElementById('childName').value.trim();
-    var age=document.getElementById('childAge').value.trim();
-    var phone=document.getElementById('parentPhone').value.trim();
-    var modeEl=regForm.querySelector('input[name="mode"]:checked');
-    var mode=modeEl?modeEl.value:'أونلاين';
-    if(!name||!age||!phone){
-      showToast('من فضلك كمّلي اسم الطفل وسنه ورقم واتسابك عشان نجهز الرسالة.');
-      return;
-    }
-    var msg='السلام عليكم أستاذة خلود،\n'
-      +'أنا ولي أمر الطفل/ة: '+name+'\n'
-      +'السن: '+age+' سنوات\n'
-      +'أفضل الحصص: '+mode+'\n'
-      +'رقم واتساب ولي الأمر: '+phone+'\n'
-      +'حابين نسجل اهتمامنا بحصة تعريفية وتحديد مستوى في العربي والحساب. شكرًا لحضرتك.';
-    document.getElementById('msgText').textContent=msg;
-    var preview=document.getElementById('msgPreview');
-    preview.classList.add('show');
-    var waUrl='https://wa.me/'+TEACHER_WHATSAPP+'?text='+encodeURIComponent(msg);
-    var waLink=document.getElementById('waLink');
-    waLink.href=waUrl;
-    waLink.hidden=false;
-    // Open WhatsApp directly; the preview below stays as a fallback
-    // (with the same link and a copy button) if the popup is blocked.
-    window.open(waUrl,'_blank','noopener');
-    preview.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
-  document.getElementById('copyBtn').addEventListener('click',function(){
-    var text=document.getElementById('msgText').textContent;
-    function done(){showToast('اتنسخت الرسالة — الصقيها في واتساب وابعتها للأستاذة خلود.');}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,function(){showToast('انسخي الرسالة يدويًا من المربع اللي فوق.');});
-    }else{
-      showToast('انسخي الرسالة يدويًا من المربع اللي فوق.');
-    }
-  });
+const TEACHER_WHATSAPP = "201156413318";
+const CONFIGURED = SUPABASE_URL.indexOf("PUT_YOUR") !== 0 && SUPABASE_ANON_KEY.indexOf("PUT_YOUR") !== 0;
+const sb = (CONFIGURED && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-  // Reveal on scroll
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+/* ---------- بيانات المنهج ---------- */
+const CURRICULUM = {
+  arabic: [
+    { stage: "تمهيدي: كلام ويد ومسكة قلم", desc: "تعبير شفهي، تجهيز عضلات اليد، مسكة القلم الصحيحة وخطوط ما قبل الكتابة.",
+      mastery: "يمسك القلم صح ويرسم الخطوط الأساسية بثبات",
+      skills: ["التعبير عن صورة بجملة", "مسكة القلم الصحيحة", "خطوط ما قبل الكتابة"] },
+    { stage: "الحروف والأصوات", desc: "أصوات الحروف العربية ومخارجها، وأشكال الحرف في أول الكلمة ووسطها وآخرها، وتمييز المتشابهات بالنقط.",
+      mastery: "ينطق كل حرف بصوته الصحيح ويميّزه عن شبيهه",
+      skills: ["أصوات الحروف ومخارجها", "أشكال الحرف في الكلمة", "تمييز الحروف المتشابهة"] },
+    { stage: "الحركات القصيرة", desc: "الفتحة والكسرة والضمة على كلمات ثلاثية مشكولة، وتركيب الأصوات لقراءة كلمة كاملة.",
+      mastery: "يقرأ كلمات ثلاثية مشكولة بالحركات الثلاث",
+      skills: ["الفتحة", "الكسرة", "الضمة", "قراءة كلمات ثلاثية"] },
+    { stage: "المدود", desc: "المد بالألف والياء والواو، والفرق بين الحركة القصيرة والمد في النطق والكتابة.",
+      mastery: "يميّز المد من الحركة القصيرة قراءة وكتابة",
+      skills: ["المد بالألف", "المد بالياء", "المد بالواو"] },
+    { stage: "السكون", desc: "الحرف الساكن في وسط الكلمة وآخرها، وقراءة كلمات فيها مقاطع ساكنة بسلاسة.",
+      mastery: "يقرأ كلمات فيها سكون من غير ما يحرّكه",
+      skills: ["السكون في وسط الكلمة", "السكون في آخر الكلمة"] },
+    { stage: "التنوين", desc: "تنوين الفتح والكسر والضم، ومتى يُكتب الألف مع تنوين الفتح ومتى لا يُكتب.",
+      mastery: "يقرأ ويكتب الكلمات المنوّنة بأنواعها الثلاثة",
+      skills: ["تنوين الفتح", "تنوين الكسر", "تنوين الضم"] },
+    { stage: "الشدة واللام الشمسية والقمرية", desc: "الحرف المشدد كحرفين في النطق، والفرق بين اللام الشمسية والقمرية في القراءة.",
+      mastery: "ينطق الشدة صح ويميّز اللام الشمسية من القمرية",
+      skills: ["الشدة", "اللام القمرية", "اللام الشمسية"] },
+    { stage: "قراءة جمل ونصوص قصيرة", desc: "قراءة جمل وقصص قصيرة مشكولة بطلاقة متزايدة، مع أسئلة فهم بسيطة بعد كل نص.",
+      mastery: "يقرأ نصًا قصيرًا ويجاوب عن أسئلة فهمه",
+      skills: ["قراءة جمل كاملة", "قراءة قصة قصيرة", "فهم المقروء"] },
+    { stage: "الإملاء والكتابة", desc: "إملاء منظور ثم غير منظور، والكتابة على السطر بحروف متناسقة ومسافات صحيحة بين الكلمات.",
+      mastery: "يكتب جملة إملاء غير منظور بخط واضح على السطر",
+      skills: ["إملاء منظور", "إملاء غير منظور", "الكتابة على السطر"] },
+    { stage: "استعداد نحو التأسيس", desc: "مدخل لطيف للنحو: الاسم والفعل والحرف، المذكر والمؤنث، والمفرد والجمع البسيط.",
+      mastery: "يميّز الاسم من الفعل ويحوّل المفرد لجمع بسيط",
+      skills: ["اسم وفعل وحرف", "مذكر ومؤنث", "مفرد وجمع"] }
+  ],
+  math: [
+    { stage: "الحس العددي", desc: "العدّ بالأشياء والأصابع، أكثر وأقل، والترتيب الأول والثاني والثالث قبل أي رموز.",
+      mastery: "يعدّ الأشياء بدقة ويميّز الأكثر من الأقل",
+      skills: ["العدّ بالأشياء", "أكثر وأقل", "الترتيب"] },
+    { stage: "الأعداد من ٠ إلى ١٠", desc: "قراءة وكتابة الأعداد حتى ١٠ وربط كل رقم بكمّيته الحقيقية، وخط الأعداد.",
+      mastery: "يربط كل رقم حتى ١٠ بكمّيته ويكتبه صح",
+      skills: ["قراءة الأعداد ٠-١٠", "كتابة الأعداد ٠-١٠", "ربط الرقم بالكمية"] },
+    { stage: "حتى ٢٠ والقيمة المكانية", desc: "الأعداد حتى ٢٠، وفكرة الآحاد والعشرات: الرقم مكانه بيغيّر قيمته.",
+      mastery: "يقرأ ويكتب حتى ٢٠ ويفكك العدد لآحاد وعشرات",
+      skills: ["الأعداد حتى ٢٠", "الآحاد والعشرات", "المقارنة بين عددين"] },
+    { stage: "الجمع والطرح", desc: "الجمع والطرح بالمحسوس ثم بالصور ثم بالرموز، ومسائل كلامية من حياة الطفل اليومية.",
+      mastery: "يحل جمعًا وطرحًا حتى ٢٠ ويفهم المسألة الكلامية",
+      skills: ["الجمع حتى ١٠", "الجمع حتى ٢٠", "الطرح حتى ١٠", "مسائل كلامية"] },
+    { stage: "الضرب كمجموعات متساوية", desc: "مدخل الضرب من غير حفظ: مجموعات متساوية وجمع متكرر، زي ٣ مجموعات في كل واحدة ٢.",
+      mastery: "يمثّل الضرب بمجموعات متساوية ويحسبه بالجمع المتكرر",
+      skills: ["المجموعات المتساوية", "الجمع المتكرر", "جداول بسيطة بالفهم"] }
+  ]
+};
+const WEEKDAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const MODE_LABEL = { online: "أونلاين", offline: "أوفلاين", either: "أيّهما يناسب" };
+const STATUS_LABEL = { new: "جديد", accepted: "تم القبول", rejected: "مرفوض" };
+
+/* ---------- أدوات ---------- */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+function esc(v){ return String(v == null ? "" : v)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function arNum(n){ return Number(n || 0).toLocaleString("ar-EG"); }
+function fmtDate(d){ if(!d) return "—";
+  try{ return new Date(d).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); }
+  catch(e){ return String(d); } }
+function fmtDateTime(d){ if(!d) return "—";
+  try{ return new Date(d).toLocaleString("ar-EG",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}); }
+  catch(e){ return String(d); } }
+function fmtTime(t){ if(!t) return "";
+  const p = String(t).split(":"); let h = parseInt(p[0],10); const m = p[1] || "00";
+  const ap = h >= 12 ? "مساءً" : "صباحًا"; h = h % 12; if(h === 0) h = 12;
+  return arNum(h) + ":" + arNum(m) + " " + ap; }
+function waLink(phone, text){
+  let p = String(phone || "").replace(/\D/g,"");
+  if(p.indexOf("0") === 0) p = "20" + p.slice(1);
+  return "https://wa.me/" + p + (text ? "?text=" + encodeURIComponent(text) : "");
+}
+let toastTimer = null;
+function toast(msg, isErr){
+  const t = $("#toast"); t.textContent = msg;
+  t.className = "show" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ""; }, 4200);
+}
+function needSetup(){
+  toast("الإعدادات لسه ما اتحطتش — العملية دي هتشتغل بعد ربط قاعدة البيانات. دلوقتي تقدر تستخدم واتساب.", true);
+}
+function dbError(error, fallback){
+  console.error(error);
+  const m = (error && error.message) || "";
+  if(/Invalid login credentials/i.test(m)) return "الإيميل أو الباسورد مش صح، جرّبي تاني.";
+  if(/Failed to fetch|NetworkError/i.test(m)) return "مش قادرين نوصل لقاعدة البيانات، اتأكدي من النت وجرّبي تاني.";
+  if(/row-level security|permission|policy/i.test(m)) return "العملية دي مش مسموحة بالصلاحيات الحالية.";
+  if(/duplicate|unique/i.test(m)) return "البيانات دي موجودة قبل كده.";
+  return fallback || "حصلت مشكلة، جرّبي تاني بعد شوية.";
+}
+function starsText(n){ n = Math.max(0, Math.min(5, Number(n) || 0));
+  return "★★★★★".slice(0,n) + "☆☆☆☆☆".slice(0,5-n); }
+
+/* ---------- التنقل بين الواجهات ---------- */
+const VIEWS = ["public","login","dashboard","parent"];
+function showView(name){
+  VIEWS.forEach(v => $("#view-" + v).classList.toggle("hidden", v !== name));
+  window.scrollTo({ top: 0 });
+}
+$("#brand-home").addEventListener("click", (e) => { e.preventDefault(); showView("public"); });
+$$("[data-go]").forEach(b => b.addEventListener("click", () => showView(b.dataset.go)));
+$$("[data-nav]").forEach(a => a.addEventListener("click", () => showView("public")));
+$("#nav-parent").addEventListener("click", () => showView("parent"));
+$("#nav-signin").addEventListener("click", () => {
+  if(currentUser) showView("dashboard"); else showView("login");
+});
+
+/* ---------- خريطة المنهج العامة ---------- */
+let publicTrack = "arabic";
+function renderStages(){
+  const list = CURRICULUM[publicTrack];
+  $("#stages").innerHTML = list.map((s, i) =>
+    '<article class="stage"><span class="step">' + arNum(i + 1) + "</span>" +
+    "<h3>" + esc(s.stage) + "</h3><p>" + esc(s.desc) + "</p>" +
+    '<div class="mastery"><b>علامة الإتقان:</b> ' + esc(s.mastery) + "</div></article>"
+  ).join("");
+  $("#toggle-arabic").classList.toggle("on", publicTrack === "arabic");
+  $("#toggle-math").classList.toggle("on", publicTrack === "math");
+}
+$("#toggle-arabic").addEventListener("click", () => { publicTrack = "arabic"; renderStages(); });
+$("#toggle-math").addEventListener("click", () => { publicTrack = "math"; renderStages(); });
+renderStages();
+
+/* ---------- نموذج التسجيل العام ---------- */
+function registerData(){
+  return {
+    child_name: $("#reg-child").value.trim(),
+    child_age: parseInt($("#reg-age").value, 10) || null,
+    parent_name: $("#reg-parent").value.trim(),
+    parent_whatsapp: $("#reg-wa").value.trim(),
+    mode: (document.querySelector('input[name="reg-mode"]:checked') || {}).value || "either",
+    note: $("#reg-note").value.trim() || null
+  };
+}
+$("#register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = registerData();
+  const text = "السلام عليكم أستاذة خلود، عايز أسجّل ابني في التأسيس.\n" +
+    "اسم الطفل: " + d.child_name + (d.child_age ? " (السن " + d.child_age + ")" : "") + "\n" +
+    "ولي الأمر: " + d.parent_name + "\nرقم الواتساب: " + d.parent_whatsapp + "\n" +
+    "التفضيل: " + (MODE_LABEL[d.mode] || d.mode) +
+    (d.note ? "\nملحوظة: " + d.note : "");
+  const win = window.open("", "_blank");
+  const btn = $("#reg-submit"); btn.disabled = true; btn.textContent = "جاري الإرسال…";
+  if(sb){ await sb.from("applications").insert(d); }
+  btn.disabled = false; btn.textContent = "إرسال طلب التسجيل عبر واتساب";
+  const url = waLink(TEACHER_WHATSAPP, text);
+  if(win){ win.location.href = url; } else { window.location.href = url; }
+  toast("طلبك اتسجل، وواتساب فتح عشان تبعت الرسالة للأستاذة خلود.");
+  e.target.reset();
+});
+</script>
+
+<script>
+/* ============================================================
+   داشبورد الأستاذة
+   ============================================================ */
+let currentUser = null;
+let DB = { applications: [], students: [], schedule_slots: [], lessons: [],
+           subscriptions: [], skill_states: [], parent_access: [] };
+
+if(!CONFIGURED) $("#setup-banner").classList.remove("hidden");
+
+/* ---------- الدخول والخروج ---------- */
+$("#login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if(!sb){ needSetup(); return; }
+  const btn = $("#login-submit"); btn.disabled = true; btn.textContent = "جاري الدخول…";
+  const { data, error } = await sb.auth.signInWithPassword({
+    email: $("#login-email").value.trim(),
+    password: $("#login-pass").value
+  });
+  btn.disabled = false; btn.textContent = "Sign in — دخول";
+  if(error){ toast(dbError(error, "الدخول ما تمّش، اتأكدي من البيانات."), true); return; }
+  currentUser = data.user;
+  toast("أهلًا بيكي يا أستاذة خلود");
+  await enterDashboard();
+});
+$("#btn-signout").addEventListener("click", async () => {
+  if(sb) await sb.auth.signOut();
+  currentUser = null;
+  showView("public");
+  toast("تم تسجيل الخروج. مع السلامة يا أستاذة خلود.");
+});
+$("#btn-refresh").addEventListener("click", async () => { await loadAll(); toast("اتحدّثت البيانات."); });
+
+async function enterDashboard(){
+  $("#dash-who").textContent = currentUser ? ("مسجّلة دخول بـ " + currentUser.email) : "";
+  showView("dashboard");
+  await loadAll();
+}
+if(sb){
+  sb.auth.getSession().then(({ data }) => {
+    if(data && data.session){ currentUser = data.session.user; }
+  });
+  sb.auth.onAuthStateChange((_event, session) => {
+    currentUser = session ? session.user : null;
+  });
+}
+
+async function loadAll(){
+  if(!sb) return;
+  const queries = [
+    ["applications", sb.from("applications").select("*").order("created_at", { ascending: false })],
+    ["students", sb.from("students").select("*").order("name")],
+    ["schedule_slots", sb.from("schedule_slots").select("*").order("start_time")],
+    ["lessons", sb.from("lessons").select("*").order("lesson_date", { ascending: false }).limit(200)],
+    ["subscriptions", sb.from("subscriptions").select("*").order("start_date", { ascending: false })],
+    ["skill_states", sb.from("skill_states").select("*")],
+    ["parent_access", sb.from("parent_access").select("*")]
+  ];
+  for(const [key, q] of queries){
+    const { data, error } = await q;
+    if(error){ toast(dbError(error, "مش قادرين نحمّل بعض البيانات."), true); DB[key] = []; }
+    else DB[key] = data || [];
+  }
+  renderAll();
+}
+function studentById(id){ return DB.students.find(s => s.id === id) || {}; }
+function activeStudents(){ return DB.students.filter(s => s.active !== false); }
+
+function renderAll(){
+  renderStats(); renderApps(); renderStudents(); renderToday();
+  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress();
+}
+function renderStats(){
+  const today = new Date().getDay();
+  $("#stat-students").textContent = arNum(activeStudents().length);
+  $("#stat-today").textContent = arNum(DB.schedule_slots.filter(s =>
+    s.weekday === today && studentById(s.student_id).active !== false).length);
+  $("#stat-apps").textContent = arNum(DB.applications.filter(a => a.status === "new").length);
+  $("#stat-unpaid").textContent = arNum(DB.subscriptions.filter(s => !s.paid).length);
+}
+
+/* ---------- التبويبات ---------- */
+$$(".tabs button").forEach(btn => btn.addEventListener("click", () => {
+  $$(".tabs button").forEach(b => b.classList.toggle("on", b === btn));
+  $$("[data-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== btn.dataset.tab));
+}));
+function goTab(name){
+  const btn = document.querySelector('.tabs button[data-tab="' + name + '"]');
+  if(btn) btn.click();
+}
+
+/* ---------- طلبات التسجيل ---------- */
+function emptyState(title, text){
+  return '<div class="empty"><div class="big">خ</div><b>' + esc(title) + "</b><p>" + esc(text) + "</p></div>";
+}
+function renderApps(){
+  const box = $("#apps-list");
+  if(!DB.applications.length){
+    box.innerHTML = emptyState("لسه مفيش طلبات تسجيل",
+      "أول ما ولي أمر يملأ نموذج التسجيل في الصفحة العامة، طلبه هيظهر هنا على طول.");
+    return;
+  }
+  box.innerHTML = DB.applications.map(a => {
+    const badge = a.status === "accepted" ? "b-ok" : a.status === "rejected" ? "b-no" : "b-new";
+    const decided = a.decided_mode ? ' <span class="badge b-mode">' + esc(MODE_LABEL[a.decided_mode] || a.decided_mode) + "</span>" : "";
+    const test = a.placement_test_at
+      ? '<p class="meta">اختبار تحديد المستوى: <b>' + esc(fmtDateTime(a.placement_test_at)) + "</b></p>" : "";
+    const actions = a.status === "new" ?
+      '<div class="row-actions">' +
+        '<div class="grow"><label>موعد اختبار تحديد المستوى</label>' +
+          '<input type="datetime-local" id="test-' + a.id + '"></div>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="test" data-id="' + a.id + '">حفظ الموعد</button>' +
+      "</div>" +
+      '<div class="row-actions">' +
+        '<div class="grow"><label>قرار طريقة الحصص</label>' +
+          '<select id="decided-' + a.id + '">' +
+            '<option value="online"' + (a.mode === "online" ? " selected" : "") + '>أونلاين</option>' +
+            '<option value="offline"' + (a.mode === "offline" ? " selected" : "") + '>أوفلاين</option>' +
+          "</select></div>" +
+        '<button type="button" class="btn btn-teal btn-sm" data-act="accept" data-id="' + a.id + '">قبول وتحويل لطالب</button>' +
+        '<button type="button" class="btn btn-danger btn-sm" data-act="reject" data-id="' + a.id + '">رفض</button>' +
+        '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
+          esc(waLink(a.parent_whatsapp, "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير بخصوص تسجيل " + a.child_name)) +
+          '">واتساب ولي الأمر</a>' +
+      "</div>" : "";
+    return '<article class="card"><div class="card-head"><b>' + esc(a.child_name) + "</b>" +
+      '<span class="badge ' + badge + '">' + esc(STATUS_LABEL[a.status] || a.status) + "</span>" +
+      '<span class="badge b-mode">طلب: ' + esc(MODE_LABEL[a.mode] || a.mode || "—") + "</span>" + decided + "</div>" +
+      '<p class="meta">السن: ' + (a.child_age ? arNum(a.child_age) : "—") +
+      " · ولي الأمر: " + esc(a.parent_name || "—") +
+      ' · واتساب: <bdi>' + esc(a.parent_whatsapp || "—") + "</bdi>" +
+      " · وصل: " + esc(fmtDate(a.created_at)) + "</p>" +
+      (a.note ? '<p class="meta">ملحوظة: ' + esc(a.note) + "</p>" : "") + test + actions + "</article>";
+  }).join("");
+}
+$("#apps-list").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-act]"); if(!btn || !sb) return;
+  const id = btn.dataset.id;
+  const app = DB.applications.find(a => String(a.id) === String(id)); if(!app) return;
+  btn.disabled = true;
+  try{
+    if(btn.dataset.act === "test"){
+      const val = document.getElementById("test-" + id).value;
+      if(!val){ toast("اختاري موعد الاختبار الأول.", true); return; }
+      const { error } = await sb.from("applications")
+        .update({ placement_test_at: new Date(val).toISOString() }).eq("id", id);
+      if(error) throw error;
+      toast("اتحفظ موعد اختبار تحديد المستوى لـ " + app.child_name);
+    }
+    if(btn.dataset.act === "reject"){
+      const { error } = await sb.from("applications").update({ status: "rejected" }).eq("id", id);
+      if(error) throw error;
+      toast("اترفض طلب " + app.child_name);
+    }
+    if(btn.dataset.act === "accept"){
+      const decided = document.getElementById("decided-" + id).value;
+      const { error: insErr } = await sb.from("students").insert({
+        name: app.child_name, age: app.child_age, parent_name: app.parent_name,
+        parent_whatsapp: app.parent_whatsapp, mode: decided, active: true
       });
-    },{threshold:.12});
-    els.forEach(function(el){io.observe(el)});
-  }else{
-    els.forEach(function(el){el.classList.add('in')});
+      if(insErr) throw insErr;
+      const { error: updErr } = await sb.from("applications")
+        .update({ status: "accepted", decided_mode: decided }).eq("id", id);
+      if(updErr) throw updErr;
+      toast("مبروك! " + app.child_name + " بقى طالب رسمي. كمّلي مواعيده واشتراكه من تبويب «طلابي».");
+    }
+    await loadAll();
+  }catch(error){ toast(dbError(error), true); }
+  finally{ btn.disabled = false; }
+});
+
+/* ---------- طلابي ---------- */
+$("#st-days").innerHTML = WEEKDAYS.map((d, i) =>
+  '<label><input type="checkbox" name="st-day" value="' + i + '"><span>' + d + "</span></label>").join("");
+$("#st-start").value = new Date().toISOString().slice(0, 10);
+$("#sb-start").value = new Date().toISOString().slice(0, 10);
+$("#ls-date").value = new Date().toISOString().slice(0, 10);
+
+function parentCodeOf(studentId){
+  const row = DB.parent_access.find(p => p.student_id === studentId);
+  return row ? row.access_code : null;
+}
+function renderStudents(){
+  const box = $("#students-list");
+  if(!DB.students.length){
+    box.innerHTML = emptyState("لسه مفيش طلاب",
+      "ضيفي أول طالب من النموذج اللي فوق بمواعيده واشتراكه، أو اقبلي طلب تسجيل وهيتحوّل لطالب هنا.");
+    return;
   }
-})();
+  box.innerHTML = DB.students.map(s => {
+    const slots = DB.schedule_slots.filter(x => x.student_id === s.id)
+      .map(x => WEEKDAYS[x.weekday] + " " + fmtTime(x.start_time)).join(" · ");
+    const code = parentCodeOf(s.id);
+    const codeHtml = code
+      ? '<span class="code-chip">كود ولي الأمر: <bdi>' + esc(code) + "</bdi></span>"
+      : '<button type="button" class="btn btn-ghost btn-sm" data-st-act="code" data-id="' + s.id + '">إنشاء كود ولي الأمر</button>';
+    return '<article class="card"><div class="card-head"><b>' + esc(s.name) + "</b>" +
+      '<span class="badge b-mode">' + esc(MODE_LABEL[s.mode] || s.mode || "—") + "</span>" +
+      (s.active === false ? '<span class="badge b-off">موقوف</span>' : '<span class="badge b-ok">نشط</span>') + "</div>" +
+      '<p class="meta">' + (s.age ? "السن: " + arNum(s.age) + " · " : "") +
+      "ولي الأمر: " + esc(s.parent_name || "—") +
+      ' · واتساب: <bdi>' + esc(s.parent_whatsapp || "—") + "</bdi></p>" +
+      (slots ? '<p class="meta">المواعيد: ' + esc(slots) + "</p>" : '<p class="meta">لسه مفيش مواعيد أسبوعية متسجلة.</p>') +
+      '<div class="row-actions">' + codeHtml +
+      (s.meet_link ? '<a class="btn btn-teal btn-sm" target="_blank" rel="noopener" href="' + esc(s.meet_link) + '">دخول Google Meet</a>' : "") +
+      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
+        esc(waLink(s.parent_whatsapp, "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير بخصوص " + s.name)) + '">واتساب</a>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-st-act="edit" data-id="' + s.id + '">تعديل</button>' +
+      '<button type="button" class="btn btn-danger btn-sm" data-st-act="toggle" data-id="' + s.id + '">' +
+        (s.active === false ? "إعادة تفعيل" : "إيقاف") + "</button>" +
+      "</div></article>";
+  }).join("");
+}
+$("#students-list").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-st-act]"); if(!btn) return;
+  const s = DB.students.find(x => String(x.id) === String(btn.dataset.id)); if(!s) return;
+  if(btn.dataset.stAct === "edit"){
+    $("#st-id").value = s.id; $("#st-name").value = s.name || "";
+    $("#st-age").value = s.age || ""; $("#st-parent").value = s.parent_name || "";
+    $("#st-wa").value = s.parent_whatsapp || ""; $("#st-mode").value = s.mode || "online";
+    $("#st-meet").value = s.meet_link || "";
+    $("#st-new-extras").classList.add("hidden");
+    $("#st-cancel-edit").classList.remove("hidden");
+    $("#student-form-title").textContent = "تعديل بيانات " + s.name;
+    $("#st-submit").textContent = "حفظ التعديل";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  if(!sb){ needSetup(); return; }
+  btn.disabled = true;
+  try{
+    if(btn.dataset.stAct === "toggle"){
+      const { error } = await sb.from("students").update({ active: s.active === false }).eq("id", s.id);
+      if(error) throw error;
+      toast(s.active === false ? "اتفعّل " + s.name + " تاني." : "اتوقف " + s.name + " مؤقتًا.");
+    }
+    if(btn.dataset.stAct === "code"){
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const { error } = await sb.from("parent_access").insert({ student_id: s.id, access_code: code });
+      if(error) throw error;
+      toast("اتعمل كود ولي أمر " + s.name + ": " + code);
+    }
+    await loadAll();
+  }catch(error){ toast(dbError(error), true); }
+  finally{ btn.disabled = false; }
+});
+function resetStudentForm(){
+  $("#student-form").reset();
+  $("#st-id").value = "";
+  $("#st-start").value = new Date().toISOString().slice(0, 10);
+  $("#st-time").value = "17:00"; $("#st-duration").value = 45; $("#st-sessions").value = 8;
+  $("#st-new-extras").classList.remove("hidden");
+  $("#st-cancel-edit").classList.add("hidden");
+  $("#student-form-title").textContent = "إضافة طالب جديد";
+  $("#st-submit").textContent = "حفظ الطالب";
+}
+$("#st-cancel-edit").addEventListener("click", resetStudentForm);
+$("#student-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if(!sb){ needSetup(); return; }
+  const base = {
+    name: $("#st-name").value.trim(),
+    age: parseInt($("#st-age").value, 10) || null,
+    parent_name: $("#st-parent").value.trim() || null,
+    parent_whatsapp: $("#st-wa").value.trim() || null,
+    mode: $("#st-mode").value,
+    meet_link: $("#st-meet").value.trim() || null
+  };
+  const editId = $("#st-id").value;
+  const btn = $("#st-submit"); btn.disabled = true;
+  try{
+    if(editId){
+      const { error } = await sb.from("students").update(base).eq("id", editId);
+      if(error) throw error;
+      toast("اتحفظ تعديل " + base.name);
+    }else{
+      const { data, error } = await sb.from("students")
+        .insert(Object.assign({ active: true }, base)).select("id").single();
+      if(error) throw error;
+      const days = $$('input[name="st-day"]:checked').map(c => parseInt(c.value, 10));
+      if(days.length){
+        const { error: slotErr } = await sb.from("schedule_slots").insert(days.map(d => ({
+          student_id: data.id, weekday: d,
+          start_time: $("#st-time").value || "17:00",
+          duration_min: parseInt($("#st-duration").value, 10) || 45
+        })));
+        if(slotErr) throw slotErr;
+      }
+      const amount = parseFloat($("#st-amount").value);
+      if(!isNaN(amount)){
+        const paid = $("#st-paid").checked;
+        const { error: subErr } = await sb.from("subscriptions").insert({
+          student_id: data.id, amount: amount,
+          sessions_total: parseInt($("#st-sessions").value, 10) || 8,
+          start_date: $("#st-start").value || new Date().toISOString().slice(0, 10),
+          paid: paid, paid_at: paid ? new Date().toISOString() : null
+        });
+        if(subErr) throw subErr;
+      }
+      toast("اتضاف " + base.name + " بنجاح. أهلًا بيه في المنصة!");
+    }
+    resetStudentForm();
+    await loadAll();
+  }catch(error){ toast(dbError(error), true); }
+  finally{ btn.disabled = false; }
+});
+
+/* ---------- حصص النهاردة ---------- */
+function renderToday(){
+  const today = new Date().getDay();
+  $("#today-title").textContent = "حصص النهاردة — " + WEEKDAYS[today];
+  const slots = DB.schedule_slots
+    .filter(s => s.weekday === today && studentById(s.student_id).active !== false)
+    .sort((a, b) => String(a.start_time).localeCompare(String(b.start_time)));
+  const box = $("#today-list");
+  if(!slots.length){
+    box.innerHTML = emptyState("مفيش حصص النهاردة",
+      "يوم هادي يا أستاذة خلود. الحصص بتظهر هنا لوحدها من مواعيد كل طالب الأسبوعية.");
+    return;
+  }
+  box.innerHTML = slots.map(slot => {
+    const s = studentById(slot.student_id);
+    const done = DB.lessons.some(l => l.student_id === s.id &&
+      l.lesson_date === new Date().toISOString().slice(0, 10));
+    return '<article class="card"><div class="card-head"><b>' + esc(s.name) + "</b>" +
+      '<span class="badge b-mode">' + esc(MODE_LABEL[s.mode] || "") + "</span>" +
+      (done ? '<span class="badge b-ok">اتسجلت حصته النهاردة</span>' : '<span class="badge b-new">لسه ما اتسجلتش</span>') + "</div>" +
+      '<p class="meta">الساعة ' + esc(fmtTime(slot.start_time)) +
+      " · مدة الحصة " + arNum(slot.duration_min || 45) + " دقيقة</p>" +
+      '<div class="row-actions">' +
+      (s.meet_link ? '<a class="btn btn-teal btn-sm" target="_blank" rel="noopener" href="' + esc(s.meet_link) + '">دخول Google Meet</a>' : "") +
+      '<button type="button" class="btn btn-coral btn-sm" data-today-lesson="' + s.id + '">تسجيل الحصة</button>' +
+      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
+        esc(waLink(s.parent_whatsapp, "السلام عليكم، تذكير بحصة " + s.name + " النهاردة الساعة " + fmtTime(slot.start_time) + " مع الأستاذة خلود أبو الخير.")) +
+        '">تذكير واتساب</a>' +
+      "</div></article>";
+  }).join("");
+}
+$("#today-list").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-today-lesson]"); if(!btn) return;
+  goTab("lesson");
+  $("#ls-student").value = btn.dataset.todayLesson;
+  $("#ls-date").value = new Date().toISOString().slice(0, 10);
+});
+</script>
+
+<script>
+/* ---------- تسجيل حصة ---------- */
+let lessonStars = 5;
+function renderStarsPick(){
+  $("#ls-stars").innerHTML = [1,2,3,4,5].map(n =>
+    '<button type="button" data-star="' + n + '" class="' + (n <= lessonStars ? "on" : "") +
+    '" aria-label="' + n + ' نجوم">★</button>').join("");
+}
+$("#ls-stars").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-star]"); if(!b) return;
+  lessonStars = parseInt(b.dataset.star, 10); renderStarsPick();
+});
+renderStarsPick();
+
+function fillStudentSelects(){
+  const opts = activeStudents().map(s =>
+    '<option value="' + s.id + '">' + esc(s.name) + "</option>").join("");
+  const empty = '<option value="">— لسه مفيش طلاب —</option>';
+  ["#ls-student", "#sb-student", "#pg-student"].forEach(sel => {
+    const el = $(sel); const keep = el.value;
+    el.innerHTML = opts || empty;
+    if(keep) el.value = keep;
+  });
+}
+$("#lesson-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if(!sb){ needSetup(); return; }
+  if(!$("#ls-student").value){ toast("ضيفي طالب الأول من تبويب «طلابي».", true); return; }
+  const row = {
+    student_id: $("#ls-student").value,
+    lesson_date: $("#ls-date").value,
+    subject: $("#ls-subject").value,
+    attended: $("#ls-attended").value === "true",
+    taught: $("#ls-taught").value.trim() || null,
+    homework: $("#ls-homework").value.trim() || null,
+    stars: lessonStars,
+    note: $("#ls-note").value.trim() || null
+  };
+  const { error } = await sb.from("lessons").insert(row);
+  if(error){ toast(dbError(error), true); return; }
+  toast("اتسجلت الحصة. ولي الأمر يقدر يشوفها دلوقتي بكود الطالب.");
+  $("#ls-taught").value = ""; $("#ls-homework").value = ""; $("#ls-note").value = "";
+  await loadAll();
+});
+function renderLessons(){
+  const box = $("#lessons-list");
+  if(!DB.lessons.length){
+    box.innerHTML = emptyState("لسه مفيش حصص متسجلة", "أول حصة تسجليها هتظهر هنا وفي صفحة ولي الأمر.");
+    return;
+  }
+  box.innerHTML = DB.lessons.slice(0, 12).map(l => {
+    const s = studentById(l.student_id);
+    return '<article class="card"><div class="card-head"><b>' + esc(s.name || "طالب") + "</b>" +
+      '<span class="badge b-mode">' + (l.subject === "math" ? "حساب" : "عربي") + "</span>" +
+      (l.attended ? '<span class="badge b-ok">حضر</span>' : '<span class="badge b-no">غاب</span>') +
+      '<span style="color:var(--amber);letter-spacing:2px">' + starsText(l.stars) + "</span></div>" +
+      '<p class="meta">' + esc(fmtDate(l.lesson_date)) + "</p>" +
+      (l.taught ? "<p>أخد: " + esc(l.taught) + "</p>" : "") +
+      (l.homework ? '<p class="meta">واجب البطل: ' + esc(l.homework) + "</p>" : "") +
+      "</article>";
+  }).join("");
+}
+
+/* ---------- الاشتراكات ---------- */
+function consumedSessions(sub){
+  return DB.lessons.filter(l => l.student_id === sub.student_id && l.attended &&
+    (!sub.start_date || l.lesson_date >= sub.start_date)).length;
+}
+function renderSubs(){
+  const box = $("#subs-list");
+  if(!DB.subscriptions.length){
+    box.innerHTML = emptyState("لسه مفيش اشتراكات",
+      "الاشتراك بيتحط مع إضافة الطالب، أو ضيفي اشتراك جديد لطالب موجود من النموذج اللي تحت.");
+    return;
+  }
+  box.innerHTML = DB.subscriptions.map(sub => {
+    const s = studentById(sub.student_id);
+    const used = consumedSessions(sub);
+    const total = sub.sessions_total || 0;
+    const pct = total ? Math.min(100, Math.round(used / total * 100)) : 0;
+    const reminder = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير. " +
+      "تذكير لطيف باشتراك " + (s.name || "الطالب") + " الشهري وقيمته " + (sub.amount || "") +
+      " جنيه. شكرًا لثقتكم.";
+    return '<article class="card"><div class="card-head"><b>' + esc(s.name || "طالب") + "</b>" +
+      (sub.paid ? '<span class="badge b-ok">مدفوع</span>' : '<span class="badge b-new">مستحق</span>') + "</div>" +
+      '<p class="meta">القيمة: <b>' + arNum(sub.amount) + " جنيه</b> · بدأ: " + esc(fmtDate(sub.start_date)) +
+      (sub.paid && sub.paid_at ? " · اتدفع: " + esc(fmtDate(sub.paid_at)) : "") + "</p>" +
+      '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="meta">استهلك ' + arNum(used) + " من " + arNum(total) + " حصة" +
+      (total && used >= total ? " — الاشتراك خلّص حصصه، وقت التجديد." : "") + "</p>" +
+      '<div class="row-actions">' +
+      '<button type="button" class="btn ' + (sub.paid ? "btn-ghost" : "btn-teal") + ' btn-sm" data-sub-toggle="' + sub.id + '">' +
+        (sub.paid ? "رجوع لمستحق" : "تأكيد الدفع") + "</button>" +
+      (sub.paid ? "" : '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
+        esc(waLink(s.parent_whatsapp, reminder)) + '">رسالة تذكير واتساب</a>') +
+      "</div></article>";
+  }).join("");
+}
+$("#subs-list").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-sub-toggle]"); if(!btn || !sb) return;
+  const sub = DB.subscriptions.find(x => String(x.id) === String(btn.dataset.subToggle)); if(!sub) return;
+  btn.disabled = true;
+  const paid = !sub.paid;
+  const { error } = await sb.from("subscriptions")
+    .update({ paid: paid, paid_at: paid ? new Date().toISOString() : null }).eq("id", sub.id);
+  btn.disabled = false;
+  if(error){ toast(dbError(error), true); return; }
+  toast(paid ? "اتسجل الدفع. بارك الله فيكي." : "رجع الاشتراك مستحق.");
+  await loadAll();
+});
+$("#sub-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if(!sb){ needSetup(); return; }
+  if(!$("#sb-student").value){ toast("ضيفي طالب الأول من تبويب «طلابي».", true); return; }
+  const paid = $("#sb-paid").checked;
+  const { error } = await sb.from("subscriptions").insert({
+    student_id: $("#sb-student").value,
+    amount: parseFloat($("#sb-amount").value) || 0,
+    sessions_total: parseInt($("#sb-sessions").value, 10) || 8,
+    start_date: $("#sb-start").value,
+    paid: paid, paid_at: paid ? new Date().toISOString() : null
+  });
+  if(error){ toast(dbError(error), true); return; }
+  toast("اتضاف الاشتراك بنجاح.");
+  e.target.reset(); $("#sb-start").value = new Date().toISOString().slice(0, 10); $("#sb-sessions").value = 8;
+  await loadAll();
+});
+
+/* ---------- خريطة التقدم ---------- */
+let progressTrack = "arabic";
+$("#pg-arabic").addEventListener("click", () => { progressTrack = "arabic"; renderProgress(); });
+$("#pg-math").addEventListener("click", () => { progressTrack = "math"; renderProgress(); });
+$("#pg-student").addEventListener("change", renderProgress);
+function skillState(studentId, track, stage, skill){
+  const row = DB.skill_states.find(x => x.student_id === studentId && x.track === track &&
+    x.stage === stage && x.skill === skill);
+  return row ? row.state : "todo";
+}
+function renderProgress(){
+  $("#pg-arabic").classList.toggle("on", progressTrack === "arabic");
+  $("#pg-math").classList.toggle("on", progressTrack === "math");
+  const box = $("#progress-map");
+  const studentId = $("#pg-student").value;
+  if(!studentId){
+    box.innerHTML = emptyState("لسه مفيش طلاب", "ضيفي طالب الأول وبعدين تابعي تقدمه مهارة مهارة من هنا.");
+    return;
+  }
+  const mark = { todo: "○", learning: "◐", done: "✓" };
+  box.innerHTML = CURRICULUM[progressTrack].map((s, i) =>
+    '<div class="skill-stage"><h4>' + arNum(i + 1) + ". " + esc(s.stage) + "</h4>" +
+    '<div class="skills">' + s.skills.map(skill => {
+      const st = skillState(studentId, progressTrack, s.stage, skill);
+      return '<button type="button" class="skill ' + st + '" data-skill="' + esc(skill) +
+        '" data-stage="' + esc(s.stage) + '" data-state="' + st + '">' +
+        mark[st] + " " + esc(skill) + "</button>";
+    }).join("") + "</div></div>"
+  ).join("");
+}
+$("#progress-map").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-skill]"); if(!btn) return;
+  if(!sb){ needSetup(); return; }
+  const studentId = $("#pg-student").value; if(!studentId) return;
+  const next = { todo: "learning", learning: "done", done: "todo" }[btn.dataset.state] || "learning";
+  const row = { student_id: studentId, track: progressTrack,
+    stage: btn.dataset.stage, skill: btn.dataset.skill, state: next };
+  btn.disabled = true;
+  const { error } = await sb.from("skill_states")
+    .upsert(row, { onConflict: "student_id,track,stage,skill" });
+  btn.disabled = false;
+  if(error){ toast(dbError(error, "مش قادرين نحفظ حالة المهارة."), true); return; }
+  const existing = DB.skill_states.find(x => x.student_id === studentId &&
+    x.track === progressTrack && x.stage === row.stage && x.skill === row.skill);
+  if(existing) existing.state = next; else DB.skill_states.push(row);
+  renderProgress();
+  if(next === "done") toast("أتقنها! " + row.skill + " ✓");
+});
+
+/* ---------- أوراق العمل ---------- */
+const WS_LABELS = { letter: "الحرف", number: "الرقم", words: "الكلمات (افصلي بينها بمسافة)" };
+const WS_DEFAULTS = { letter: "ب", number: "٥", words: "باب بطّة كتاب" };
+$("#ws-type").addEventListener("change", (e) => {
+  $("#ws-value-label").textContent = WS_LABELS[e.target.value];
+  $("#ws-value").value = WS_DEFAULTS[e.target.value];
+});
+function buildWorksheet(){
+  const type = $("#ws-type").value;
+  const value = $("#ws-value").value.trim() || WS_DEFAULTS[type];
+  const name = $("#ws-student").value.trim();
+  const rows = parseInt($("#ws-rows").value, 10) || 4;
+  const titles = { letter: "تتبّع حرف «" + value + "»", number: "تتبّع رقم «" + value + "»",
+                   words: "اقرأ وتتبّع الكلمات" };
+  let body = "";
+  if(type === "words"){
+    const words = value.split(/\s+/).filter(Boolean);
+    for(let r = 0; r < rows; r++){
+      body += '<div class="trace-row">' + words.map((w, i) =>
+        '<span class="' + (r === 0 && i === 0 ? "solid" : "") + '">' + esc(w) + "</span>").join("") + "</div>";
+    }
+  }else{
+    const perRow = 6;
+    for(let r = 0; r < rows; r++){
+      body += '<div class="trace-row">' + Array.from({ length: perRow }, (_, i) =>
+        '<span class="' + (r === 0 && i === 0 ? "solid" : "") + '">' + esc(value) + "</span>").join("") + "</div>";
+    }
+  }
+  $("#ws-output").innerHTML =
+    '<div class="sheet" id="print-sheet">' +
+      '<div class="sheet-head"><span class="mono" aria-hidden="true">خ</span>' +
+      "<div><b>الأستاذة خلود أبو الخير — تأسيس عربي وحساب</b>" +
+      "<span>«الصوت قبل الشكل… والكمية قبل الرمز» · اسمع وانطق، شوف وميّز، العب وطبّق</span></div></div>" +
+      '<div class="name-line"><span>اسم البطل: <b>' + esc(name || "…………") + "</b></span>" +
+      "<span>التاريخ: <b>…………</b></span></div>" +
+      "<h3 style=\"color:var(--teal);text-align:center;margin:10px 0 4px\">" + esc(titles[type]) + "</h3>" +
+      body +
+      '<div class="sheet-foot"><div class="stars">☆ ☆ ☆ ☆ ☆</div>' +
+      "واجب البطل — توقيع الأستاذة خلود أبو الخير</div>" +
+    "</div>";
+}
+$("#ws-form").addEventListener("submit", (e) => { e.preventDefault(); buildWorksheet(); });
+$("#ws-print").addEventListener("click", () => {
+  if(!$("#print-sheet")) buildWorksheet();
+  window.print();
+});
+buildWorksheet();
+
+/* ============================================================
+   صفحة ولي الأمر
+   ============================================================ */
+$("#parent-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if(!sb){ needSetup(); return; }
+  const code = $("#parent-code").value.trim();
+  if(!code) return;
+  const btn = $("#parent-submit"); btn.disabled = true; btn.textContent = "جاري البحث…";
+  const { data, error } = await sb.rpc("parent_summary", { p_code: code });
+  btn.disabled = false; btn.textContent = "عرض تقدم ابني";
+  const box = $("#parent-result");
+  if(error){ toast(dbError(error, "مش قادرين نجيب البيانات دلوقتي، جرّب تاني."), true); return; }
+  const summary = Array.isArray(data) ? data[0] : data;
+  if(!summary || summary.error){
+    box.classList.add("hidden");
+    toast("الكود ده مش صح، اتأكد منه وجرّب تاني. لو المشكلة مستمرة كلّم الأستاذة خلود واتساب.", true);
+    return;
+  }
+  const last = summary.last_lesson || null;
+  const prog = summary.progress || {};
+  const pct = (done, total) => total ? Math.min(100, Math.round(done / total * 100)) : 0;
+  const todayCard = last ?
+    '<div class="today-card"><h3>' + esc(summary.student_name) + " أخد إيه في آخر حصة؟</h3>" +
+    '<p class="meta" style="color:#cfe3de">' + esc(fmtDate(last.date)) + " · " +
+      (last.subject === "math" ? "حساب" : "عربي") + "</p>" +
+    '<p class="taught">' + esc(last.taught || "حصة تأسيس مع الأستاذة خلود") + "</p>" +
+    (last.homework ? '<div class="hw"><b>واجب البطل:</b> ' + esc(last.homework) + "</div>" : "") +
+    '<div class="stars">' + starsText(last.stars) + "</div></div>"
+    : '<div class="today-card"><h3>أهلًا بـ ' + esc(summary.student_name) + "</h3>" +
+      "<p>لسه مفيش حصص متسجلة. أول حصة هتظهر هنا على طول بعد ما تخلص.</p></div>";
+  box.innerHTML = todayCard +
+    '<div class="prog-card"><h3>تقدم ' + esc(summary.student_name) + " في المنهج</h3>" +
+    '<div class="prog-line"><span>العربي</span><span>' + arNum(prog.arabic_done) + " من " + arNum(prog.arabic_total) + " مهارة</span></div>" +
+    '<div class="progress-bar"><i style="width:' + pct(prog.arabic_done, prog.arabic_total) + '%"></i></div>' +
+    '<div class="prog-line" style="margin-top:14px"><span>الحساب</span><span>' + arNum(prog.math_done) + " من " + arNum(prog.math_total) + " مهارة</span></div>" +
+    '<div class="progress-bar"><i style="width:' + pct(prog.math_done, prog.math_total) + '%"></i></div>' +
+    '<p class="meta" style="margin-top:16px">طريقة الحصص: ' + esc(MODE_LABEL[summary.mode] || summary.mode || "—") +
+    ' · لأي استفسار كلّم الأستاذة خلود واتساب <a href="https://wa.me/201156413318" target="_blank" rel="noopener"><bdi>01156413318</bdi></a></p></div>';
+  box.classList.remove("hidden");
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 </script>
 </body>
 </html>
