@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>مع الأستاذة خلود أبو الخير — تأسيس لغة عربية وحساب</title>
+<meta name="description" content="تأسيس لغة عربية وحساب لأطفال KG من الصفر، دروس فردية أونلاين وأوفلاين مع الأستاذة خلود أبو الخير.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d4f4a; --teal-2:#0a3d39; --teal-soft:#e3efec;
+  --coral:#e86a4e; --coral-dark:#cf5136; --coral-soft:#fdeee9;
+  --amber:#e9a13b; --amber-soft:#fdf3e0;
+  --cream:#fbf6ec; --paper:#fffdf8; --ink:#22312e; --muted:#5d6f6a;
+  --line:#e7ddcb; --radius:20px;
+  --shadow:0 10px 30px rgba(13,79,74,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:17px; line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.45;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+section{padding:64px 0 8px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);
+  color:var(--teal);font-weight:700;font-size:.86rem;padding:4px 14px;border-radius:999px;
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.sec-head{max-width:680px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.55rem,4.5vw,2.2rem);margin:12px 0 8px;color:var(--teal-2)}
+.sec-head p{color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+.mini-mono{
+  width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--teal);color:#fff;border-radius:50% 50% 14px 14px;
+  font-family:"Amiri",serif;font-size:1.45rem;line-height:1;padding-top:4px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+}
+.topbar .name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:.98rem;color:var(--teal-2);line-height:1.4}
+.topbar .sub{font-size:.78rem;color:var(--muted);line-height:1.4}
+.preview-pill{
+  margin-inline-start:auto;font-size:.76rem;font-weight:600;color:#8a6420;
+  background:var(--amber-soft);border:1px dashed var(--amber);
+  padding:3px 12px;border-radius:999px;white-space:nowrap;
+}
+.top-cta{
+  background:var(--coral);color:#fff;font-weight:700;font-size:.9rem;
+  padding:9px 18px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(232,106,78,.35);
+}
+@media(max-width:560px){.top-cta{display:none}.topbar .sub{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#f4efe2;
+  background:
+    radial-gradient(560px 340px at 88% -60px,rgba(233,161,59,.30),transparent 65%),
+    radial-gradient(640px 420px at -10% 115%,rgba(232,106,78,.28),transparent 65%),
+    linear-gradient(160deg,var(--teal) 0%,var(--teal-2) 78%);
+  border-radius:0 0 36px 36px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.16;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.3px);
+  background-size:26px 26px;pointer-events:none;
+}
+.hero-letters{position:absolute;inset:0;pointer-events:none;font-family:"Amiri",serif}
+.hero-letters span{position:absolute;color:rgba(255,255,255,.10);line-height:1;animation:floaty 7s ease-in-out infinite}
+.hero-letters span:nth-child(1){top:8%;inset-inline-start:6%;font-size:5.2rem}
+.hero-letters span:nth-child(2){top:52%;inset-inline-start:3%;font-size:3.4rem;animation-delay:1.2s}
+.hero-letters span:nth-child(3){top:12%;inset-inline-end:5%;font-size:4rem;animation-delay:.6s}
+.hero-letters span:nth-child(4){bottom:10%;inset-inline-end:9%;font-size:3rem;animation-delay:1.8s}
+.hero-letters span:nth-child(5){bottom:22%;inset-inline-start:16%;font-size:2.4rem;animation-delay:2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-in{
+  position:relative;display:grid;gap:34px;align-items:center;
+  padding:56px 0 64px;
+}
+@media(min-width:860px){.hero-in{grid-template-columns:1.25fr .75fr;padding:76px 0 84px}}
+.hero-kicker{
+  display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:4px 16px;border-radius:999px;font-size:.88rem;font-weight:600;
+}
+.hero h1{font-size:clamp(2rem,6.4vw,3.3rem);font-weight:800;margin:18px 0 10px}
+.hero h1 .accent{color:var(--amber)}
+.hero .lead{font-size:clamp(1.05rem,2.6vw,1.25rem);color:#e8e2d2;max-width:560px}
+.motto{
+  margin:24px 0 6px;font-family:"Amiri",serif;font-style:italic;
+  font-size:clamp(1.3rem,3.6vw,1.7rem);color:#ffd9a8;
+}
+.motto small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:.85rem;color:#cfd8cf;margin-top:2px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;
+  padding:14px 28px;font-size:1.02rem;font-weight:700;min-height:52px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 26px rgba(232,106,78,.40)}
+.btn-coral:hover{background:var(--coral-dark)}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.hero-points li{
+  display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+  padding:7px 16px;border-radius:999px;
+}
+.hero-points svg{width:17px;height:17px;color:var(--amber)}
+/* monogram arch */
+.mono-stage{display:flex;justify-content:center}
+.arch{
+  position:relative;width:min(280px,72vw);aspect-ratio:4/5;
+  border-radius:999px 999px 28px 28px;
+  background:linear-gradient(170deg,#fffdf6,#f6ecd7);
+  box-shadow:0 30px 60px rgba(0,0,0,.30);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:34px 20px 26px;text-align:center;color:var(--teal-2);
+}
+.arch::before{
+  content:"";position:absolute;inset:12px;border:1.5px dashed rgba(13,79,74,.35);
+  border-radius:999px 999px 20px 20px;pointer-events:none;
+}
+.arch .kha{
+  font-family:"Amiri",serif;font-size:7.2rem;line-height:1.05;color:var(--teal);
+  text-shadow:3px 3px 0 rgba(233,161,59,.45);
+}
+.arch .arch-name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.12rem}
+.arch .arch-sub{font-size:.86rem;color:var(--muted);font-weight:600}
+.arch .dots{display:flex;gap:7px;margin-top:12px}
+.arch .dots i{width:9px;height:9px;border-radius:50%}
+.arch .dots i:nth-child(1){background:var(--teal)}
+.arch .dots i:nth-child(2){background:var(--coral)}
+.arch .dots i:nth-child(3){background:var(--amber)}
+
+/* ---------- rules ---------- */
+.rules{display:grid;gap:16px}
+@media(min-width:700px){.rules{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.rules{grid-template-columns:repeat(4,1fr)}}
+.rule{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.rule::after{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:5px;background:var(--c,var(--teal))}
+.rule .ic{
+  width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+  background:var(--cs,var(--teal-soft));color:var(--c,var(--teal));margin-bottom:14px;
+}
+.rule .ic svg{width:27px;height:27px}
+.rule h3{font-size:1.12rem;color:var(--teal-2);margin-bottom:6px}
+.rule p{color:var(--muted);font-size:.96rem}
+
+/* ---------- curriculum ---------- */
+.tabs{
+  display:flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:5px;max-width:460px;margin-bottom:30px;box-shadow:var(--shadow);
+}
+.tabs button{
+  flex:1;border:0;background:transparent;border-radius:999px;padding:11px 10px;
+  font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:1.02rem;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+.tabs button.math[aria-selected="true"]{background:var(--coral)}
+.panel[hidden]{display:none}
+.timeline{position:relative;display:grid;gap:16px}
+.timeline::before{
+  content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:27px;
+  width:3px;border-radius:3px;
+  background:repeating-linear-gradient(var(--tc,var(--teal)) 0 7px,transparent 7px 14px);opacity:.45;
+}
+.level{
+  position:relative;display:flex;gap:18px;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);
+}
+.level .num{
+  flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:var(--tc,var(--teal));color:#fff;font-family:"Noto Kufi Arabic",sans-serif;
+  font-weight:800;font-size:1.15rem;box-shadow:0 0 0 6px var(--cream);z-index:1;
+}
+.level h3{font-size:1.1rem;color:var(--teal-2)}
+.level .tag{font-size:.8rem;font-weight:700;color:var(--tc,var(--teal))}
+.level p{color:var(--muted);font-size:.97rem;margin-top:4px}
+.level ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+.level ul li{
+  font-size:.85rem;font-weight:600;background:var(--ts,var(--teal-soft));
+  color:var(--teal-2);padding:3px 13px;border-radius:999px;
+}
+.math-panel{--tc:var(--coral);--ts:var(--coral-soft)}
+
+/* ---------- lesson ---------- */
+.steps{display:grid;gap:16px}
+@media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;box-shadow:var(--shadow);
+}
+.step .n{
+  font-family:"Amiri",serif;font-size:2.1rem;line-height:1;color:var(--amber);
+  font-weight:700;
+}
+.step h3{font-size:1.05rem;color:var(--teal-2);margin:8px 0 5px}
+.step p{color:var(--muted);font-size:.95rem}
+.modes{display:grid;gap:16px;margin-top:16px}
+@media(min-width:700px){.modes{grid-template-columns:1fr 1fr}}
+.mode{border-radius:var(--radius);padding:26px 24px;color:#fff;position:relative;overflow:hidden}
+.mode.online{background:linear-gradient(150deg,var(--teal),var(--teal-2))}
+.mode.offline{background:linear-gradient(150deg,#b4502f,var(--coral-dark))}
+.mode h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.mode h3 svg{width:24px;height:24px}
+.mode p{color:rgba(255,255,255,.88);font-size:.97rem;margin-top:6px}
+
+/* ---------- samples ---------- */
+.samples{display:grid;gap:18px}
+@media(min-width:640px){.samples{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.samples{grid-template-columns:repeat(3,1fr)}}
+.sample{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+}
+.sample h3{font-size:1rem;color:var(--teal-2)}
+.sample>p{color:var(--muted);font-size:.92rem;margin-top:-8px}
+.doc{
+  position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:16px 16px 14px;min-height:196px;overflow:hidden;
+  background-image:repeating-linear-gradient(transparent 0 30px,rgba(13,79,74,.05) 30px 31px);
+}
+.doc .doc-head{
+  display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--teal-soft);
+  padding-bottom:9px;margin-bottom:11px;
+}
+.doc .doc-mono{
+  width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center;border-radius:50% 50% 9px 9px;
+  background:var(--teal);color:#fff;font-family:"Amiri",serif;font-size:1rem;padding-top:3px;
+}
+.doc .doc-head b{font-size:.78rem;color:var(--teal-2);line-height:1.5}
+.doc .doc-head small{display:block;font-size:.66rem;color:var(--muted);font-weight:600}
+.model-tag{
+  position:absolute;top:12px;inset-inline-end:12px;font-size:.66rem;font-weight:700;
+  color:#8a6420;background:var(--amber-soft);border:1px dashed var(--amber);
+  padding:1px 9px;border-radius:999px;
+}
+.big-letter{font-family:"Amiri",serif;font-size:4.4rem;line-height:1.15;color:var(--teal);text-align:center}
+.sound-row{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.sound-row span{
+  font-family:"Amiri",serif;font-size:1.5rem;background:var(--teal-soft);color:var(--teal-2);
+  width:48px;height:48px;display:grid;place-items:center;border-radius:12px;
+}
+.trace-row{font-family:"Amiri",serif;font-size:1.9rem;text-align:center;color:#b9c6c0;letter-spacing:.35em;margin-top:8px}
+.stars{display:flex;justify-content:center;gap:6px;font-size:1.7rem;color:var(--amber);line-height:1.3}
+.math-eq{text-align:center;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.35rem;color:var(--teal-2);margin-top:6px}
+.math-eq .c{color:var(--coral)}
+.bar-row{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px;font-size:.8rem;font-weight:700;color:var(--teal-2);margin-top:12px}
+.bar{height:12px;background:var(--teal-soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+.bar.coral{background:var(--coral-soft)} .bar.coral i{background:var(--coral)}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px;font-size:.84rem;color:var(--muted);font-weight:600}
+.checks li{display:flex;gap:8px;align-items:center}
+.checks svg{width:16px;height:16px;color:var(--teal);flex:0 0 auto}
+.checks .todo{color:#b7a98c}
+.report-line{font-size:.86rem;color:var(--muted);margin-top:9px}
+.report-line b{color:var(--teal-2)}
+.cert{text-align:center;padding-top:6px}
+.cert .cert-title{font-family:"Amiri",serif;font-size:1.55rem;color:var(--teal);font-weight:700}
+.cert .cert-name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;color:var(--ink);border-bottom:2px dotted var(--amber);display:inline-block;padding:0 26px 2px;margin:8px 0}
+.cert .seal{
+  width:56px;height:56px;margin:10px auto 0;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f6c26b,var(--amber) 70%);color:#fff;
+  font-family:"Amiri",serif;font-size:1.5rem;box-shadow:0 6px 14px rgba(233,161,59,.45);
+  border:2px dashed rgba(255,255,255,.75);outline:3px solid var(--amber-soft);
+}
+.sample.wide{grid-column:1/-1}
+@media(min-width:1020px){.sample.wide{grid-column:auto}}
+
+/* ---------- booking ---------- */
+.booking{
+  background:linear-gradient(155deg,var(--teal) 0%,var(--teal-2) 80%);
+  border-radius:28px;color:#f4efe2;padding:38px 26px;position:relative;overflow:hidden;
+}
+.booking::before{
+  content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.3px);
+  background-size:26px 26px;
+}
+.booking-in{position:relative;display:grid;gap:30px}
+@media(min-width:900px){.booking-in{grid-template-columns:1.15fr .85fr;align-items:center}}
+.booking h2{font-size:clamp(1.5rem,4.4vw,2.1rem);margin-bottom:8px}
+.booking .lead{color:#ddd6c2}
+.start-steps{display:grid;gap:14px;margin-top:24px}
+.start-step{display:flex;gap:14px;align-items:flex-start}
+.start-step .n{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);
+  font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;
+}
+.start-step b{display:block;font-family:"Noto Kufi Arabic",sans-serif}
+.start-step p{color:#cfd8cf;font-size:.94rem}
+.book-card{
+  background:var(--paper);color:var(--ink);border-radius:22px;padding:28px 24px;
+  box-shadow:0 24px 48px rgba(0,0,0,.28);text-align:center;
+}
+.book-card .price-note{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.25rem;color:var(--teal-2)}
+.book-card p{color:var(--muted);font-size:.94rem;margin:6px 0 18px}
+.book-card .btn{width:100%;justify-content:center}
+.book-note{font-size:.84rem;color:#8a6420;background:var(--amber-soft);border:1px dashed var(--amber);border-radius:12px;padding:8px 12px;margin-top:14px;font-weight:600}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:12px;max-width:820px}
+details{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:4px 22px;box-shadow:var(--shadow);
+}
+summary{
+  cursor:pointer;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;
+  color:var(--teal-2);padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--coral);line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:18px;font-size:.97rem}
+
+/* ---------- footer ---------- */
+footer{margin-top:72px;background:var(--teal-2);color:#e8e2d2;border-radius:36px 36px 0 0}
+.foot-in{padding:56px 0 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.foot-mono{
+  width:72px;height:72px;display:grid;place-items:center;border-radius:50% 50% 20px 20px;
+  background:rgba(255,255,255,.10);border:1.5px dashed rgba(255,255,255,.4);
+  font-family:"Amiri",serif;font-size:2.5rem;color:#ffd9a8;padding-top:8px;
+}
+footer h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+footer .motto{margin:2px 0 10px}
+.foot-small{font-size:.82rem;color:#9db3ac;margin-top:22px}
+.toast{
+  position:fixed;inset-inline:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:90;background:var(--teal-2);color:#fff;border-radius:16px;padding:14px 20px;
+  font-weight:600;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.3);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s ease;
+  max-width:520px;margin-inline:auto;
+}
+.toast.show{opacity:1;transform:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-letters span{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="mini-mono" aria-hidden="true">خ</div>
+    <div>
+      <div class="name">الأستاذة خلود أبو الخير</div>
+      <div class="sub">تأسيس لغة عربية وحساب من الصفر</div>
+    </div>
+    <span class="preview-pill">نسخة معاينة</span>
+    <a class="top-cta" href="#booking">احجزي حصة تعريفية</a>
+  </div>
+</header>
+
+<!-- 1) Hero -->
+<div class="hero">
+  <div class="hero-letters" aria-hidden="true"><span>ب</span><span>٥</span><span>ت</span><span>٣</span><span>م</span></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="hero-kicker">تأسيس أطفال KG من الصفر</span>
+      <h1>مع الأستاذة <span class="accent">خلود أبو الخير</span></h1>
+      <p class="lead">تأسيس لغة عربية وحساب خطوة بخطوة، بمنهج خاص بها يمشي مع طفلك من أول صوت حرف وأول عدّ، لحد ما يقرأ ويكتب ويحسب بثقة.</p>
+      <p class="motto">«الصوت قبل الشكل… والكمية قبل الرمز»
+        <small>شعار منهجها في العربي والحساب</small>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-coral" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          احجزي حصة تعريفية لطفلك
+        </a>
+        <a class="btn btn-ghost" href="#curriculum">شوفي خريطة المنهج</a>
+      </div>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>دروس فردية، طالب طالب</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-3v10l-7-3"/></svg>أونلاين على Google Meet وأوفلاين</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>اشتراك شهري</li>
+      </ul>
+    </div>
+    <div class="mono-stage" aria-hidden="true">
+      <div class="arch">
+        <div class="kha">خ</div>
+        <div class="arch-name">الأستاذة خلود أبو الخير</div>
+        <div class="arch-sub">تأسيس لغة عربية • حساب</div>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 2) Why different -->
+  <section id="why">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ليه منهجها مختلف؟</span>
+      <h2>أربع قواعد بتبني عليها كل حصة</h2>
+      <p>مش حفظ وتلقين، ولا استعجال على الكتابة. كل مهارة بتتبني على اللي قبلها، والطفل ما بيتنقلش لخطوة جديدة غير وهو متقن اللي قبلها.</p>
+    </div>
+    <div class="rules">
+      <article class="rule reveal" style="--c:var(--teal);--cs:var(--teal-soft)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></div>
+        <h3>الصوت قبل الشكل</h3>
+        <p>الطفل يسمع صوت الحرف من مخرجه الصحيح وينطقه الأول، وبعدين يتعرف على شكله. كده القراءة بتطلع سليمة من أول يوم.</p>
+      </article>
+      <article class="rule reveal" style="--c:var(--coral);--cs:var(--coral-soft)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>اليد قبل القلم</h3>
+        <p>قبل الحروف، تجهيز لعضلات اليد ومسكة القلم الصحيحة بأنشطة وخطوط بسيطة، عشان الكتابة تيجي سهلة مش معاناة.</p>
+      </article>
+      <article class="rule reveal" style="--c:#c07f1d;--cs:var(--amber-soft)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg></div>
+        <h3>الكمية قبل الرمز</h3>
+        <p>في الحساب، الطفل يعدّ ويلمس الكمية بحاجات حقيقية الأول، وبعدين يربطها بالرقم وكتابته. الرقم عنده معنى، مش رسمة.</p>
+      </article>
+      <article class="rule reveal" style="--c:var(--teal);--cs:var(--teal-soft)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></div>
+        <h3>الإتقان قبل الانتقال</h3>
+        <p>كل مرحلة ليها علامة إتقان واضحة، وما فيش انتقال للخطوة اللي بعدها غير لما الطفل يعديها بثقة. مفيش فجوات بتتراكم.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3) Curriculum map -->
+  <section id="curriculum">
+    <div class="sec-head reveal">
+      <span class="eyebrow">خريطة المنهج</span>
+      <h2>مساران واضحان، وطفلك ماشي فيهم على مقاسه</h2>
+      <p>كل طفل له مستواه في العربي ومستواه في الحساب لوحدهم، وبيبدأ من النقطة اللي هو واقف عندها فعلًا، مش من أول الكتاب وخلاص.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="اختيار المادة">
+      <button role="tab" id="tab-ar" aria-selected="true" aria-controls="panel-ar">مسار العربي</button>
+      <button role="tab" id="tab-math" class="math" aria-selected="false" aria-controls="panel-math">مسار الحساب</button>
+    </div>
+
+    <div class="panel" id="panel-ar" role="tabpanel" aria-labelledby="tab-ar">
+      <div class="timeline">
+        <article class="level">
+          <div class="num">١</div>
+          <div>
+            <span class="tag">المستوى التمهيدي</span>
+            <h3>الكلام واليد</h3>
+            <p>كلام وتعبير شفوي ومفردات من حياة الطفل، سماع أصوات الحروف وتمييزها، وتجهيز اليد ومسكة القلم الصحيحة وخطوط ما قبل الحروف من اليمين لليسار.</p>
+            <ul><li>تعبير شفوي</li><li>تمييز الأصوات</li><li>مسكة القلم</li><li>خطوط وقوس ودائرة</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٢</div>
+          <div>
+            <span class="tag">المستوى الأول</span>
+            <h3>الحروف والأصوات</h3>
+            <p>كل حرف بصوته من مخرجه الصحيح، وشكله في أول الكلمة ووسطها وآخرها، والفرق بين الحروف المتشابهة في الرسم بالنقط، ثم الحركات القصيرة وقراءة كلمات ثلاثية.</p>
+            <ul><li>أصوات من مخارجها</li><li>أشكال الحرف</li><li>فتحة وكسرة وضمة</li><li>كلمات ثلاثية</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٣</div>
+          <div>
+            <span class="tag">المستوى الثاني</span>
+            <h3>القراءة</h3>
+            <p>المدود الثلاثة والفرق بين الحركة القصيرة والمد، والسكون، والتنوين بأنواعه، والشدة، واللام الشمسية والقمرية، وقراءة جمل قصيرة بطلاقة متدرجة.</p>
+            <ul><li>المدود</li><li>السكون والشدة</li><li>التنوين</li><li>قراءة جمل</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٤</div>
+          <div>
+            <span class="tag">المستوى الثالث</span>
+            <h3>الإملاء والكتابة</h3>
+            <p>إملاء منظور ثم غير منظور، وكتابة كلمات وجمل على السطر بخط سليم، وتعبير بسيط من عنده، لحد ما يقرأ ويكتب بثقة.</p>
+            <ul><li>إملاء</li><li>كتابة على السطر</li><li>خط سليم</li><li>تعبير بسيط</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel math-panel" id="panel-math" role="tabpanel" aria-labelledby="tab-math" hidden>
+      <div class="timeline">
+        <article class="level">
+          <div class="num">١</div>
+          <div>
+            <span class="tag">المستوى التمهيدي</span>
+            <h3>الحس العددي</h3>
+            <p>فرز ومطابقة ومقارنة (كبير وصغير، أكثر وأقل)، ألوان وأشكال، وعدّ أشياء حقيقية، مع نفس تجهيز اليد ومسكة القلم.</p>
+            <ul><li>فرز ومطابقة</li><li>أكثر وأقل</li><li>أشكال وألوان</li><li>عدّ حقيقي</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٢</div>
+          <div>
+            <span class="tag">المستوى الأول</span>
+            <h3>الأعداد من ٠ إلى ١٠</h3>
+            <p>الكمية الأول بحاجات يلمسها ويعدّها، بعدين الرمز وكتابته بالتتبع ثم لوحده، والمقارنة والترتيب والصفر والزوجي والفردي.</p>
+            <ul><li>كمية ورمز</li><li>كتابة الرقم</li><li>الصفر</li><li>زوجي وفردي</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٣</div>
+          <div>
+            <span class="tag">المستوى الثاني</span>
+            <h3>حتى ٢٠ والقيمة المكانية</h3>
+            <p>الأعداد من ١١ إلى ٢٠ كبناء (١٠ و١)، والعشرات، والقيمة المكانية آحاد وعشرات بحاجات محسوسة قبل الكتابة.</p>
+            <ul><li>١١ – ٢٠</li><li>العشرات</li><li>آحاد وعشرات</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٤</div>
+          <div>
+            <span class="tag">المستوى الثالث</span>
+            <h3>الجمع والطرح</h3>
+            <p>يبني العملية بحاجات في إيده، يرسمها، وبعدين يكتبها أرقامًا. ومعاه روابط الأعداد: ١٠ تتفكك ٧ و٣ أو ٦ و٤، وهي أساس الحساب الذهني.</p>
+            <ul><li>محسوس ثم صورة ثم رمز</li><li>روابط الأعداد</li><li>إكمال العشرة</li></ul>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٥</div>
+          <div>
+            <span class="tag">المستوى الرابع</span>
+            <h3>بداية الضرب</h3>
+            <p>مجموعات متساوية وعدّ قفزي (٢، ٤، ٦… و٥، ١٠، ١٥) قبل حفظ الجدول، فالضرب يبقى جمعًا متكررًا فاهمه مش حافظه، وتمهيد القسمة كمشاركة بالتساوي.</p>
+            <ul><li>مجموعات متساوية</li><li>عدّ قفزي</li><li>تمهيد القسمة</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) The lesson -->
+  <section id="lesson">
+    <div class="sec-head reveal">
+      <span class="eyebrow">الحصة شكلها إيه؟</span>
+      <h2>حصة فردية مركزة، من أول دقيقة لآخرها</h2>
+      <p>لأن الدرس طالب طالب، الحصة كلها على مقاس طفلك: سرعته، ونقطة وقوفه، وطريقة استيعابه.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="n">١</div><h3>مراجعة سريعة</h3><p>نبدأ بتثبيت اللي اتاخد قبل كده، عشان الجديد يتبني على أساس ثابت.</p></article>
+      <article class="step reveal"><div class="n">٢</div><h3>جديد بالحواس</h3><p>المهارة الجديدة تتقدم بالسمع واللمس والحركة قبل الورقة والقلم.</p></article>
+      <article class="step reveal"><div class="n">٣</div><h3>تدريب ولعبة</h3><p>تدريب متنوع ولعبة تعليمية تثبّت المهارة من غير ملل ولا ضغط.</p></article>
+      <article class="step reveal"><div class="n">٤</div><h3>واجب صغير</h3><p>واجب خفيف ومحدد يراجع اللي اتاخد، من غير ما يبقى عبء على البيت.</p></article>
+    </div>
+    <div class="modes">
+      <article class="mode online reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-3v10l-7-3"/></svg>أونلاين على Google Meet</h3>
+        <p>رابط الحصة بيوصلك قبل المعاد، وورقة العمل بتتبعت لولي الأمر جاهزة للطباعة أو الحل على الشاشة. كل اللي الطفل محتاجه مكان هادي وكراسته وقلمه.</p>
+      </article>
+      <article class="mode offline reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>أوفلاين وجهًا لوجه</h3>
+        <p>نفس المنهج ونفس المتابعة، بأوراق عمل مطبوعة باسمها والطفل يحلها معاها في الحصة أو واجبًا في البيت.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5) Samples -->
+  <section id="samples">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ولي الأمر هيشوف إيه؟</span>
+      <h2>شغل منظم باسمها، بيوصلك أول بأول</h2>
+      <p>مش درس وخلاص. أوراق عمل وبطاقة متابعة وتقرير شهري وشهادة إتمام، كلها بهويتها واسم منهجها، عشان تشوفي تقدم طفلك بعينك.</p>
+    </div>
+    <div class="samples">
+
+      <article class="sample reveal">
+        <div class="doc">
+          <span class="model-tag">نموذج</span>
+          <div class="doc-head"><div class="doc-mono">خ</div><b>ورقة عمل — لغة عربية<small>منهج الأستاذة خلود أبو الخير</small></b></div>
+          <div class="big-letter">ب</div>
+          <div class="sound-row"><span>بَ</span><span>بِ</span><span>بُ</span></div>
+          <div class="trace-row">ب ب ب</div>
+        </div>
+        <h3>ورقة عمل عربي</h3>
+        <p>اسمع وانطق من المخرج، أشكال الحرف في الكلمة، تتبّع وتوصيل، وواجب وتقييم بالنجوم.</p>
+      </article>
+
+      <article class="sample reveal">
+        <div class="doc">
+          <span class="model-tag">نموذج</span>
+          <div class="doc-head"><div class="doc-mono">خ</div><b>ورقة عمل — حساب<small>منهج الأستاذة خلود أبو الخير</small></b></div>
+          <div class="big-letter" style="color:var(--coral)">٥</div>
+          <div class="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+          <div class="math-eq">٥ = <span class="c">٢</span> + <span class="c">٣</span></div>
+        </div>
+        <h3>ورقة عمل حساب</h3>
+        <p>عدّ ولوّن، وصّل الكمية بالرمز، اكتب الرقم، قارن أكبر وأصغر، وفكّك العدد.</p>
+      </article>
+
+      <article class="sample reveal">
+        <div class="doc">
+          <span class="model-tag">نموذج</span>
+          <div class="doc-head"><div class="doc-mono">خ</div><b>بطاقة متابعة طالب<small>اسم الطالب: …………………</small></b></div>
+          <div class="bar-row"><span>العربي</span><div class="bar"><i style="width:62%"></i></div></div>
+          <div class="bar-row"><span>الحساب</span><div class="bar coral"><i style="width:45%"></i></div></div>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مرحلة أتقنها</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مرحلة أتقنها</li>
+            <li class="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>الخطوة الجاية</li>
+          </ul>
+        </div>
+        <h3>بطاقة متابعة</h3>
+        <p>مستوى طفلك في العربي والحساب منفصلين، ومراحل المنهج وحالة كل مرحلة، والخطوة الجاية واضحة.</p>
+      </article>
+
+      <article class="sample reveal">
+        <div class="doc">
+          <span class="model-tag">نموذج</span>
+          <div class="doc-head"><div class="doc-mono">خ</div><b>تقرير ولي الأمر الشهري<small>مع الأستاذة خلود أبو الخير</small></b></div>
+          <p class="report-line"><b>اتعلم إيه الشهر ده:</b> ……………………</p>
+          <p class="report-line"><b>نقاط قوته:</b> ……………………</p>
+          <p class="report-line"><b>خطة الشهر الجاي:</b> ……………………</p>
+          <p class="report-line"><b>دور البيت في عشر دقايق:</b> ……………</p>
+        </div>
+        <h3>تقرير شهري لولي الأمر</h3>
+        <p>تقدم المادتين ونقاط القوة واللي جاي، بصوتها هي، بيوصلك جاهز على واتساب كل شهر.</p>
+      </article>
+
+      <article class="sample reveal">
+        <div class="doc">
+          <span class="model-tag">نموذج</span>
+          <div class="cert">
+            <div class="cert-title">شهادة بطل التأسيس</div>
+            <div class="cert-name">اسم الطالب</div>
+            <p style="font-size:.84rem;color:var(--muted)">أتمّ مستوى من منهج الأستاذة خلود أبو الخير بنجاح</p>
+            <div class="seal">خ</div>
+          </div>
+        </div>
+        <h3>شهادة إتمام مستوى</h3>
+        <p>كل مستوى بيخلص بشهادة باسم الطفل، لحظة فخر له وليكي، ودافع يكمل اللي بعده.</p>
+      </article>
+
+      <article class="sample reveal">
+        <div class="doc">
+          <span class="model-tag">نموذج</span>
+          <div class="doc-head"><div class="doc-mono">خ</div><b>اختبار إتقان مرحلة<small>قبل الانتقال للخطوة الجاية</small></b></div>
+          <ul class="checks" style="margin-top:16px">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>يقرأ كلمة ثلاثية من غير وقوف</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>يميز أصوات الحروف المتشابهة</li>
+            <li class="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>يكتب الحرف في أشكاله</li>
+          </ul>
+        </div>
+        <h3>اختبار إتقان قصير</h3>
+        <p>آخر كل مرحلة اختبار بسيط، الطفل ما بيتنقلش للي بعدها غير لما يعديه بثقة.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 6) Subscription & booking -->
+  <section id="booking">
+    <div class="booking reveal">
+      <div class="booking-in">
+        <div>
+          <h2>الاشتراك والحجز</h2>
+          <p class="lead">اشتراك شهري بدروس فردية، والبداية حصة تعريفية نتعرف فيها على طفلك ونحدد مستواه، وبعدها خطة على مقاسه في العربي والحساب.</p>
+          <div class="start-steps">
+            <div class="start-step"><div class="n">١</div><div><b>رسالة واتساب</b><p>ابعتيلها اسم الطفل وسنه، وهي ترد عليكي بالمواعيد المتاحة.</p></div></div>
+            <div class="start-step"><div class="n">٢</div><div><b>تحديد مستوى الطفل</b><p>في الحصة التعريفية تشوف هو واقف فين بالظبط في العربي والحساب.</p></div></div>
+            <div class="start-step"><div class="n">٣</div><div><b>خطة على مقاسه</b><p>خطة بمراحل منهجها تبدأ من نقطته هو، ومتابعة وتقرير كل شهر.</p></div></div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="price-note">اشتراك شهري</div>
+          <p>تفاصيل الاشتراك وعدد الحصص تُضاف لاحقًا قبل النشر، والبداية دايمًا بحصة تعريفية.</p>
+          <button class="btn btn-coral" id="bookBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            احجزي حصة تعريفية على واتساب
+          </button>
+          <div class="book-note">رقم الواتساب هيتضاف هنا قبل النشر</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) FAQ -->
+  <section id="faq">
+    <div class="sec-head reveal">
+      <span class="eyebrow">أسئلة بتتسأل كتير</span>
+      <h2>قبل ما تحجزي، اطمني</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>ابني لسه ما بيمسكش القلم، ينفع يبدأ؟</summary>
+        <p>أيوه، وده أصلًا أول شغلنا. المنهج بيبدأ بتجهيز اليد ومسكة القلم الصحيحة بأنشطة بسيطة قبل أي حرف، فالطفل يدخل الكتابة وهو جاهز، مش وهو بيعاني.</p>
+      </details>
+      <details class="reveal">
+        <summary>الأونلاين ينفع لسن صغير؟</summary>
+        <p>ينفع لأن الحصة فردية ومركزة على طفلك لوحده، ومتقسمة مراجعة وجديد بالحواس وتدريب ولعبة، فالانتباه ما بيقعش. ولو حسيتي إن الأوفلاين أنسب له، نفس المنهج والمتابعة متاحين وجهًا لوجه.</p>
+      </details>
+      <details class="reveal">
+        <summary>بتتابعي تقدمه إزاي؟</summary>
+        <p>كل طفل له بطاقة متابعة بمستواه في العربي والحساب منفصلين ومراحل المنهج وحالة كل مرحلة، وكل شهر بيوصلك تقرير على واتساب: اتعلم إيه، نقاط قوته، وخطة الشهر الجاي.</p>
+      </details>
+      <details class="reveal">
+        <summary>ابني متأخر عن سنه، هيبدأ من الصفر؟</summary>
+        <p>هيبدأ من النقطة اللي هو واقف عندها فعلًا، مش من الصفر وخلاص. الحصة التعريفية بتحدد مستواه في كل مادة، والخطة بتتبني على مقاسه، والإتقان قبل الانتقال بيضمن إن مفيش فجوات قديمة تفضل معاه.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- 8) Closing -->
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-mono" aria-hidden="true">خ</div>
+    <h2>مع الأستاذة خلود أبو الخير</h2>
+    <p class="motto">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
+    <p style="color:#cfd8cf;max-width:520px">تأسيس لغة عربية وحساب من الصفر، دروس فردية أونلاين وأوفلاين، ومتابعة توصلك كل شهر.</p>
+    <a class="btn btn-coral" href="#booking" style="margin-top:16px">احجزي حصة تعريفية لطفلك</a>
+    <p class="foot-small">نسخة معاينة — رقم الواتساب وتفاصيل الاشتراك تُضاف قبل النشر</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // Curriculum tabs
+  var tabAr=document.getElementById('tab-ar'), tabMath=document.getElementById('tab-math');
+  var panelAr=document.getElementById('panel-ar'), panelMath=document.getElementById('panel-math');
+  function select(math){
+    tabAr.setAttribute('aria-selected', String(!math));
+    tabMath.setAttribute('aria-selected', String(math));
+    panelAr.hidden=math; panelMath.hidden=!math;
+  }
+  tabAr.addEventListener('click',function(){select(false)});
+  tabMath.addEventListener('click',function(){select(true)});
+
+  // Booking button: number not added yet (preview)
+  var toast=document.getElementById('toast'), timer=null;
+  document.getElementById('bookBtn').addEventListener('click',function(){
+    toast.textContent='دي نسخة معاينة — رقم واتساب الأستاذة خلود هيتضاف هنا قبل النشر.';
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show')},3600);
+  });
+
+  // Reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{
+    els.forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+</body>
+</html>
