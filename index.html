@@ -470,10 +470,10 @@ footer p{font-size:15px}
   <div class="wrap">
     <form class="center-card" id="login-form">
       <div class="mono" aria-hidden="true">خ</div>
-      <h2>دخول الأستاذة</h2>
-      <p class="lead">أهلًا بيكي يا أستاذة خلود. ادخلي بالإيميل والباسورد بتوعك عشان توصلي لداشبوردك.</p>
-      <div class="field"><label for="login-email">الإيميل</label>
-        <input type="email" id="login-email" required autocomplete="username" dir="ltr" placeholder="name@example.com"></div>
+      <h2>دخول الأستاذة خلود أبو الخير</h2>
+      <p class="lead">أهلًا بيكي يا أستاذة خلود. ادخلي باليوزر نيم والباسورد بتوعك عشان توصلي لداشبوردك.</p>
+      <div class="field"><label for="login-email">اليوزر نيم</label>
+        <input type="text" id="login-email" required autocomplete="username" dir="ltr" placeholder="kholoud"></div>
       <div class="field"><label for="login-pass">الباسورد</label>
         <input type="password" id="login-pass" required autocomplete="current-password" dir="ltr"></div>
       <button type="submit" class="btn btn-teal" id="login-submit">Sign in — دخول</button>
@@ -795,7 +795,7 @@ function needSetup(){
 function dbError(error, fallback){
   console.error(error);
   const m = (error && error.message) || "";
-  if(/Invalid login credentials/i.test(m)) return "الإيميل أو الباسورد مش صح، جرّبي تاني.";
+  if(/Invalid login credentials/i.test(m)) return "اليوزر نيم أو الباسورد مش صح، جرّبي تاني.";
   if(/Failed to fetch|NetworkError/i.test(m)) return "مش قادرين نوصل لقاعدة البيانات، اتأكدي من النت وجرّبي تاني.";
   if(/row-level security|permission|policy/i.test(m)) return "العملية دي مش مسموحة بالصلاحيات الحالية.";
   if(/duplicate|unique/i.test(m)) return "البيانات دي موجودة قبل كده.";
@@ -880,7 +880,7 @@ $("#login-form").addEventListener("submit", async (e) => {
   if(!sb){ needSetup(); return; }
   const btn = $("#login-submit"); btn.disabled = true; btn.textContent = "جاري الدخول…";
   const { data, error } = await sb.auth.signInWithPassword({
-    email: $("#login-email").value.trim(),
+    email: $("#login-email").value.trim().toLowerCase() + "@kholoud-platform.local",
     password: $("#login-pass").value
   });
   btn.disabled = false; btn.textContent = "Sign in — دخول";
