@@ -777,6 +777,24 @@ footer{background:radial-gradient(560px 260px at 50% -40%,rgba(233,161,59,.35),t
 #track-noor::before{background:radial-gradient(circle,rgba(232,115,74,.42),transparent 65%)}
 .track-card.on{transform:translateY(-3px);box-shadow:0 28px 52px rgba(10,79,75,.26)}
 
+/* بطاقة كتاب نور البيان — نسختها الخاصة */
+.noor-book-card{position:relative;overflow:hidden;border-radius:26px;padding:26px 28px;margin:6px 0 26px;
+  background:linear-gradient(150deg,#fdf1e7,#fdf6e3 58%,#e7f3ef);border:2px solid rgba(233,161,59,.55);
+  box-shadow:0 22px 44px rgba(232,115,74,.18);animation:riseIn .55s var(--ease) both}
+.noor-book-card::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  inset-inline-end:-100px;top:-150px;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,115,74,.4),transparent 65%)}
+.noor-book-card>*{position:relative;z-index:1}
+.noor-book-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.noor-book-icon{width:66px;height:66px;flex:0 0 66px;border-radius:22px;display:grid;place-items:center;
+  font-family:Amiri,serif;font-weight:700;font-size:38px;color:#fff;
+  background:linear-gradient(150deg,var(--coral),var(--amber));box-shadow:0 14px 28px rgba(232,115,74,.4)}
+.noor-book-head h4{margin:0;font-family:Cairo,sans-serif;font-weight:900;font-size:23px;color:var(--teal)}
+.noor-book-head .badge{margin-inline-start:auto}
+.noor-book-note{color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:72ch}
+.noor-book-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:640px){.noor-book-card{padding:22px 20px}.noor-book-head .badge{margin-inline-start:0}}
+
 /* موبايل: شريط علوي أنيق + تنقل سفلي */
 @media(max-width:1180px){.insights{grid-template-columns:1fr 1fr}.timeline-card{grid-column:span 2}}
 @media(max-width:1020px){
@@ -1275,8 +1293,20 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
       </div>
 
       <div id="noor-track" class="hidden">
+        <article class="noor-book-card">
+          <div class="noor-book-head">
+            <span class="noor-book-icon" aria-hidden="true">ن</span>
+            <h4>كتاب نور البيان — نسختك الخاصة</h4>
+            <span class="badge b-new">PDF · في مخزنك الخاص</span>
+          </div>
+          <p class="noor-book-note">النسخة دي لاستخدامك الشخصي في التدريس جوه حسابك بس، مش للنشر أو الإرسال العام.</p>
+          <div class="noor-book-actions">
+            <button type="button" class="btn btn-teal" data-noor-book="open">فتح الكتاب</button>
+            <button type="button" class="btn btn-ghost" data-noor-book="download">تنزيل الكتاب</button>
+          </div>
+        </article>
         <h4>منهج نور البيان — ترتيب المراحل</h4>
-        <p class="meta" style="color:var(--muted);margin-bottom:14px">ده ترتيب مراحل نور البيان بماتيريالك الأصلية باسمك، مش نسخ من الكتاب. ولو حبيتي ترفعي نسختك الخاصة من الكتاب لاستخدامك الشخصي، تقدري من مكتبة ملفاتك تحت أيقونة «ماتيريال الأستاذة خلود أبو الخير».</p>
+        <p class="meta" style="color:var(--muted);margin-bottom:14px">ده ترتيب مراحل نور البيان بماتيريالك الأصلية باسمك، وكل مرحلة مربوطة بدروسك وأوراقك.</p>
         <div id="noor-stages"></div>
       </div>
 
@@ -2371,6 +2401,8 @@ const KIND_LABEL = { lesson: "درس", worksheet: "ورقة عمل", homework: "
 const SUBJECT_LABEL = { arabic: "عربي", math: "حساب", both: "عربي وحساب" };
 /* كل الماتيريال الجاهزة باسم الأستاذة خلود — الملفات في مخزنها الخاص teacher-materials */
 const READY_MATERIALS = [
+  { id: "ready-engaging-pack", ready: true, title: "رحلة عصفور الحديقة — نماذج تشويقية للطالب", subject: "arabic",
+    stage: "رحلة الحروف والأصوات حتى الإملاء", kind: "pack", storage_path: "engaging/kholoud-noor-engaging-samples.pdf" },
   { id: "ready-samples-pack", ready: true, title: "حزمة النماذج المبرندة كاملة", subject: "both",
     stage: "نماذج جاهزة باسمها", kind: "pack", storage_path: "samples/kholoud-branded-samples.pdf" },
   { id: "ready-baa-lesson", ready: true, title: "درس حرف الباء بالفتحة", subject: "arabic",
@@ -2471,8 +2503,8 @@ function renderReadyMaterials(){
 
 /* ---------- مسار نور البيان: ترتيب مراحل بماتيريال خلود الأصلية ---------- */
 const NOOR_STAGES = [
-  { stage: "الحروف", desc: "أصوات الحروف ومخارجها وأشكال الحرف في الكلمة، وتمييز المتشابهات بالنقط.",
-    ids: [] },
+  { stage: "الحروف", desc: "أصوات الحروف ومخارجها وأشكال الحرف في الكلمة، وتمييز المتشابهات بالنقط. ابدئي بحزمة «رحلة عصفور الحديقة» التشويقية اللي بتمشي مع الطالب في كل المراحل.",
+    ids: ["ready-engaging-pack"] },
   { stage: "الحركات القصيرة", desc: "الفتحة والكسرة والضمة على كلمات ثلاثية مشكولة.",
     ids: ["ready-baa-lesson", "ready-short-vowels"] },
   { stage: "المدود", desc: "المد بالألف والياء والواو، والفرق بين الحركة القصيرة والمد.",
@@ -2554,12 +2586,32 @@ function renderMaterials(){
   ).join("") + "</div>";
 }
 
-async function materialSignedUrl(m, seconds){
+async function materialSignedUrl(m, seconds, download){
   const { data, error } = await sb.storage.from("teacher-materials")
-    .createSignedUrl(m.storage_path, seconds || 3600);
+    .createSignedUrl(m.storage_path, seconds || 3600,
+      download ? { download: download } : undefined);
   if(error || !data) throw (error || new Error("no url"));
   return data.signedUrl;
 }
+
+/* كتاب نور البيان — نسختها الخاصة في مخزنها، فتح وتنزيل بس */
+const NOOR_BOOK = { storage_path: "noor/noor-al-bayan.pdf" };
+document.querySelectorAll("[data-noor-book]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    if(!sb || !currentUser){ toast("ادخلي بحسابك الأول عشان تفتحي الكتاب.", true); return; }
+    const download = btn.getAttribute("data-noor-book") === "download";
+    btn.disabled = true;
+    try{
+      const url = await materialSignedUrl(NOOR_BOOK, 3600,
+        download ? "noor-al-bayan.pdf" : null);
+      window.open(url, "_blank");
+    }catch(err){
+      toast("الكتاب لسه بيترفع لمخزنك الخاص، جرّبي بعد شوية.", true);
+    }finally{
+      btn.disabled = false;
+    }
+  });
+});
 
 $("#material-form").addEventListener("submit", async (e) => {
   e.preventDefault();
