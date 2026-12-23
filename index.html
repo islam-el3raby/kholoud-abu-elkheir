@@ -85,6 +85,9 @@ button{cursor:pointer}
 .btn-sm{min-height:44px;padding:7px 16px;font-size:14.5px}
 .btn-danger{background:transparent;border-color:#e3b3ad;color:var(--danger)}
 .btn-danger:hover{background:#fdeeec}
+.btn-delete-student{background:#fdeeec;border-color:#d98a80;color:var(--danger)}
+.btn-delete-student:hover{background:#fbdcd8}
+.btn-delete-student svg{width:18px;height:18px;flex:0 0 auto}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
 .field{margin-bottom:14px}
@@ -3195,6 +3198,11 @@ function renderStudents(){
       '<button type="button" class="btn btn-ghost btn-sm" data-st-act="edit" data-id="' + s.id + '">تعديل</button>' +
       '<button type="button" class="btn btn-danger btn-sm" data-st-act="toggle" data-id="' + s.id + '">' +
         (s.active === false ? "إعادة تفعيل" : "إيقاف") + "</button>" +
+      '<button type="button" class="btn btn-delete-student btn-sm" data-st-act="delete" data-id="' + s.id +
+        '" aria-label="حذف الطالب ' + esc(s.name) + '" title="حذف الطالب ' + esc(s.name) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
+        "<span>حذف الطالب</span></button>" +
       "</div></article>";
   }).join("");
 }
@@ -3216,8 +3224,43 @@ $("#students-list").addEventListener("click", async (e) => {
     return;
   }
   if(!sb){ needSetup(); return; }
+  if(btn.dataset.stAct === "delete" && !confirm(
+    "متأكدة إنك عايزة تحذفي الطالب «" + s.name + "» نهائيًا؟\n\n" +
+    "هيتمسح «" + s.name + "» من قائمة طلابي ومش هينفع ترجعيه بعد الحذف.")) return;
   btn.disabled = true;
   try{
+    if(btn.dataset.stAct === "delete"){
+      const { data, error } = await sb.from("students").delete().eq("id", s.id).select("id");
+      if(error || !data || !data.length){
+        const blocked = !error || error.code === "23503" ||
+          /foreign key|violates|still referenced|conflict/i.test(
+            String((error && (error.message || error.details || error.hint)) || ""));
+        if(!blocked) throw error;
+        if(!confirm(
+          "الحذف النهائي للطالب «" + s.name + "» اتعطّل عشان بياناته مرتبطة بحصص أو اشتراكات أو سجلات تانية.\n\n" +
+          "تحبي تأرشفيه وتوقفيه بدل الحذف؟ هيختفي من الطلاب النشطين وتقدري تعيدي تفعيله بعدين.")){
+          toast("ما اتحذفش الطالب «" + s.name + "» ولسه موجود في طلابي.", true);
+          return;
+        }
+        const { error: archiveError } = await sb.from("students")
+          .update({ active: false }).eq("id", s.id);
+        if(archiveError) throw archiveError;
+        s.active = false;
+        renderStudents();
+        await loadAll();
+        toast("اتأرشف واتوقف الطالب «" + s.name + "» بدل الحذف النهائي.");
+        return;
+      }
+      DB.students = DB.students.filter(x => String(x.id) !== String(s.id));
+      ["schedule_slots", "lessons", "subscriptions", "skill_states", "parent_access"].forEach(key => {
+        DB[key] = (DB[key] || []).filter(x => String(x.student_id) !== String(s.id));
+      });
+      if($("#st-id").value === String(s.id)) resetStudentForm();
+      renderAll();
+      await loadAll();
+      toast("اتحذف الطالب «" + s.name + "» نهائيًا من طلابي.");
+      return;
+    }
     if(btn.dataset.stAct === "toggle"){
       const { error } = await sb.from("students").update({ active: s.active === false }).eq("id", s.id);
       if(error) throw error;
