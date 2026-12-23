@@ -1383,6 +1383,38 @@ main:not(.hidden){animation:viewIn .5s ease both}
   .pd-speech,.pd-contact-ico{animation:none!important}
 }
 
+
+/* ---------- صورة الأستاذة والطالب ---------- */
+.mono img,.p-avatar img,.kid-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.mono.has-photo,.p-avatar.has-photo,.kid-avatar.has-photo{padding:0;overflow:hidden;background:#fff}
+.kid-avatar{overflow:hidden}
+.photo-panel-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start}
+.photo-crop-wrap{text-align:center}
+.photo-crop{width:280px;height:280px;max-width:82vw;aspect-ratio:1;border-radius:50%;margin:0 auto;
+  background:radial-gradient(circle at 32% 28%,var(--teal2),var(--teal) 72%);color:#fff;display:grid;place-items:center;
+  font-family:Amiri,serif;font-size:110px;font-weight:700;overflow:hidden;position:relative;cursor:grab;touch-action:none;
+  box-shadow:inset 0 0 0 4px rgba(233,161,59,.8),0 18px 38px rgba(10,79,75,.25)}
+.photo-crop:active{cursor:grabbing}
+.photo-crop canvas{width:100%;height:100%;display:block}
+.photo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.photo-note{background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;line-height:1.9}
+.switch-line{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:16px 18px;margin-top:16px;cursor:pointer}
+.switch-line input{position:absolute;opacity:0;pointer-events:none}
+.switch-ui{width:58px;height:32px;flex:0 0 58px;border-radius:999px;background:#cfd8d4;position:relative;transition:.25s}
+.switch-ui::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.25s}
+.switch-line input:checked + .switch-ui{background:var(--teal2)}
+.switch-line input:checked + .switch-ui::after{transform:translateX(-26px)}
+.switch-line b{display:block;color:var(--teal)}
+.switch-line span{color:var(--muted);font-size:14px;line-height:1.7}
+.student-photo-box{display:flex;align-items:center;gap:16px;background:var(--soft);border:1.5px solid var(--line);
+  border-radius:20px;padding:16px;margin-bottom:16px;flex-wrap:wrap}
+.student-photo-preview{width:92px;height:92px;flex:0 0 92px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  color:#fff;font-family:Amiri,serif;font-size:42px;font-weight:700;background:linear-gradient(140deg,var(--teal2),var(--teal));
+  box-shadow:inset 0 0 0 3px rgba(233,161,59,.75)}
+.student-photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.photo-panel-grid{grid-template-columns:1fr}.photo-crop{width:240px;height:240px}}
 </style>
 </head>
 <body>
@@ -1783,7 +1815,7 @@ main:not(.hidden){animation:viewIn .5s ease both}
    <div class="dash-shell">
     <aside class="sidebar no-print" aria-label="أقسام داشبورد الأستاذة خلود">
       <div class="side-brand">
-        <span class="mono mono-ring" aria-hidden="true">خ</span>
+        <span class="mono mono-ring" data-teacher-avatar aria-hidden="true">خ</span>
         <div><b>أكاديمية الأستاذة خلود أبو الخير</b><span>تأسيس عربي وحساب — KG</span></div>
       </div>
     <nav class="tabs no-print" aria-label="أقسام الداشبورد">
@@ -1795,10 +1827,11 @@ main:not(.hidden){animation:viewIn .5s ease both}
       <button type="button" data-tab="subs"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg><span>الاشتراكات</span></button>
       <button type="button" data-tab="progress"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/><path d="M4 8l6-3 5 4 5-5"/></svg><span>خريطة التقدم</span></button>
       <button type="button" data-tab="materials"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>المنهج والماتيريال</span></button>
+      <button type="button" data-tab="profile"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.6 4-5.4 7.5-5.4s6.5 1.8 7.5 5.4"/><path d="M17.5 3.5h.01M20 6.5h.01"/></svg><span>صورة الأستاذة خلود</span></button>
       <button type="button" data-tab="worksheets"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg><span>أوراق العمل</span></button>
     </nav>
       <div class="teacher-card">
-        <span class="mono" aria-hidden="true">خ</span>
+        <span class="mono" data-teacher-avatar aria-hidden="true">خ</span>
         <div><b>أستاذة خلود</b><span id="dash-who-side">لوحة التحكم الخاصة بيكي</span></div>
       </div>
       <div class="side-actions">
@@ -1817,7 +1850,7 @@ main:not(.hidden){animation:viewIn .5s ease both}
       <span class="float-letter fl2" aria-hidden="true">٥</span>
       <span class="float-letter fl3" aria-hidden="true">ع</span>
       <span class="float-letter fl4" aria-hidden="true">٣</span>
-      <span class="mono mono-ring" aria-hidden="true">خ</span>
+      <span class="mono mono-ring" data-teacher-avatar aria-hidden="true">خ</span>
       <div class="welcome-text">
         <p class="welcome-date" id="dash-date"></p>
         <h2>أهلًا بيكي يا أستاذة خلود</h2>
@@ -1938,6 +1971,17 @@ main:not(.hidden){animation:viewIn .5s ease both}
             <select id="st-mode"><option value="online">أونلاين</option><option value="offline">أوفلاين</option></select></div>
           <div class="field"><label for="st-meet">رابط Google Meet (لو أونلاين)</label>
             <input type="text" id="st-meet" dir="ltr" placeholder="https://meet.google.com/..."></div>
+        </div>
+        <div class="student-photo-box">
+          <span class="student-photo-preview" id="st-photo-preview" aria-hidden="true">خ</span>
+          <div style="flex:1;min-width:220px">
+            <label for="st-photo">صورة الطالب (اختيارية وخاصة)</label>
+            <input type="file" id="st-photo" accept="image/*">
+            <p class="meta" style="color:var(--muted);margin-top:6px">تظهر في داشبوردك وداشبورد ولي أمر الطالب نفسه بس، ومش في الوش العام أبدًا. من غير صورة يظهر أول حرف من اسمه ملون.</p>
+            <div class="photo-actions" style="margin-top:8px">
+              <button type="button" class="btn btn-danger btn-sm hidden" id="st-photo-delete">حذف صورة الطالب</button>
+            </div>
+          </div>
         </div>
         <div id="st-new-extras">
           <div class="field"><label>أيام الحصص الأسبوعية</label>
@@ -2178,6 +2222,47 @@ main:not(.hidden){animation:viewIn .5s ease both}
         </div>
       </form>
       <div id="ws-output"></div>
+    </section>
+
+    <!-- صورة الأستاذة خلود -->
+    <section class="panel hidden" data-panel="profile">
+      <h3>صورة الأستاذة خلود</h3>
+      <p class="meta" style="color:var(--muted);margin-bottom:18px">صورتك اختيارية وتحت تحكمك الكامل يا أستاذة خلود. الافتراضي مونوغرام «خ»، والصورة تظهر جوه البرنامج بس، ومش هتظهر لولي الأمر إلا لو فتحتي المفتاح اللي تحت بنفسك.</p>
+      <div class="photo-panel-grid">
+        <div class="photo-crop-wrap">
+          <div class="photo-crop" id="teacher-photo-crop" aria-label="معاينة وقص صورة الأستاذة خلود دائريًا">
+            <span id="teacher-photo-mono">خ</span>
+            <canvas id="teacher-photo-canvas" width="512" height="512" class="hidden"></canvas>
+          </div>
+          <p class="meta" style="color:var(--muted);margin-top:10px">اسحبي الصورة بإصبعك أو الماوس عشان تظبطي مكانها جوه الدايرة.</p>
+          <div class="field" style="text-align:start;margin-top:12px">
+            <label for="teacher-photo-zoom">تكبير الصورة</label>
+            <input type="range" id="teacher-photo-zoom" min="1" max="3" step="0.01" value="1" style="width:100%">
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label for="teacher-photo-file">ارفعي صورتك من الجهاز</label>
+            <input type="file" id="teacher-photo-file" accept="image/*">
+          </div>
+          <div class="photo-actions">
+            <button type="button" class="btn btn-teal" id="teacher-photo-save" disabled>حفظ الصورة</button>
+            <button type="button" class="btn btn-ghost" id="teacher-photo-change">تغيير الصورة</button>
+            <button type="button" class="btn btn-danger hidden" id="teacher-photo-delete">حذف الصورة</button>
+          </div>
+          <p class="meta" id="teacher-photo-status" style="color:var(--muted);margin-top:12px">لسه مفيش صورة محفوظة — ظاهر مونوغرام «خ».</p>
+          <div class="photo-note">
+            <b>خصوصيتك محفوظة 🔒</b><br>
+            الصورة بتتحفظ في مخزنك الخاص <bdi>teacher-materials</bdi> وإعدادات الأكاديمية الخاصة، ومش بتظهر في الوش العام. تقدري تغيّريها أو تحذفيها في أي وقت ويرجع مونوغرام «خ» على طول.
+          </div>
+          <label class="switch-line" for="teacher-photo-parent">
+            <input type="checkbox" id="teacher-photo-parent">
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span><b>إظهار صورتي لولي الأمر</b>
+            <span>مقفول افتراضيًا. لو فتحتيه، صورتك تظهر لولي الأمر على التقارير والأوراق والشهادات وداشبورده الخاص. اقفليه في أي وقت وتختفي من عندهم.</span></span>
+          </label>
+        </div>
+      </div>
     </section>
   </div>
     </div><!-- /dash-main -->
@@ -2805,6 +2890,7 @@ async function loadAll(){
       else toast(dbError(error, "مش قادرين نحمّل بعض البيانات."), true);
     } else { if(key === "materials") materialsReady = true; DB[key] = data || []; }
   }
+  await loadTeacherPhoto();
   renderAll();
 }
 function studentById(id){ return DB.students.find(s => s.id === id) || {}; }
@@ -2972,6 +3058,267 @@ $("#btn-export").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast("اتنزّلت نسختك الاحتياطية CSV: طلاب وحصص واشتراكات وطلبات تسجيل.");
 });
+
+
+/* ---------- صورة الأستاذة خلود وصور الطلاب ---------- */
+const TEACHER_PHOTO_PATH = "profile/teacher-photo.jpg";
+let teacherPhoto = { dataUrl: null, showToParents: false, settingsReady: false };
+let teacherCrop = { img: null, zoom: 1, x: 0, y: 0, dirty: false };
+let pendingStudentPhoto; // undefined = من غير تغيير، null = حذف، string = صورة جديدة
+function validPhotoData(v){
+  return typeof v === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null;
+}
+function teacherMarkHTML(parentFacing){
+  const show = teacherPhoto.dataUrl && (!parentFacing || teacherPhoto.showToParents);
+  return show
+    ? '<span class="mono has-photo" aria-hidden="true"><img src="' + teacherPhoto.dataUrl + '" alt=""></span>'
+    : '<span class="mono" aria-hidden="true">خ</span>';
+}
+function parentTeacherMarkHTML(summary){
+  const url = summary && summary.show_teacher_photo ? validPhotoData(summary.teacher_photo_data) : null;
+  return url
+    ? '<span class="mono has-photo" aria-hidden="true"><img src="' + url + '" alt=""></span>'
+    : '<span class="mono" aria-hidden="true">خ</span>';
+}
+function studentAvatarHTML(s){
+  const url = validPhotoData(s && s.photo_data);
+  if(url) return '<span class="kid-avatar has-photo" aria-hidden="true"><img src="' + url + '" alt=""></span>';
+  const palette = ["linear-gradient(140deg,#12837c,#0a4f4b)","linear-gradient(140deg,#f08a5d,#e8734a)",
+    "linear-gradient(140deg,#f4bc63,#e9a13b)","linear-gradient(140deg,#9578c9,#7a5fb5)",
+    "linear-gradient(140deg,#e88bb0,#cf5f8d)","linear-gradient(140deg,#5aa7d6,#3b7fb5)"];
+  let h = 0; const name = String((s && s.name) || "خ");
+  for(let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return '<span class="kid-avatar" style="background:' + palette[h % palette.length] +
+    '" aria-hidden="true">' + esc(name.charAt(0)) + "</span>";
+}
+function parentStudentAvatarHTML(summary, firstName, avColor){
+  const url = validPhotoData(summary && summary.student_photo_data);
+  return url
+    ? '<span class="p-avatar has-photo" aria-hidden="true"><img src="' + url + '" alt=""></span>'
+    : '<span class="p-avatar" style="background:linear-gradient(140deg,' + avColor +
+      ',#0a4f4b)" aria-hidden="true">' + esc(String(firstName || "خ").charAt(0)) + "</span>";
+}
+function renderTeacherPhoto(){
+  $$("[data-teacher-avatar]").forEach(el => {
+    if(teacherPhoto.dataUrl){
+      el.classList.add("has-photo");
+      el.innerHTML = '<img src="' + teacherPhoto.dataUrl + '" alt="">';
+    }else{
+      el.classList.remove("has-photo"); el.textContent = "خ";
+    }
+  });
+  const canvas = $("#teacher-photo-canvas"), mono = $("#teacher-photo-mono");
+  if(canvas && !teacherCrop.img){
+    if(teacherPhoto.dataUrl){
+      const img = new Image();
+      img.onload = () => { teacherCrop.img = img; teacherCrop.zoom = 1; teacherCrop.x = 0; teacherCrop.y = 0;
+        $("#teacher-photo-zoom").value = "1"; drawTeacherCrop(); };
+      img.src = teacherPhoto.dataUrl;
+    }else{ canvas.classList.add("hidden"); if(mono) mono.classList.remove("hidden"); }
+  }
+  const toggle = $("#teacher-photo-parent");
+  if(toggle) toggle.checked = !!teacherPhoto.showToParents;
+  const del = $("#teacher-photo-delete");
+  if(del) del.classList.toggle("hidden", !teacherPhoto.dataUrl);
+  const status = $("#teacher-photo-status");
+  if(status) status.textContent = teacherPhoto.dataUrl
+    ? "صورتك محفوظة في مخزنك الخاص وتظهر جوه البرنامج بس" +
+      (teacherPhoto.showToParents ? "، ومفتاح إظهارها لولي الأمر مفتوح." : "، ومفتاح إظهارها لولي الأمر مقفول.")
+    : "لسه مفيش صورة محفوظة — ظاهر مونوغرام «خ».";
+}
+async function loadTeacherPhoto(){
+  if(!sb || !currentUser) return;
+  try{
+    const { data, error } = await sb.from("academy_settings")
+      .select("teacher_photo_path,teacher_photo_data,show_teacher_photo_to_parents").eq("id", 1).maybeSingle();
+    if(!error){
+      teacherPhoto.settingsReady = true;
+      if(data){
+        teacherPhoto.dataUrl = validPhotoData(data.teacher_photo_data);
+        teacherPhoto.showToParents = !!data.show_teacher_photo_to_parents;
+      }
+    }
+  }catch(e){}
+  if(!teacherPhoto.dataUrl){
+    try{
+      const { data, error } = await sb.storage.from("teacher-materials").download(TEACHER_PHOTO_PATH);
+      if(!error && data){
+        teacherPhoto.dataUrl = await new Promise(resolve => {
+          const r = new FileReader(); r.onload = () => resolve(validPhotoData(r.result));
+          r.onerror = () => resolve(null); r.readAsDataURL(data);
+        });
+      }
+    }catch(e){}
+  }
+  renderTeacherPhoto();
+}
+async function saveTeacherSettings(){
+  if(!sb) return false;
+  const { error } = await sb.from("academy_settings").upsert({
+    id: 1,
+    teacher_photo_path: teacherPhoto.dataUrl ? TEACHER_PHOTO_PATH : null,
+    teacher_photo_data: teacherPhoto.dataUrl,
+    show_teacher_photo_to_parents: !!teacherPhoto.showToParents,
+    updated_at: new Date().toISOString()
+  }, { onConflict: "id" });
+  teacherPhoto.settingsReady = !error;
+  return !error;
+}
+function drawTeacherCrop(){
+  const canvas = $("#teacher-photo-canvas"), mono = $("#teacher-photo-mono");
+  if(!canvas || !teacherCrop.img) return;
+  canvas.classList.remove("hidden"); if(mono) mono.classList.add("hidden");
+  const ctx = canvas.getContext("2d"), S = canvas.width, img = teacherCrop.img;
+  const base = Math.max(S / img.naturalWidth, S / img.naturalHeight) * teacherCrop.zoom;
+  const w = img.naturalWidth * base, h = img.naturalHeight * base;
+  teacherCrop.x = Math.min(0, Math.max(S - w, teacherCrop.x + (S - w) / 2)) - (S - w) / 2;
+  teacherCrop.y = Math.min(0, Math.max(S - h, teacherCrop.y + (S - h) / 2)) - (S - h) / 2;
+  ctx.clearRect(0, 0, S, S); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S, S);
+  ctx.drawImage(img, (S - w) / 2 + teacherCrop.x, (S - h) / 2 + teacherCrop.y, w, h);
+}
+function teacherCropDataUrl(){
+  drawTeacherCrop();
+  return $("#teacher-photo-canvas").toDataURL("image/jpeg", 0.86);
+}
+const teacherPhotoFile = $("#teacher-photo-file");
+if(teacherPhotoFile) teacherPhotoFile.addEventListener("change", () => {
+  const file = teacherPhotoFile.files[0]; if(!file) return;
+  if(file.type.indexOf("image/") !== 0){ toast("اختاري ملف صورة يا أستاذة خلود.", true); return; }
+  if(file.size > 12 * 1024 * 1024){ toast("الصورة كبيرة، الحد الأقصى ١٢ ميجا.", true); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    teacherCrop = { img: img, zoom: 1, x: 0, y: 0, dirty: true };
+    $("#teacher-photo-zoom").value = "1";
+    $("#teacher-photo-save").disabled = false;
+    drawTeacherCrop(); URL.revokeObjectURL(url);
+    toast("ظبطي مكان الصورة والتكبير، وبعدين دوسي «حفظ الصورة».");
+  };
+  img.onerror = () => toast("مش قادرين نقرا الصورة دي، جرّبي صورة تانية.", true);
+  img.src = url;
+});
+const teacherZoom = $("#teacher-photo-zoom");
+if(teacherZoom) teacherZoom.addEventListener("input", () => {
+  teacherCrop.zoom = parseFloat(teacherZoom.value) || 1;
+  if(teacherCrop.img){ teacherCrop.dirty = true; $("#teacher-photo-save").disabled = false; drawTeacherCrop(); }
+});
+(function(){
+  const box = $("#teacher-photo-crop"); if(!box) return;
+  let drag = null;
+  box.addEventListener("pointerdown", e => {
+    if(!teacherCrop.img) return;
+    drag = { x: e.clientX, y: e.clientY, ox: teacherCrop.x, oy: teacherCrop.y };
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener("pointermove", e => {
+    if(!drag) return;
+    const scale = 512 / box.getBoundingClientRect().width;
+    teacherCrop.x = drag.ox + (e.clientX - drag.x) * scale;
+    teacherCrop.y = drag.oy + (e.clientY - drag.y) * scale;
+    teacherCrop.dirty = true; $("#teacher-photo-save").disabled = false; drawTeacherCrop();
+  });
+  ["pointerup","pointercancel"].forEach(ev => box.addEventListener(ev, () => { drag = null; }));
+})();
+const teacherChange = $("#teacher-photo-change");
+if(teacherChange) teacherChange.addEventListener("click", () => $("#teacher-photo-file").click());
+const teacherSave = $("#teacher-photo-save");
+if(teacherSave) teacherSave.addEventListener("click", async () => {
+  if(!sb || !currentUser){ toast("ادخلي بحسابك الأول عشان تحفظي صورتك.", true); return; }
+  if(!teacherCrop.img){ toast("اختاري صورة الأول.", true); return; }
+  teacherSave.disabled = true; teacherSave.textContent = "جاري الحفظ…";
+  try{
+    const dataUrl = teacherCropDataUrl();
+    const blob = await (await fetch(dataUrl)).blob();
+    const up = await sb.storage.from("teacher-materials")
+      .upload(TEACHER_PHOTO_PATH, blob, { upsert: true, contentType: "image/jpeg" });
+    if(up.error) throw up.error;
+    teacherPhoto.dataUrl = dataUrl;
+    const settingsOk = await saveTeacherSettings();
+    teacherCrop.dirty = false; renderTeacherPhoto();
+    toast(settingsOk ? "اتحفظت صورتك في مخزنك الخاص ✓"
+      : "اتحفظت صورتك في مخزنك الخاص ✓ شغّلي ملف supabase-photos.sql مرة عشان مفتاح ولي الأمر يتحفظ كمان.");
+  }catch(err){ toast(dbError(err, "حفظ الصورة ما تمّش، جرّبي تاني."), true); }
+  finally{ teacherSave.textContent = "حفظ الصورة"; teacherSave.disabled = !teacherCrop.dirty; }
+});
+const teacherDelete = $("#teacher-photo-delete");
+if(teacherDelete) teacherDelete.addEventListener("click", async () => {
+  if(!sb || !currentUser) return;
+  if(!confirm("متأكدة إنك عايزة تحذفي صورتك وترجعي مونوغرام «خ»؟")) return;
+  teacherDelete.disabled = true;
+  try{
+    await sb.storage.from("teacher-materials").remove([TEACHER_PHOTO_PATH]);
+    teacherPhoto.dataUrl = null; teacherPhoto.showToParents = false;
+    teacherCrop = { img: null, zoom: 1, x: 0, y: 0, dirty: false };
+    await saveTeacherSettings(); renderTeacherPhoto();
+    toast("اتحذفت صورتك ورجع مونوغرام «خ».");
+  }catch(err){ toast(dbError(err, "حذف الصورة ما تمّش، جرّبي تاني."), true); }
+  finally{ teacherDelete.disabled = false; }
+});
+const teacherParentToggle = $("#teacher-photo-parent");
+if(teacherParentToggle) teacherParentToggle.addEventListener("change", async () => {
+  if(!sb || !currentUser){ teacherParentToggle.checked = false; toast("ادخلي بحسابك الأول.", true); return; }
+  const wanted = teacherParentToggle.checked;
+  if(wanted && !teacherPhoto.dataUrl){
+    teacherParentToggle.checked = false;
+    toast("ارفعي واحفظي صورتك الأول، وبعدين افتحي مفتاح إظهارها لولي الأمر.", true); return;
+  }
+  teacherPhoto.showToParents = wanted;
+  const ok = await saveTeacherSettings();
+  if(!ok){
+    teacherPhoto.showToParents = false; teacherParentToggle.checked = false;
+    toast("المفتاح لسه ما اتحفظش — شغّلي ملف supabase-photos.sql مرة واحدة في قاعدة البيانات.", true);
+  }else{
+    toast(wanted ? "بقت صورتك تظهر لولي الأمر على التقارير والأوراق وداشبورده."
+                 : "اتقفل مفتاح ولي الأمر — صورتك بقت جوه البرنامج بس.");
+  }
+  renderTeacherPhoto();
+});
+
+/* صورة الطالب في النموذج */
+function setStudentPhotoPreview(dataUrl, name){
+  pendingStudentPhoto = undefined;
+  const box = $("#st-photo-preview"), del = $("#st-photo-delete"), input = $("#st-photo");
+  if(input) input.value = "";
+  const url = validPhotoData(dataUrl);
+  if(box){
+    if(url) box.innerHTML = '<img src="' + url + '" alt="">';
+    else box.textContent = String(name || "خ").trim().charAt(0) || "خ";
+  }
+  if(del) del.classList.toggle("hidden", !url);
+}
+const studentPhotoFile = $("#st-photo");
+if(studentPhotoFile) studentPhotoFile.addEventListener("change", () => {
+  const file = studentPhotoFile.files[0]; if(!file) return;
+  if(file.type.indexOf("image/") !== 0){ toast("اختاري ملف صورة للطالب.", true); return; }
+  if(file.size > 12 * 1024 * 1024){ toast("الصورة كبيرة، الحد الأقصى ١٢ ميجا.", true); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const S = 256, canvas = document.createElement("canvas");
+    canvas.width = S; canvas.height = S;
+    const scale = Math.max(S / img.naturalWidth, S / img.naturalHeight);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S, S);
+    ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+    pendingStudentPhoto = canvas.toDataURL("image/jpeg", 0.82);
+    const box = $("#st-photo-preview");
+    if(box) box.innerHTML = '<img src="' + pendingStudentPhoto + '" alt="">';
+    $("#st-photo-delete").classList.remove("hidden");
+    URL.revokeObjectURL(url);
+    toast("صورة الطالب جاهزة — هتتحفظ مع دوسة «حفظ الطالب».");
+  };
+  img.onerror = () => toast("مش قادرين نقرا صورة الطالب، جرّبي صورة تانية.", true);
+  img.src = url;
+});
+const studentPhotoDelete = $("#st-photo-delete");
+if(studentPhotoDelete) studentPhotoDelete.addEventListener("click", () => {
+  pendingStudentPhoto = null;
+  const box = $("#st-photo-preview");
+  if(box) box.textContent = String($("#st-name").value || "خ").trim().charAt(0) || "خ";
+  studentPhotoDelete.classList.add("hidden");
+  if(studentPhotoFile) studentPhotoFile.value = "";
+  toast("هتتحذف صورة الطالب ويرجع أول حرف من اسمه ملون بعد حفظ الطالب.");
+});
+
 
 /* ---------- التبويبات ---------- */
 $$(".tabs button").forEach(btn => btn.addEventListener("click", () => {
@@ -3176,7 +3523,7 @@ function renderStudents(){
     const lastHw = myLessons.find(l => l.homework_status && l.homework_status !== "none");
     const weekly = weeklySummaryLink(s);
     const notify = parentNotifyLink(s, myLessons[0] || null);
-    return '<article class="card"><div class="card-head"><b>' + esc(s.name) + "</b>" +
+    return '<article class="card"><div class="card-head">' + studentAvatarHTML(s) + '<b>' + esc(s.name) + "</b>" +
       '<span class="badge b-mode">' + esc(MODE_LABEL[s.mode] || s.mode || "—") + "</span>" +
       (s.active === false ? '<span class="badge b-off">موقوف</span>' : '<span class="badge b-ok">نشط</span>') +
       '<span class="badge b-new">' + (s.gender === "girl" ? "بطلتنا 👧" : "بطلنا 👦") + "</span></div>" +
@@ -3216,6 +3563,7 @@ $("#students-list").addEventListener("click", async (e) => {
     $("#st-age").value = s.age || ""; $("#st-parent").value = s.parent_name || "";
     $("#st-wa").value = s.parent_whatsapp || ""; $("#st-mode").value = s.mode || "online";
     $("#st-meet").value = s.meet_link || "";
+    setStudentPhotoPreview(s.photo_data || null, s.name);
     $("#st-new-extras").classList.add("hidden");
     $("#st-cancel-edit").classList.remove("hidden");
     $("#student-form-title").textContent = "تعديل بيانات " + s.name;
@@ -3283,6 +3631,7 @@ function resetStudentForm(){
   $("#st-time").value = "17:00"; $("#st-duration").value = 45; $("#st-sessions").value = 8;
   $("#st-new-extras").classList.remove("hidden");
   $("#st-cancel-edit").classList.add("hidden");
+  setStudentPhotoPreview(null, "");
   $("#student-form-title").textContent = "إضافة طالب جديد";
   $("#st-submit").textContent = "حفظ الطالب";
 }
@@ -3297,20 +3646,22 @@ $("#student-form").addEventListener("submit", async (e) => {
     parent_name: $("#st-parent").value.trim() || null,
     parent_whatsapp: $("#st-wa").value.trim() || null,
     mode: $("#st-mode").value,
-    meet_link: $("#st-meet").value.trim() || null
+    meet_link: $("#st-meet").value.trim() || null,
+    photo_data: pendingStudentPhoto === undefined ? undefined : pendingStudentPhoto
   };
+  if(base.photo_data === undefined) delete base.photo_data;
   const editId = $("#st-id").value;
   const btn = $("#st-submit"); btn.disabled = true;
   try{
     if(editId){
-      const { error } = await updateWithFallback("students", base, editId, ["gender"]);
+      const { error } = await updateWithFallback("students", base, editId, ["gender", "photo_data"]);
       if(error) throw error;
       toast("اتحفظ تعديل " + base.name);
     }else{
       let insStu = await sb.from("students")
         .insert(Object.assign({ active: true }, base)).select("id").single();
       if(insStu.error && isMissingColumn(insStu.error)){
-        const clean = Object.assign({ active: true }, base); delete clean.gender;
+        const clean = Object.assign({ active: true }, base); delete clean.gender; delete clean.photo_data;
         insStu = await sb.from("students").insert(clean).select("id").single();
       }
       const data = insStu.data, error = insStu.error;
@@ -3600,7 +3951,7 @@ $("#progress-map").addEventListener("click", (e) => {
   const stage = CURRICULUM[progressTrack].find(st => st.stage === btn.dataset.certStage);
   if(!student.id || !stage) return;
   $("#certificate-output").innerHTML =
-    '<div class="certificate"><span class="mono" aria-hidden="true">خ</span>' +
+    '<div class="certificate">' + teacherMarkHTML(true) +
     "<h3>شهادة انتقال مستوى</h3>" +
     "<p>تشهد الأستاذة خلود أبو الخير بأن البطل</p>" +
     '<div class="cert-name">' + esc(student.name) + "</div>" +
@@ -4286,7 +4637,7 @@ function buildWorksheet(){
   }
   $("#ws-output").innerHTML =
     '<div class="sheet" id="print-sheet">' +
-      '<div class="sheet-head"><span class="mono" aria-hidden="true">خ</span>' +
+      '<div class="sheet-head">' + teacherMarkHTML(true) +
       "<div><b>الأستاذة خلود أبو الخير — تأسيس عربي وحساب</b>" +
       "<span>«الصوت قبل الشكل… والكمية قبل الرمز» · اسمع وانطق، شوف وميّز، العب وطبّق</span></div></div>" +
       '<div class="name-line"><span>اسم البطل: <b>' + esc(name || "…………") + "</b></span>" +
@@ -4392,8 +4743,7 @@ $("#parent-form").addEventListener("submit", async (e) => {
     '<div class="p-welcome"><div class="pd-companion">' + kidsSVG() +
       '<div class="pd-bird">' + birdSVG("bird-bob") + "</div>" +
       '<div class="pd-speech">أنا جنبك، أنا معاك 🐦</div></div>' +
-    '<div class="pd-welcome-body"><span class="p-avatar" style="background:linear-gradient(140deg,' +
-      avColor + ',#0a4f4b)" aria-hidden="true">' + esc(firstName.charAt(0)) + "</span>" +
+    '<div class="pd-welcome-body">' + parentStudentAvatarHTML(summary, firstName, avColor) +
     "<div><p class=\"pd-academy\">أكاديمية الأستاذة خلود أبو الخير — تأسيس عربي وحساب</p>" +
     "<h2>أهلًا بـ" + hero + " " + esc(name) + " 🌸</h2>" +
     "<p>دي داشبورد متابعة " + (isGirl ? "بنتك" : "ابنك") + " مع مس خلود، كل خطوة حلوة هتلاقيها هنا بعد كل حصة.</p>" +
@@ -4423,11 +4773,11 @@ $("#parent-form").addEventListener("submit", async (e) => {
       (last.taught || "حصة تأسيس مع الأستاذة خلود")) + "</p>" +
     (last.attended === false ? "" : starsHTML) +
     '<div class="teacher-note"><b>كلمة من مس خلود 💌</b><p>' + esc(teacherWords) + "</p>" +
-    '<div class="sign"><span class="mono" aria-hidden="true">خ</span><span>مع حبي وتشجيعي دايمًا<b>الأستاذة خلود أبو الخير</b></span></div></div></section>'
+    '<div class="sign">' + parentTeacherMarkHTML(summary) + '<span>مع حبي وتشجيعي دايمًا<b>الأستاذة خلود أبو الخير</b></span></div></div></section>'
     : '<section class="today-card pd-span2"><h3>أهلًا بـ ' + esc(name) + " 🌸</h3>" +
       "<p class=\"taught\">لسه مفيش حصص متسجلة. أول حصة هتظهر هنا على طول بعد ما تخلص، بالنجوم والواجب وكلمة مس خلود.</p>" +
       '<div class="teacher-note"><b>كلمة من مس خلود 💌</b><p>' + esc(teacherWords) + "</p>" +
-      '<div class="sign"><span class="mono" aria-hidden="true">خ</span><span>مع حبي وتشجيعي دايمًا<b>الأستاذة خلود أبو الخير</b></span></div></div></section>';
+      '<div class="sign">' + parentTeacherMarkHTML(summary) + '<span>مع حبي وتشجيعي دايمًا<b>الأستاذة خلود أبو الخير</b></span></div></div></section>';
 
   const reviewBlock = (last && last.review_focus)
     ? '<div class="pd-review"><b>🌱 محتاج يراجع بهدوء:</b> ' + esc(last.review_focus) +
