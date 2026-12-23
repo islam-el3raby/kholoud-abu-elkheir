@@ -6,6 +6,19 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="منصة الأستاذة خلود أبو الخير — تأسيس عربي وحساب لمرحلة KG، دروس فردية أونلاين وأوفلاين">
 <link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="الأستاذة خلود أبو الخير">
+<meta property="og:title" content="أهلًا بيك في حديقة الأستاذة خلود أبو الخير — تأسيس عربي وحساب">
+<meta property="og:description" content="تأسيس عربي وحساب من الصفر لأطفال ٤–٧ سنين، دروس فردية أونلاين وأوفلاين، اختبار تحديد مستوى وحصة تجريبية مجانًا، ومتابعة لولي الأمر بعد كل حصة. الصوت قبل الشكل… والكمية قبل الرمز.">
+<meta property="og:url" content="https://islam-el3raby.github.io/kholoud-abu-elkheir/">
+<meta property="og:image" content="https://islam-el3raby.github.io/kholoud-abu-elkheir/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حديقة الأستاذة خلود أبو الخير — عصفور الحديقة وولد وبنت بيتعلموا عربي وحساب">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الأستاذة خلود أبو الخير — تأسيس عربي وحساب">
+<meta name="twitter:description" content="اختبار تحديد مستوى وحصة تجريبية مجانًا. دروس فردية ومتابعة بعد كل حصة.">
+<meta name="twitter:image" content="https://islam-el3raby.github.io/kholoud-abu-elkheir/og-image.png">
 <title>الأستاذة خلود أبو الخير — تأسيس عربي وحساب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1144,6 +1157,155 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
   .stars-fill span{opacity:1;transform:none}
 }
 
+
+/* ---------- اختبارات تحديد المستوى ---------- */
+.pl-hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0f6f6a,#12837c 55%,#e8734a);color:#fff;border-radius:24px;padding:18px 20px;margin-bottom:16px;box-shadow:0 14px 30px #0f6f6a33}
+.pl-hero .bird{width:92px;height:80px;flex:0 0 auto}
+.pl-hero h3{color:#fff;margin:0 0 4px}.pl-hero p{margin:0;opacity:.94}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.pl-skill{background:#fff;border:2px solid #bfe6dd;border-radius:18px;padding:12px 14px}
+.pl-skill label{font-weight:800;color:var(--teal);display:block;margin-bottom:8px}
+.pl-skill .pl-score{display:flex;align-items:center;gap:8px}
+.pl-skill input{width:82px;text-align:center;font-size:20px;font-weight:900}
+.pl-bar{height:9px;border-radius:99px;background:#e9f2ef;overflow:hidden;margin-top:9px}
+.pl-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f4bc63,#e8734a);transition:width .45s ease}
+.pl-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.pl-result{border-radius:22px;padding:16px;background:#fff;border:3px solid #bfe6dd;box-shadow:0 10px 24px #075e5514}
+.pl-result.beginner{border-color:#8fd0c2;background:#eefaf5}.pl-result.medium{border-color:#f4c95d;background:#fffaf0}.pl-result.advanced{border-color:#ffb59f;background:#fff4ef}
+.pl-result .pl-level{font-size:25px;font-weight:900;color:var(--teal)}
+.pl-result p{margin:5px 0;color:var(--muted)}
+.pl-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+@media(max-width:640px){.pl-hero{flex-direction:column;text-align:center}}
+
+/* ---------- نمو: ولد وبنت، مفاجأة، أسئلة، مشاركة، شكر ---------- */
+.kids-art{display:block;width:100%;height:auto;overflow:visible}
+.kids-wrap{position:relative;z-index:3}
+.hero-kids{width:min(330px,82vw);margin:6px auto -8px;filter:drop-shadow(0 16px 24px rgba(10,79,75,.18))}
+.kid-wave{transform-origin:88% 42%;animation:kidWave 2.6s ease-in-out infinite}
+.kid-bob{animation:kidBob 3.2s ease-in-out infinite}
+.kid-bob2{animation:kidBob 3.2s ease-in-out .7s infinite}
+@keyframes kidWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes kidBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.free-hook{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#0a4f4b,#12837c 60%,#e8734a);
+ color:#fff;border-radius:22px;padding:16px 20px;margin:20px 0 4px;box-shadow:0 16px 34px rgba(10,79,75,.25);text-align:start}
+.free-hook .fh-star{font-size:34px;flex:0 0 auto;animation:kidBob 2.4s ease-in-out infinite}
+.free-hook b{font-family:Cairo,sans-serif;font-size:20px;display:block;line-height:1.4}
+.free-hook span{opacity:.94;font-size:15px}
+.free-hook a{margin-inline-start:auto;flex:0 0 auto;background:#fff;color:var(--teal);font-weight:800;
+ padding:11px 20px;border-radius:999px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.spots-badge{display:inline-flex;gap:8px;align-items:center;background:#fff3d6;border:2px dashed var(--amber);
+ color:#7a5200;font-weight:800;border-radius:999px;padding:7px 16px;margin-top:14px;font-size:15px}
+.growth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.growth-card{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:22px;text-align:center;
+ box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s}
+.growth-card:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(10,79,75,.16)}
+.growth-card .g-ico{font-size:42px;line-height:1.2}
+.growth-card h3{font-family:Cairo,sans-serif;color:var(--teal);margin:8px 0 6px}
+.growth-card p{color:var(--muted);font-size:15px}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.share-row .btn{min-height:52px}
+.quiz-box{max-width:760px;margin:0 auto;background:var(--paper);border:3px solid #bfe6dd;border-radius:28px;
+ padding:28px 24px;box-shadow:0 22px 44px rgba(10,79,75,.14);position:relative;overflow:hidden}
+.quiz-box::before{content:"";position:absolute;inset:0 0 auto;height:10px;
+ background:linear-gradient(90deg,var(--teal2),var(--amber),var(--coral))}
+.quiz-progress{height:12px;background:#e9f2ef;border-radius:99px;overflow:hidden;margin:14px 0 20px}
+.quiz-progress i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s ease;
+ background:linear-gradient(90deg,var(--amber),var(--coral))}
+.quiz-q{font-family:Cairo,sans-serif;font-size:22px;font-weight:800;color:var(--teal);text-align:center}
+.quiz-opts{display:grid;gap:12px;margin-top:20px}
+.quiz-opt{min-height:58px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px 18px;
+ font-size:17px;font-weight:700;color:var(--ink);text-align:start;transition:.25s}
+.quiz-opt:hover,.quiz-opt:focus-visible{border-color:var(--teal2);background:var(--soft);transform:translateY(-2px)}
+.quiz-result{text-align:center}
+.quiz-result .qr-level{font-family:Cairo,sans-serif;font-size:30px;font-weight:900;color:var(--teal);margin:8px 0}
+.quiz-result .qr-stars{font-size:34px;letter-spacing:6px;color:var(--amber)}
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-list details{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:6px 20px}
+.faq-list summary{cursor:pointer;font-family:Cairo,sans-serif;font-weight:800;color:var(--teal);
+ font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"＋";color:var(--coral);font-size:22px}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{color:var(--muted);padding:0 0 18px}
+.wa-float{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+ width:62px;height:62px;border-radius:50%;background:#22c15e;color:#fff;display:grid;place-items:center;
+ box-shadow:0 14px 30px rgba(18,140,70,.4);text-decoration:none;animation:kidBob 3s ease-in-out infinite}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.wa-float .wa-label{position:absolute;inset-inline-end:72px;background:#fff;color:var(--teal);font-weight:800;
+ border-radius:999px;padding:7px 14px;white-space:nowrap;box-shadow:var(--shadow);font-size:14px}
+body:has(#view-dashboard:not(.hidden)) .wa-float,body:has(#view-login:not(.hidden)) .wa-float{display:none}
+.thanks-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,50,47,.55);backdrop-filter:blur(5px);
+ display:grid;place-items:center;padding:16px;overflow:auto}
+.thanks-card{background:linear-gradient(165deg,#fffdf8,#fdf1e7);border:3px solid var(--amber);border-radius:30px;
+ max-width:640px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3);
+ animation:thanksIn .55s cubic-bezier(.2,1.4,.4,1);position:relative}
+@keyframes thanksIn{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+.thanks-card h2{font-family:Cairo,sans-serif;color:var(--teal);font-size:29px;margin:8px 0}
+.thanks-card .t-child{color:var(--coral);font-weight:900}
+.thanks-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;text-align:center}
+.thanks-steps div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 8px;font-size:14.5px}
+.thanks-steps b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 7px;border-radius:50%;
+ background:linear-gradient(140deg,var(--amber),var(--coral));color:#fff;font-family:Cairo,sans-serif}
+.gift-card{border:3px dashed var(--coral);border-radius:22px;background:#fff;padding:20px;margin:16px 0}
+.gift-card .g-name{font-family:Amiri,serif;font-size:32px;color:var(--coral)}
+.confetti-star{position:fixed;z-index:95;pointer-events:none;font-size:26px;animation:confFall 2.6s ease-in forwards}
+@keyframes confFall{to{transform:translateY(88vh) rotate(340deg);opacity:0}}
+.spots-edit{display:grid;gap:7px;margin-top:10px}
+.spots-edit input{width:100%;border-radius:12px;border:1.5px solid var(--line);padding:9px 11px;background:#fff}
+.register-kids{width:min(300px,78vw);margin:0 auto -18px;position:relative;z-index:2}
+.parent-kids{width:min(280px,76vw);margin:2px auto 4px}
+.dash-kids{width:150px;flex:0 0 auto;margin-inline-start:auto;align-self:flex-end}
+@media(max-width:760px){.free-hook{flex-wrap:wrap}.free-hook a{margin-inline-start:0;width:100%;justify-content:center}
+ .thanks-steps{grid-template-columns:1fr}.wa-float .wa-label{display:none}.dash-kids{display:none}
+ .hero-kids{width:min(290px,86vw)}}
+@media (prefers-reduced-motion:reduce){.kid-wave,.kid-bob,.kid-bob2,.wa-float,.free-hook .fh-star{animation:none!important}
+ .thanks-card{animation:none}.confetti-star{display:none}}
+@media print{body.printing-gift>*{display:none!important}body.printing-gift .thanks-overlay{display:block!important;
+ position:static;background:#fff;padding:0}body.printing-gift .thanks-card{box-shadow:none;border:none}
+ body.printing-gift .no-print-gift{display:none!important}}
+
+
+/* ---------- شاشة دخول الأستاذة ---------- */
+#view-login{background:
+ radial-gradient(640px 340px at 88% -6%,rgba(233,161,59,.35),transparent 62%),
+ radial-gradient(560px 320px at 4% 108%,rgba(232,115,74,.28),transparent 60%),
+ linear-gradient(170deg,#fdf6e9,var(--cream) 55%,#eef5f2);min-height:calc(100vh - 72px)}
+.login-card{max-width:520px;margin:34px auto 48px;padding:30px 30px 26px;position:relative;overflow:hidden;
+ border:3px solid rgba(233,161,59,.65);border-radius:34px;
+ background:linear-gradient(170deg,#fffdf8,#fdf1e7);
+ box-shadow:0 30px 64px rgba(10,79,75,.22);animation:thanksIn .6s cubic-bezier(.2,1.3,.4,1) both}
+.login-card::before{content:"";position:absolute;inset:0 0 auto;height:10px;
+ background:linear-gradient(90deg,var(--teal2),var(--amber),var(--coral))}
+.login-kids{width:min(300px,80vw);margin:2px auto 0}
+.login-bird{width:104px;margin:-6px auto -4px;display:block}
+.login-card .mono{width:74px;height:74px;font-size:42px;margin:2px auto 10px}
+.login-card h2{font-family:Cairo,sans-serif;text-align:center;color:var(--teal);font-size:28px}
+.login-card .lead{text-align:center;color:var(--muted);margin:8px 0 22px}
+.login-field{margin-bottom:16px}
+.login-field label{display:flex;align-items:center;gap:8px;font-family:Cairo,sans-serif;font-weight:800;
+ color:var(--teal);margin-bottom:8px;font-size:16.5px}
+.login-field label svg{width:21px;height:21px;color:var(--coral)}
+.input-shell{position:relative}
+.input-shell input{width:100%;min-height:58px;border:2px solid var(--line);border-radius:18px;background:#fff;
+ padding:12px 18px;font-size:18px;transition:.25s}
+.input-shell input:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 4px rgba(18,131,124,.16)}
+.input-shell input::placeholder{color:#9db3af}
+.pass-toggle{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:46px;height:46px;
+ border:none;border-radius:14px;background:var(--soft);color:var(--teal);display:grid;place-items:center}
+.pass-toggle svg{width:23px;height:23px}
+.login-submit{width:100%;min-height:60px;font-family:Cairo,sans-serif;font-size:20px;font-weight:900;
+ background:linear-gradient(120deg,var(--teal),var(--teal2) 60%,#2e9e6b);color:#fff;border:none;border-radius:999px;
+ box-shadow:0 16px 32px rgba(10,79,75,.3);transition:.3s}
+.login-submit:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(10,79,75,.36)}
+.login-submit:disabled{opacity:.65;transform:none}
+.login-note{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+.login-shake{animation:loginShake .45s ease}
+@keyframes loginShake{0%,100%{transform:none}25%{transform:translateX(7px)}55%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+main:not(.hidden){animation:viewIn .5s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.login-card{margin:18px auto 36px;padding:24px 18px 22px}.login-card h2{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.login-card,main:not(.hidden),.login-shake{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1179,7 +1341,7 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
     <span class="float-glyph fg5" aria-hidden="true">م</span>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <span class="hero-eyebrow"><i></i> التسجيل مفتوح — أماكن فردية محدودة</span>
+        <span class="hero-eyebrow"><i></i> <span data-spots-text>التسجيل مفتوح — أماكن فردية محدودة كل شهر</span></span>
         <h1>أهلًا بيك في حديقة<br><span class="hl">الأستاذة خلود أبو الخير</span></h1>
         <p class="slogan">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
         <p class="sub">تأسيس <b>عربي وحساب من الصفر</b> لأطفال <b>٤–٧ سنين</b>، دروس فردية لكل طفل على قدّه
@@ -1188,6 +1350,11 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
           <a class="btn btn-register" href="#register">سجّل ابنك دلوقتي</a>
           <a class="btn btn-ghost" href="#curriculum">شوف رحلة ابنك</a>
         </div>
+        <div class="free-hook reveal"><span class="fh-star" aria-hidden="true">🎁</span>
+          <div><b>اختبار تحديد مستوى وحصة تجريبية مجانًا</b>
+          <span>شوف بنفسك مستوى ابنك وطريقة مس خلود قبل ما تقرر أي حاجة.</span></div>
+          <a href="#register">احجز المجاني</a></div>
+        <span class="spots-badge">🌱 <span data-spots-text>أماكن فردية محدودة كل شهر</span> — لأن كل طفل بياخد حصته لوحده</span>
         <div class="hero-facts">
           <span class="fact">دروس فردية طالب طالب</span>
           <span class="fact">أونلاين Google Meet</span>
@@ -1216,6 +1383,7 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
   <ellipse cx="58" cy="164" rx="14" ry="7" fill="#2e9e6b" transform="rotate(-24 58 164)"/>
   <ellipse cx="176" cy="166" rx="14" ry="7" fill="#2e9e6b" transform="rotate(20 176 166)"/>
 </svg>
+        <div class="kids-wrap hero-kids" data-kids aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -1389,13 +1557,66 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
     </div>
   </section>
 
+
+  <section class="pub-section" id="showcase">
+    <div class="wrap">
+      <p class="sec-eyebrow">نجوم وشهادات</p>
+      <div class="sec-head"><h2>كل خطوة ليها نجمة وشهادة</h2>
+      <p>الطفل بيجمع نجومه مع مس خلود، وكل مرحلة يخلصها ليها شهادة باسمه — تحفيز حقيقي من شغله هو.</p></div>
+      <div class="growth-grid">
+        <article class="growth-card reveal"><div class="g-ico">🏆</div><h3>شهادة بطل التأسيس</h3>
+          <p>شهادة مبهجة باسم الطفل لما يعدّي مرحلة، موقعة من الأستاذة خلود أبو الخير.</p></article>
+        <article class="growth-card reveal"><div class="g-ico">⭐</div><h3>نجوم كل حصة</h3>
+          <p>نجوم على الحضور والمحاولة والواجب، وولي الأمر يشوفها في صفحته بعد كل حصة.</p></article>
+        <article class="growth-card reveal"><div class="g-ico">🎒</div><h3>نماذج لكل طالب</h3>
+          <p>بنوك نماذج بديلة عربي وحساب وواجب بطل، كل طالب نموذجه المختلف على مستواه.</p></article>
+        <article class="growth-card reveal"><div class="g-ico">🌈</div><h3>رحلة عصفور الحديقة</h3>
+          <p>ألعاب ورسومات وشهادة نجوم تخلي الطفل يحب الحصة ويمسك في أستاذته.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section alt" id="mini-quiz">
+    <div class="wrap">
+      <p class="sec-eyebrow">مفاجأة لولي الأمر 🎁</p>
+      <div class="sec-head"><h2>اكتشف مستوى ابنك في دقيقة</h2>
+      <p>٦ أسئلة سريعة وممتعة عن ابنك، وتطلع لك بطاقة بمستوى تقريبي وخطوته الجاية. ده تقدير أولي للتشجيع، والتحديد الدقيق بيبقى في اختبار تحديد المستوى المجاني مع مس خلود.</p></div>
+      <div class="quiz-box" id="quiz-box">
+        <div class="quiz-progress" aria-hidden="true"><i id="quiz-bar"></i></div>
+        <div id="quiz-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" id="faq">
+    <div class="wrap">
+      <p class="sec-eyebrow">أسئلة ولي الأمر</p>
+      <div class="sec-head"><h2>أسئلة شائعة</h2><p>كل اللي محتاج تعرفه قبل ما تسجّل، ببساطة ومن غير لف.</p></div>
+      <div class="faq-list">
+        <details><summary>ابني سنه مناسب؟</summary><p>التأسيس معمول لأطفال ٤–٧ سنين في مرحلة KG والتأسيس، من الصفر خالص أو من أي نقطة وصل لها. اختبار تحديد المستوى المجاني بيحدد نقطة البداية الصح لابنك.</p></details>
+        <details><summary>الحصص أونلاين ولا أوفلاين؟</summary><p>الاتنين متاحين: أونلاين عبر Google Meet ومس خلود بتبعت اللينك، أو أوفلاين. بنتفق على الأنسب لابنك بعد اختبار تحديد المستوى.</p></details>
+        <details><summary>مدة الحصة وعددها قد إيه؟</summary><p>الحصص فردية طالب طالب، وعددها ومواعيدها الأسبوعية بيتفق عليها مع مس خلود حسب سن الطفل ومستواه وجدوله، وبتبقى مواعيد ثابتة يعرفها ولي الأمر.</p></details>
+        <details><summary>الاشتراك الشهري بكام؟</summary><p>الاشتراك شهري بعدد حصص معروف، والسعر بيتقال على واتساب لأنه بيختلف حسب مكان الطالب جوه مصر أو بره مصر وعدد الحصص. ابعت على واتساب وهنرد عليك بالتفاصيل على طول.</p></details>
+        <details><summary>هتابع ابني إزاي؟</summary><p>بعد كل حصة ولي الأمر يعرف ابنه خد إيه وواجبه ونجومه من صفحة ولي الأمر بالكود، مع ملخص أسبوعي وتقرير تقدم دوري يوضح هو وصل لحد فين.</p></details>
+        <details><summary>ابني محتاج إيه للحصة؟</summary><p>كراسة وقلم وألوان، وللحصص الأونلاين موبايل أو لابتوب ونت ثابت ومكان هادي. الباقي — الدروس والأوراق والواجبات — من ماتيريال مس خلود.</p></details>
+        <details><summary>أبدأ إزاي؟</summary><p>سجّل من النموذج تحت، وهنكلمك نحدد اختبار تحديد مستوى وحصة تجريبية مجانًا، وبعدها تقرر براحتك.</p></details>
+      </div>
+      <div class="share-row">
+        <button type="button" class="btn btn-teal" id="share-site">📣 شارك حديقة مس خلود</button>
+        <a class="btn btn-wa" id="refer-friend" target="_blank" rel="noopener" href="#">💚 رشّح صديق على واتساب</a>
+      </div>
+    </div>
+  </section>
+
   <section class="pub-section" id="register">
     <div class="wrap">
       <p class="sec-eyebrow">ابدأ الرحلة</p>
       <div class="sec-head">
         <h2>سجّل ابنك مع مس خلود</h2>
-        <p>املأ البيانات وهنكلمك نحدد موعد اختبار تحديد المستوى.</p>
+        <p>املأ البيانات وهنكلمك نحدد موعد <b>اختبار تحديد المستوى والحصة التجريبية المجانًا</b>.</p>
+        <span class="spots-badge">🌱 <span data-spots-text>أماكن فردية محدودة كل شهر</span></span>
       </div>
+      <div class="kids-wrap register-kids" data-kids aria-hidden="true"></div>
       <div class="register-wrap">
         <div class="register-bird" aria-hidden="true"><svg class="bird bird-bob" viewBox="0 0 220 190" role="img" aria-label="عصفور الحديقة" xmlns="http://www.w3.org/2000/svg">
   <path class="bird-tail" d="M52 118 L14 148 L44 150 L22 170 L70 146 Z" fill="#0f6f6a"/>
@@ -1438,7 +1659,7 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
             <button type="submit" class="btn btn-wa" id="reg-submit">إرسال طلب التسجيل عبر واتساب</button>
           </div>
           <div class="trust-row">
-            <span>اختبار تحديد مستوى قبل البداية</span>
+            <span>اختبار وحصة تجريبية مجانًا</span>
             <span>دروس فردية طالب طالب</span>
             <span>متابعة بعد كل حصة</span>
           </div>
@@ -1461,15 +1682,26 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
 <!-- ===================== دخول الأستاذة ===================== -->
 <main id="view-login" class="hidden">
   <div class="wrap">
-    <form class="center-card" id="login-form">
+    <form class="login-card" id="login-form">
+      <div class="kids-wrap login-kids" data-kids aria-hidden="true"></div>
       <div class="mono" aria-hidden="true">خ</div>
-      <h2>دخول الأستاذة خلود أبو الخير</h2>
-      <p class="lead">أهلًا بيكي يا أستاذة خلود. ادخلي باليوزر نيم والباسورد بتوعك عشان توصلي لداشبوردك.</p>
-      <div class="field"><label for="login-email">اليوزر نيم</label>
-        <input type="text" id="login-email" required autocomplete="username" dir="ltr" placeholder="kholoud"></div>
-      <div class="field"><label for="login-pass">الباسورد</label>
-        <input type="password" id="login-pass" required autocomplete="current-password" dir="ltr"></div>
-      <button type="submit" class="btn btn-teal" id="login-submit">Sign in — دخول</button>
+      <h2>أهلًا بيكي يا أستاذة خلود 🌸</h2>
+      <p class="lead">حديقتك مستنياكي… ادخلي عشان توصلي لداشبوردك وطلابك وحصصك.</p>
+      <div class="login-field">
+        <label for="login-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.6 4-5.4 7.5-5.4s6.5 1.8 7.5 5.4"/></svg>اسم المستخدم</label>
+        <div class="input-shell"><input type="text" id="login-email" required autocomplete="username" dir="ltr" placeholder="kholoud" aria-label="اسم المستخدم"></div>
+      </div>
+      <div class="login-field">
+        <label for="login-pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>كلمة المرور</label>
+        <div class="input-shell">
+          <input type="password" id="login-pass" required autocomplete="current-password" dir="ltr" placeholder="••••••••" aria-label="كلمة المرور" style="padding-inline-end:62px">
+          <button type="button" class="pass-toggle" id="pass-toggle" aria-label="إظهار كلمة المرور" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="login-submit" id="login-submit">🌿 دخول إلى حديقتي</button>
+      <p class="login-note">دخول خاص بالأستاذة خلود أبو الخير بس 🔒</p>
       <button type="button" class="back-link" data-go="public">رجوع للصفحة الرئيسية</button>
     </form>
   </div>
@@ -1486,6 +1718,7 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
       </div>
     <nav class="tabs no-print" aria-label="أقسام الداشبورد">
       <button type="button" data-tab="apps" class="on"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/></svg><span>طلبات التسجيل</span></button>
+      <button type="button" data-tab="placement"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5M11 8.5v5"/></svg><span>اختبارات تحديد المستوى</span></button>
       <button type="button" data-tab="students"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4"/></svg><span>طلابي</span></button>
       <button type="button" data-tab="today"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2.4"/></svg><span>حصص النهاردة</span></button>
       <button type="button" data-tab="lesson"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg><span>تسجيل حصة</span></button>
@@ -1503,6 +1736,9 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
         <button type="button" class="btn btn-ghost btn-sm" id="btn-export">نسخة احتياطية CSV</button>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">تحديث البيانات</button>
         <button type="button" class="btn btn-danger btn-sm" id="btn-signout">تسجيل خروج</button>
+        <label class="spots-edit"><span>نص الأماكن المحدودة في الوش العام</span>
+          <input type="text" id="spots-input" maxlength="70" placeholder="أماكن فردية محدودة كل شهر">
+          <button type="button" class="btn btn-ghost btn-sm" id="spots-save">حفظ النص</button></label>
       </div>
     </aside>
     <div class="dash-main">
@@ -1519,6 +1755,7 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
         <p class="who" id="dash-who"></p>
         <p class="welcome-glance" id="dash-glance"></p>
       </div>
+      <div class="kids-wrap dash-kids" data-kids aria-hidden="true"></div>
     </div>
 
     <div class="stats">
@@ -1561,6 +1798,54 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
       <h3>طلبات التسجيل</h3>
       <div id="apps-list"></div>
       <datalist id="placement-levels"></datalist>
+    </section>
+
+
+    <!-- اختبارات تحديد المستوى والاستعداد -->
+    <section class="panel hidden" data-panel="placement">
+      <div class="pl-hero">
+        <span id="pl-bird" aria-hidden="true"></span>
+        <div><h3>اختبارات تحديد المستوى والاستعداد</h3>
+        <p>قبل ما تبدئي مع أي طالب جديد: اختاريه، افتحي نماذج الاختبار، دخّلي درجات كل مهارة،
+        وهيظهر لك هو مبتدئ من الصفر ولا متوسط من النص ولا متقدم — ونقطة بدايته الدقيقة والنموذج اللي بعده عربي وحساب أوتوماتيك.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="pl-target">الطالب أو طلب التسجيل</label>
+          <select id="pl-target"></select></div>
+        <div class="field"><label>حزمة الاختبارات الجاهزة باسمك</label>
+          <div class="row-actions" style="margin:0">
+            <button type="button" class="btn btn-teal btn-sm" id="pl-pack-open">فتح حزمة الاختبارات PDF</button>
+            <button type="button" class="btn btn-wa btn-sm" id="pl-pack-wa">إرسالها لولي الأمر واتساب</button>
+          </div></div>
+      </div>
+      <p class="meta" id="pl-saved-note"></p>
+      <h4>درجات العربي — كل مهارة من ١٠</h4>
+      <div class="pl-grid" id="pl-arabic-skills"></div>
+      <h4>درجات الحساب — كل مهارة من ١٠</h4>
+      <div class="pl-grid" id="pl-math-skills"></div>
+      <h4>فحص الاستعداد باللعب — كل بند من ٥ (ملاحظة استعداد، مش رقم ذكاء)</h4>
+      <div class="pl-grid" id="pl-readiness-skills"></div>
+      <div class="pl-results" id="pl-results"></div>
+      <div class="grid3">
+        <div class="field"><label for="pl-override-arabic">تعديل تصنيف العربي يدويًا</label>
+          <select id="pl-override-arabic"><option value="">تلقائي حسب الدرجات</option><option value="beginner">مبتدئ — من الصفر</option><option value="medium">متوسط — من النص</option><option value="advanced">متقدم</option></select></div>
+        <div class="field"><label for="pl-override-math">تعديل تصنيف الحساب يدويًا</label>
+          <select id="pl-override-math"><option value="">تلقائي حسب الدرجات</option><option value="beginner">مبتدئ — من الصفر</option><option value="medium">متوسط — من النص</option><option value="advanced">متقدم</option></select></div>
+        <div class="field"><label for="pl-override-readiness">تعديل تصنيف الاستعداد يدويًا</label>
+          <select id="pl-override-readiness"><option value="">تلقائي حسب الدرجات</option><option value="support">يحتاج دعم لعب وتمهيد</option><option value="growing">استعداد جيد نامٍ</option><option value="strong">استعداد قوي</option></select></div>
+        <div class="field"><label for="pl-start-arabic">نقطة بداية العربي</label>
+          <input type="text" id="pl-start-arabic"></div>
+        <div class="field"><label for="pl-start-math">نقطة بداية الحساب</label>
+          <input type="text" id="pl-start-math"></div>
+        <div class="field"><label for="pl-note">ملاحظة الأستاذة خلود</label>
+          <input type="text" id="pl-note" placeholder="مثال: بيتلخبط في المتشابهات، تركيزه ممتاز"></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-teal" id="pl-save">حفظ النتيجة على سجل الطالب</button>
+        <button type="button" class="btn btn-ghost" id="pl-clear">تصفير الدرجات</button>
+      </div>
+      <h4>النموذج اللي بعده — مقترح أوتوماتيك من بنوك النماذج</h4>
+      <div class="pl-next" id="pl-next"></div>
     </section>
 
     <!-- طلابي -->
@@ -1840,6 +2125,7 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
   <ellipse cx="58" cy="164" rx="14" ry="7" fill="#2e9e6b" transform="rotate(-24 58 164)"/>
   <ellipse cx="176" cy="166" rx="14" ry="7" fill="#2e9e6b" transform="rotate(20 176 166)"/>
 </svg>
+      <div class="kids-wrap parent-kids" data-kids aria-hidden="true"></div>
       <div class="mono" aria-hidden="true">خ</div>
       <h2>صفحة ولي الأمر</h2>
       <p class="lead">ادخل كود الطالب اللي استلمته من الأستاذة خلود،
@@ -1853,6 +2139,38 @@ body:has(#view-dashboard.hidden)>.tabs{display:none!important}
     <div class="parent-result hidden" id="parent-result"></div>
   </div>
 </main>
+
+
+<a class="wa-float no-print" href="https://wa.me/201156413318?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D8%B3%20%D8%AE%D9%84%D9%88%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%20%D8%A7%D8%A8%D9%86%D9%8A" target="_blank" rel="noopener" aria-label="كلّم مس خلود على واتساب">
+  <span class="wa-label">كلّم مس خلود 💚</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+
+<div class="thanks-overlay hidden" id="thanks-overlay" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
+  <div class="thanks-card">
+    <div data-kids class="kids-wrap" style="width:min(280px,76vw);margin:0 auto" aria-hidden="true"></div>
+    <h2 id="thanks-title">شكرًا لثقتكم 🌸</h2>
+    <p>إن شاء الله نكون عند حسن ظنكم، و<span class="t-child" id="thanks-child">بطلنا</span> يبدأ رحلته في حديقة مس خلود وهو مبسوط ومتحمس.</p>
+    <p style="color:var(--muted);margin-top:8px">طلبك اتسجل وواتساب فتح عشان تبعت الرسالة لمس خلود — دوس إرسال هناك وخلاص.</p>
+    <h3 class="no-print-gift" style="font-family:Cairo,sans-serif;color:var(--teal);margin-top:18px">إيه اللي هيحصل بعد كده؟</h3>
+    <div class="thanks-steps no-print-gift">
+      <div><b>١</b>مس خلود هتكلمك على واتساب قريب</div>
+      <div><b>٢</b>نحدد اختبار تحديد المستوى والحصة التجريبية المجانًا</div>
+      <div><b>٣</b>نبدأ من نقطة ابنك الصح، خطوة خطوة ونجمة نجمة</div>
+    </div>
+    <div class="gift-card" id="gift-card">
+      <div style="font-size:34px" aria-hidden="true">🎁 ⭐ 🏆</div>
+      <p><b>هدية بطل الحديقة</b></p>
+      <div class="g-name" id="gift-name">بطلنا</div>
+      <p>أنا بطل مع الأستاذة خلود أبو الخير — رحلتي في العربي والحساب بدأت!</p>
+      <p style="color:var(--muted)">لوّن النجوم دي بعد كل حصة: ☆ ☆ ☆ ☆ ☆</p>
+    </div>
+    <div class="share-row no-print-gift" style="margin-top:6px">
+      <button type="button" class="btn btn-coral" id="gift-print">🖨️ اطبع هدية البطل</button>
+      <button type="button" class="btn btn-teal" id="thanks-close">تمام، شكرًا يا مس خلود</button>
+    </div>
+  </div>
+</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1959,7 +2277,7 @@ function needSetup(){
 function dbError(error, fallback){
   console.error(error);
   const m = (error && error.message) || "";
-  if(/Invalid login credentials/i.test(m)) return "اليوزر نيم أو الباسورد مش صح، جرّبي تاني.";
+  if(/Invalid login credentials/i.test(m)) return "اسم المستخدم أو كلمة المرور مش صح، جرّبي تاني.";
   if(/Failed to fetch|NetworkError/i.test(m)) return "مش قادرين نوصل لقاعدة البيانات، اتأكدي من النت وجرّبي تاني.";
   if(/row-level security|permission|policy/i.test(m)) return "العملية دي مش مسموحة بالصلاحيات الحالية.";
   if(/duplicate|unique/i.test(m)) return "البيانات دي موجودة قبل كده.";
@@ -2103,9 +2421,174 @@ $("#register-form").addEventListener("submit", async (e) => {
   btn.disabled = false; btn.textContent = "إرسال طلب التسجيل عبر واتساب";
   const url = waLink(TEACHER_WHATSAPP, text);
   if(win){ win.location.href = url; } else { window.location.href = url; }
-  toast("طلبك اتسجل، وواتساب فتح عشان تبعت الرسالة للأستاذة خلود.");
   e.target.reset();
+  showThanks(d.child_name);
 });
+
+/* ---------- نمو: ولد وبنت، مفاجأة، مشاركة، شكر ---------- */
+function kidsSVG(){
+  return '<svg class="kids-art" viewBox="0 0 360 210" role="img" aria-label="ولد وبنت بيتعلموا مع عصفور الحديقة" xmlns="http://www.w3.org/2000/svg">' +
+  '<ellipse cx="180" cy="196" rx="158" ry="12" fill="#0a4f4b" opacity=".12"/>' +
+  '<path d="M18 70 q22-26 44 0 M286 52 q20-22 40 0" stroke="#e9a13b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>' +
+  '<text x="34" y="46" font-size="30" fill="#e8734a" font-weight="900">ب</text>' +
+  '<text x="306" y="104" font-size="28" fill="#12837c" font-weight="900">٥</text>' +
+  '<path d="M180 22l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#e9a13b"/>' +
+  /* girl */
+  '<g class="kid-bob2"><path d="M96 118 L66 188 h64 L104 118z" fill="#e8734a"/>' +
+  '<path d="M82 150 h34" stroke="#fdf6e3" stroke-width="6" stroke-linecap="round"/>' +
+  '<circle cx="100" cy="82" r="34" fill="#f2c49b"/>' +
+  '<path d="M64 84 a36 36 0 0 1 72 0 l4 34 q-12-14-14-30 a30 30 0 0 0-52 0 q-2 16-14 30z" fill="#5b3a29"/>' +
+  '<circle cx="66" cy="62" r="13" fill="#5b3a29"/><circle cx="134" cy="62" r="13" fill="#5b3a29"/>' +
+  '<path d="M58 50l8 8 8-8-8-6zM126 50l8 8 8-8-8-6z" fill="#e9a13b"/>' +
+  '<circle cx="88" cy="84" r="4" fill="#17302e"/><circle cx="112" cy="84" r="4" fill="#17302e"/>' +
+  '<path d="M90 98 q10 8 20 0" stroke="#b3382c" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="78" cy="95" r="6" fill="#f4a261" opacity=".8"/><circle cx="122" cy="95" r="6" fill="#f4a261" opacity=".8"/>' +
+  '<path d="M84 128 q-26 10-30 34" stroke="#f2c49b" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+  '<g class="kid-wave"><path d="M118 126 q28-16 34-42" stroke="#f2c49b" stroke-width="13" fill="none" stroke-linecap="round"/></g>' +
+  '<rect x="62" y="140" width="34" height="26" rx="5" fill="#12837c" transform="rotate(-8 79 153)"/>' +
+  '<text x="70" y="160" font-size="19" fill="#fff" font-weight="900">ع</text></g>' +
+  /* boy */
+  '<g class="kid-bob"><path d="M228 122 h52 l6 66 h-24 l-8-42-8 42h-24z" fill="#0f6f6a"/>' +
+  '<path d="M224 96 q30-16 60 0 l8 34 h-76z" fill="#e9a13b"/>' +
+  '<circle cx="254" cy="66" r="33" fill="#e8b088"/>' +
+  '<path d="M220 62 a34 34 0 0 1 68 0 q-34-18-68 0" fill="#17302e"/>' +
+  '<circle cx="242" cy="68" r="4" fill="#17302e"/><circle cx="266" cy="68" r="4" fill="#17302e"/>' +
+  '<path d="M244 82 q10 8 20 0" stroke="#b3382c" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="232" cy="79" r="6" fill="#f4a261" opacity=".8"/><circle cx="276" cy="79" r="6" fill="#f4a261" opacity=".8"/>' +
+  '<path d="M228 108 q-26 4-36 26" stroke="#e8b088" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+  '<path d="M282 108 q24 10 26 34" stroke="#e8b088" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+  '<rect x="282" y="128" width="36" height="27" rx="5" fill="#e8734a" transform="rotate(8 300 141)"/>' +
+  '<text x="292" y="149" font-size="19" fill="#fff" font-weight="900">٣</text></g>' +
+  '<path d="M150 178 q30-16 60 0" stroke="#2e9e6b" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+  '<ellipse cx="158" cy="168" rx="13" ry="6" fill="#2e9e6b" transform="rotate(-22 158 168)"/>' +
+  '<ellipse cx="204" cy="168" rx="13" ry="6" fill="#2e9e6b" transform="rotate(22 204 168)"/></svg>';
+}
+$$("[data-kids]").forEach(el => { el.innerHTML = kidsSVG(); });
+
+/* نص الأماكن المحدودة — خلود تعدّله من الداشبورد */
+function paintSpots(){
+  let t = "أماكن فردية محدودة كل شهر";
+  try{ t = localStorage.getItem("kholoud-spots") || t; }catch(e){}
+  $$("[data-spots-text]").forEach(el => { el.textContent = t; });
+  const inp = $("#spots-input"); if(inp && !inp.value) inp.value = t;
+}
+paintSpots();
+document.addEventListener("click", (e) => {
+  if(e.target.id !== "spots-save") return;
+  const v = $("#spots-input").value.trim(); if(!v) return;
+  try{ localStorage.setItem("kholoud-spots", v); }catch(err){}
+  paintSpots(); toast("اتحفظ نص الأماكن المحدودة: " + v);
+});
+
+/* مشاركة ورشّح صديق */
+const SITE_URL = "https://islam-el3raby.github.io/kholoud-abu-elkheir/";
+const SHARE_TEXT = "أهلًا بيك في حديقة الأستاذة خلود أبو الخير 🌸 تأسيس عربي وحساب من الصفر لأطفال ٤–٧ سنين، دروس فردية أونلاين وأوفلاين، واختبار تحديد مستوى وحصة تجريبية مجانًا: ";
+const refer = $("#refer-friend");
+if(refer) refer.href = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT + SITE_URL);
+const shareBtn = $("#share-site");
+if(shareBtn) shareBtn.addEventListener("click", async () => {
+  if(navigator.share){
+    try{ await navigator.share({ title: "الأستاذة خلود أبو الخير — تأسيس عربي وحساب", text: SHARE_TEXT, url: SITE_URL }); return; }catch(e){}
+  }
+  try{ await navigator.clipboard.writeText(SHARE_TEXT + SITE_URL); toast("اتنسخ كارت المشاركة، الصقه في واتساب أو فيسبوك 💚"); }
+  catch(e){ window.open("https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT + SITE_URL), "_blank"); }
+});
+
+/* مفاجأة: اكتشف مستوى ابنك في دقيقة */
+const QUIZ = [
+  { q: "ابنك يعرف الحروف وأصواتها؟", opts: [["لسه بيبدأ يتعرف عليها",0],["يعرف أغلبها وبيتلخبط في المتشابهات",1],["يعرفها كلها بأشكالها في الكلمة",2]] },
+  { q: "يقرأ كلمات بالحركات القصيرة زي بَطَة؟", opts: [["لسه ما بدأش قراءة كلمات",0],["يقرأ كلمات بسيطة بمساعدة",1],["يقرأ لوحده بثقة",2]] },
+  { q: "يعرف المدود والسكون والتنوين؟", opts: [["لسه ما وصلش لها",0],["سمع عنها وبيتعلمها",1],["يقرأها ويكتبها صح",2]] },
+  { q: "يعدّ الأشياء ويربط الرقم بكميته لحد ١٠؟", opts: [["بيعدّ بمساعدة وبيتلخبط",0],["يعدّ لحد ١٠ كويس",1],["يعدّ ويكتب لحد ٢٠ ويفهم الآحاد والعشرات",2]] },
+  { q: "يجمع ويطرح أرقام صغيرة؟", opts: [["لسه ما بدأش جمع وطرح",0],["يجمع بصوابعه أو بالصور",1],["يجمع ويطرح لحد ٢٠ ويفهم المسألة الكلامية",2]] },
+  { q: "مسكة القلم والتركيز في النشاط؟", opts: [["بيتعب بسرعة ومسكته لسه بتتظبط",0],["يمسك القلم كويس ويركز وقت قصير",1],["يكتب على السطر ويركز ويكمل النشاط للآخر",2]] }
+];
+let quizStep = 0, quizScore = 0;
+function renderQuiz(){
+  const box = $("#quiz-body"); if(!box) return;
+  $("#quiz-bar").style.width = Math.round(quizStep / QUIZ.length * 100) + "%";
+  if(quizStep >= QUIZ.length){
+    const lvl = quizScore <= 4
+      ? { t: "🌱 بطل بيبدأ من الصفر", s: "★★☆☆☆", d: "ابنك في أول الرحلة، وده أحلى وقت يبدأ فيه صح: تمهيدي وحروف وأصوات وحس عددي باللعب.",
+          n: "الخطوة الجاية: اختبار تحديد المستوى والحصة التجريبية المجانًا، ونبدأ من أول محطة في الحديقة." }
+      : quizScore <= 8
+      ? { t: "🌿 بطل في نص الطريق", s: "★★★★☆", d: "ابنك عنده أساس حلو ومحتاج يتبني عليه صح: حركات ومدود وأعداد وجمع وطرح بنماذج على مستواه.",
+          n: "الخطوة الجاية: اختبار تحديد المستوى المجاني يحدد محطته بالظبط عربي وحساب، ونكمل من هناك." }
+      : { t: "🏆 بطل متقدم", s: "★★★★★", d: "ما شاء الله، ابنك متقدم! محتاج تحدي على قدّه: قراءة وإملاء وشدة ولام ومسائل أعمق عشان ما يملش.",
+          n: "الخطوة الجاية: اختبار تحديد المستوى المجاني يأكد نقطة قوته، ونحط له خطة تتحداه وتكبّره." };
+    box.innerHTML = '<div class="quiz-result"><div class="qr-stars" aria-hidden="true">' + lvl.s + "</div>" +
+      '<div class="qr-level">' + lvl.t + "</div><p>" + lvl.d + "</p>" +
+      '<p style="margin-top:10px"><b>' + lvl.n + "</b></p>" +
+      '<p style="color:var(--muted);font-size:14px;margin-top:10px">دي بطاقة تقدير أولي للتشجيع، مش تشخيص. التحديد الدقيق بيبقى مع مس خلود في اختبار تحديد المستوى المجاني.</p>' +
+      '<div class="share-row"><a class="btn btn-wa" href="#register">احجز اختبار تحديد المستوى المجاني</a>' +
+      '<button type="button" class="btn btn-ghost" id="quiz-again">العب تاني</button></div></div>';
+    $("#quiz-bar").style.width = "100%";
+    const again = $("#quiz-again");
+    if(again) again.addEventListener("click", () => { quizStep = 0; quizScore = 0; renderQuiz(); });
+    return;
+  }
+  const item = QUIZ[quizStep];
+  box.innerHTML = '<p style="text-align:center;color:var(--muted);font-weight:700">سؤال ' + arNum(quizStep + 1) +
+    " من " + arNum(QUIZ.length) + '</p><p class="quiz-q">' + esc(item.q) + '</p><div class="quiz-opts">' +
+    item.opts.map(o => '<button type="button" class="quiz-opt" data-score="' + o[1] + '">' + esc(o[0]) + "</button>").join("") + "</div>";
+  box.querySelectorAll(".quiz-opt").forEach(b => b.addEventListener("click", () => {
+    quizScore += Number(b.dataset.score) || 0; quizStep++; renderQuiz();
+  }));
+}
+renderQuiz();
+
+/* شاشة الشكر وهدية البطل */
+function successChime(){
+  try{ if(localStorage.getItem("kholoud-sound") === "off") return; }catch(e){}
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    const ctx = successChime.ctx || (successChime.ctx = new AC());
+    if(ctx.state === "suspended") ctx.resume();
+    [659, 784, 1047, 1319].forEach((f, i) => {
+      const t = ctx.currentTime + i * 0.11, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.4);
+    });
+  }catch(e){}
+}
+function confettiStars(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const glyphs = ["⭐","🌸","🎈","💚","✨"];
+  for(let i = 0; i < 26; i++){
+    const sp = document.createElement("span");
+    sp.className = "confetti-star"; sp.textContent = glyphs[i % glyphs.length];
+    sp.style.insetInlineStart = (4 + Math.random() * 92) + "vw";
+    sp.style.top = "-40px"; sp.style.animationDelay = (Math.random() * 0.7) + "s";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 3800);
+  }
+}
+function showThanks(childName){
+  const name = (childName || "").trim() || "بطلنا";
+  $("#thanks-child").textContent = name;
+  $("#gift-name").textContent = name;
+  $("#thanks-overlay").classList.remove("hidden");
+  successChime(); confettiStars();
+}
+const thanksClose = $("#thanks-close");
+if(thanksClose) thanksClose.addEventListener("click", () => $("#thanks-overlay").classList.add("hidden"));
+const passToggle = $("#pass-toggle");
+if(passToggle) passToggle.addEventListener("click", () => {
+  const inp = $("#login-pass"), show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  passToggle.setAttribute("aria-pressed", show ? "true" : "false");
+  passToggle.setAttribute("aria-label", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+  inp.focus();
+});
+const giftPrint = $("#gift-print");
+if(giftPrint) giftPrint.addEventListener("click", () => {
+  document.body.classList.add("printing-gift"); window.print();
+  setTimeout(() => document.body.classList.remove("printing-gift"), 600);
+});
+
 </script>
 
 <script>
@@ -2128,7 +2611,7 @@ $("#login-form").addEventListener("submit", async (e) => {
     email: $("#login-email").value.trim().toLowerCase() + "@kholoud-platform.local",
     password: $("#login-pass").value
   });
-  btn.disabled = false; btn.textContent = "Sign in — دخول";
+  btn.disabled = false; btn.textContent = "🌿 دخول إلى حديقتي";
   if(error){ toast(dbError(error, "الدخول ما تمّش، اتأكدي من البيانات."), true); return; }
   currentUser = data.user;
   toast("أهلًا بيكي يا أستاذة خلود");
@@ -2183,7 +2666,7 @@ function activeStudents(){ return DB.students.filter(s => s.active !== false); }
 
 function renderAll(){
   renderStats(); renderInsights(); renderAlerts(); renderApps(); renderStudents(); renderToday();
-  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor();
+  renderLessons(); renderSubs(); fillStudentSelects(); renderProgress(); renderMaterials(); renderReadyMaterials(); renderNoor(); renderPlacement();
 }
 function renderStats(){
   const today = new Date().getDay();
@@ -2376,6 +2859,8 @@ function renderApps(){
     const placement = (a.placement_result || a.placement_level)
       ? '<p class="meta">نتيجة اختبار تحديد المستوى: <b>' + esc(a.placement_result || "—") + "</b>" +
         (a.placement_level ? " · المستوى المقترح: <b>" + esc(a.placement_level) + "</b>" : "") + "</p>" : "";
+    const plClass = a.placement_classification
+      ? '<p class="meta">تصنيف تحديد المستوى: <b>' + esc(a.placement_classification) + "</b></p>" : "";
     const placementForm = a.status !== "rejected" ?
       '<div class="row-actions">' +
         '<div class="grow"><label>نتيجة اختبار تحديد المستوى</label>' +
@@ -2411,13 +2896,16 @@ function renderApps(){
       " · ولي الأمر: " + esc(a.parent_name || "—") +
       ' · واتساب: <bdi>' + esc(a.parent_whatsapp || "—") + "</bdi>" +
       " · وصل: " + esc(fmtDate(a.created_at)) + "</p>" +
-      (a.note ? '<p class="meta">ملحوظة: ' + esc(a.note) + "</p>" : "") + test + placement + placementForm + actions + "</article>";
+      (a.note ? '<p class="meta">ملحوظة: ' + esc(a.note) + "</p>" : "") + test + placement + plClass + placementForm +
+      '<div class="row-actions"><button type="button" class="btn btn-teal btn-sm" data-act="placement-open" data-id="' + a.id + '">اختبارات تحديد المستوى والاستعداد</button></div>' + actions + "</article>";
   }).join("");
 }
 $("#apps-list").addEventListener("click", async (e) => {
-  const btn = e.target.closest("[data-act]"); if(!btn || !sb) return;
+  const btn = e.target.closest("[data-act]"); if(!btn) return;
   const id = btn.dataset.id;
   const app = DB.applications.find(a => String(a.id) === String(id)); if(!app) return;
+  if(btn.dataset.act === "placement-open"){ openPlacement("app:" + id); return; }
+  if(!sb) return;
   btn.disabled = true;
   try{
     if(btn.dataset.act === "test"){
@@ -2521,7 +3009,9 @@ function renderStudents(){
       '<p class="meta">الغياب: <b>' + arNum(absences.length) + "</b>" +
       (absences.length ? " (منهم " + arNum(absences.filter(l => l.counts_as_session).length) + " اتخصم من الاشتراك)" : "") +
       (lastHw ? " · آخر متابعة واجب: <b>" + esc(HOMEWORK_STATUS[lastHw.homework_status] || "") + "</b>" : "") + "</p>" +
+      (s.placement_classification ? '<p class="meta">تصنيف تحديد المستوى: <b>' + esc(s.placement_classification) + "</b></p>" : "") +
       '<div class="row-actions">' + codeHtml +
+      '<button type="button" class="btn btn-teal btn-sm" data-st-act="placement" data-id="' + s.id + '">اختبارات تحديد المستوى</button>' +
       (s.meet_link ? '<a class="btn btn-teal btn-sm" target="_blank" rel="noopener" href="' + esc(s.meet_link) + '">دخول Google Meet</a>' : "") +
       '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
         esc(waLink(s.parent_whatsapp, "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير بخصوص " + s.name)) + '">واتساب</a>' +
@@ -2535,6 +3025,7 @@ function renderStudents(){
 $("#students-list").addEventListener("click", async (e) => {
   const btn = e.target.closest("[data-st-act]"); if(!btn) return;
   const s = DB.students.find(x => String(x.id) === String(btn.dataset.id)); if(!s) return;
+  if(btn.dataset.stAct === "placement"){ openPlacement("student:" + s.id); return; }
   if(btn.dataset.stAct === "edit"){
     $("#st-id").value = s.id; $("#st-name").value = s.name || "";
     $("#st-age").value = s.age || ""; $("#st-parent").value = s.parent_name || "";
@@ -2894,6 +3385,8 @@ const KIND_LABEL = { lesson: "درس", worksheet: "ورقة عمل", homework: "
 const SUBJECT_LABEL = { arabic: "عربي", math: "حساب", both: "عربي وحساب" };
 /* كل الماتيريال الجاهزة باسم الأستاذة خلود — الملفات في مخزنها الخاص teacher-materials */
 const READY_MATERIALS = [
+  { id: "ready-placement-pack", ready: true, title: "اختبارات تحديد المستوى والاستعداد — عربي وحساب واستعداد باللعب", subject: "both",
+    stage: "قبل البداية: مبتدئ من الصفر / متوسط من النص / متقدم + نقطة بداية دقيقة", kind: "assessment", storage_path: "placement/kholoud-placement-tests.pdf" },
   { id: "ready-arabic-variant-bank", ready: true, title: "بنك نماذج العربي البديلة — ٨ مهارات × ٤ نماذج (أ/ب/ج/د)", subject: "arabic",
     stage: "حروف وحركات ومدود وسكون وتنوين وشدة وقراءة وإملاء — كل طالب نموذجه", kind: "pack", storage_path: "variants/kholoud-arabic-variant-bank.pdf" },
   { id: "ready-arabic-deep-bank", ready: true, title: "بنك العربي العميق — أشكال الحروف والمتشابهات والمراجعة", subject: "arabic",
@@ -3209,6 +3702,316 @@ renderReadyMaterials();
 renderNoor();
 $("#mat-search").addEventListener("input", () => {
   renderMatCurriculum(); renderReadyMaterials(); renderNoor(); renderMaterials();
+});
+
+/* ---------- اختبارات تحديد المستوى والاستعداد ---------- */
+const PL_SKILLS = {
+  arabic: [
+    { key:"sounds", label:"أصوات الحروف ومخارجها", max:10, start:"تمهيدي + الحروف والأصوات", nextId:"ready-engaging-pack" },
+    { key:"forms", label:"أشكال الحرف والمتشابهات بالنقط", max:10, start:"الحروف وأشكالها والمتشابهات", nextId:"ready-arabic-deep-bank" },
+    { key:"harakat", label:"الحركات القصيرة (فتح وكسر وضم)", max:10, start:"الحركات القصيرة", nextId:"ready-short-vowels" },
+    { key:"madd", label:"المدود (ألف وياء وواو)", max:10, start:"المدود", nextId:"ready-madd" },
+    { key:"advanced", label:"السكون والتنوين والشدة واللام", max:10, start:"السكون ثم التنوين ثم الشدة واللام الشمسية والقمرية", nextId:"ready-sukoon-tanween" },
+    { key:"reading", label:"قراءة كلمات وجمل وفهم المقروء", max:10, start:"قراءة جمل وقصص قصيرة بفهم", nextId:"ready-story" },
+    { key:"dictation", label:"إملاء وكتابة على السطر", max:10, start:"إملاء منظور ثم غير منظور", nextId:"ready-dictation" }
+  ],
+  math: [
+    { key:"counting", label:"عدّ وكميات ومقارنة (أكتر وأقل)", max:10, start:"الحس العددي: عدّ وكميات", nextId:"ready-number5" },
+    { key:"numbers10", label:"الأعداد ٠–١٠ قراءة وكتابة وربط بالكمية", max:10, start:"الأعداد من ٠ إلى ١٠", nextId:"ready-number5" },
+    { key:"place", label:"حتى ٢٠ والقيمة المكانية (آحاد وعشرات)", max:10, start:"حتى ٢٠ والقيمة المكانية", nextId:"ready-math-variant-bank" },
+    { key:"addition", label:"الجمع حتى ٢٠", max:10, start:"الجمع بالمحسوس ثم الصورة ثم الرمز", nextId:"ready-math-variant-bank" },
+    { key:"subtraction", label:"الطرح ومسائل كلامية", max:10, start:"الطرح ومسائل كلامية من حياة الطفل", nextId:"ready-math-variant-bank" }
+  ],
+  readiness: [
+    { key:"attention", label:"انتباه وتركيز", max:5 },
+    { key:"visual", label:"ذاكرة بصرية", max:5 },
+    { key:"auditory", label:"ذاكرة سمعية", max:5 },
+    { key:"patterns", label:"تمييز أشكال وأنماط", max:5 },
+    { key:"instructions", label:"فهم التعليمات", max:5 },
+    { key:"pencil", label:"مسكة قلم وخطوط ما قبل الكتابة", max:5 }
+  ]
+};
+const PL_LEVEL = { beginner:"🌱 مبتدئ — يبدأ من الصفر", medium:"🌿 متوسط — يبدأ من النص", advanced:"🌳 متقدم — جاهز للأقوى" };
+const PL_READY = { support:"يحتاج دعم لعب وتمهيد", growing:"استعداد جيد نامٍ", strong:"استعداد قوي" };
+const PL_PACK = { id:"ready-placement-pack", title:"اختبارات تحديد المستوى والاستعداد", storage_path:"placement/kholoud-placement-tests.pdf" };
+let plTarget = "", plLoadedFor = null, plStartDirty = { arabic:false, math:false };
+
+function plSkillInputs(track){
+  return PL_SKILLS[track].map(sk =>
+    '<div class="pl-skill"><label for="pl-' + track + '-' + sk.key + '">' + esc(sk.label) + '</label>' +
+    '<div class="pl-score"><input type="number" min="0" max="' + sk.max + '" step="0.5" inputmode="decimal" ' +
+    'id="pl-' + track + '-' + sk.key + '" data-pl-track="' + track + '" data-pl-key="' + sk.key + '" placeholder="—">' +
+    '<span>/ ' + arNum(sk.max) + '</span></div>' +
+    '<div class="pl-bar"><i id="pl-bar-' + track + '-' + sk.key + '"></i></div></div>'
+  ).join("");
+}
+$("#pl-arabic-skills").innerHTML = plSkillInputs("arabic");
+$("#pl-math-skills").innerHTML = plSkillInputs("math");
+$("#pl-readiness-skills").innerHTML = plSkillInputs("readiness");
+if($("#pl-bird")) $("#pl-bird").innerHTML = birdSVG("bird-sm");
+
+function plScores(track){
+  const out = {};
+  PL_SKILLS[track].forEach(sk => {
+    const el = document.getElementById("pl-" + track + "-" + sk.key);
+    const v = el && el.value !== "" ? Math.max(0, Math.min(sk.max, parseFloat(el.value))) : null;
+    out[sk.key] = (v === null || isNaN(v)) ? null : v;
+    const bar = document.getElementById("pl-bar-" + track + "-" + sk.key);
+    if(bar) bar.style.width = out[sk.key] === null ? "0" : Math.round(out[sk.key] / sk.max * 100) + "%";
+  });
+  return out;
+}
+function plCompute(track){
+  const scores = plScores(track);
+  const entered = PL_SKILLS[track].filter(sk => scores[sk.key] !== null);
+  const pct = entered.length
+    ? Math.round(entered.reduce((n, sk) => n + scores[sk.key] / sk.max, 0) / entered.length * 100) : null;
+  const gap = PL_SKILLS[track].find(sk => scores[sk.key] !== null && scores[sk.key] / sk.max < 0.7) || null;
+  const complete = entered.length === PL_SKILLS[track].length;
+  let level = null, start = "", nextId = "";
+  if(track === "readiness"){
+    if(pct !== null) level = pct < 50 ? "support" : pct < 80 ? "growing" : "strong";
+    return { scores, pct, gap, complete, level };
+  }
+  const basics = track === "arabic" ? ["sounds", "forms"] : ["counting", "numbers10"];
+  const basicWeak = basics.some(k => scores[k] !== null &&
+    scores[k] / PL_SKILLS[track].find(x => x.key === k).max < 0.7);
+  if(pct !== null){
+    if(pct < 50 || basicWeak) level = "beginner";
+    else if(pct >= 80 && !gap) level = "advanced";
+    else level = "medium";
+  }
+  if(gap){ start = gap.start; nextId = gap.nextId; }
+  else if(complete){
+    start = track === "arabic" ? "استعداد نحو التأسيس ونصوص أطول" : "المجموعات المتساوية والجمع المتكرر (مدخل الضرب)";
+    nextId = track === "arabic" ? "ready-mastery-test" : "ready-math-variant-bank";
+  }
+  return { scores, pct, gap, complete, level, start, nextId };
+}
+function plEffective(track, comp){
+  const ov = document.getElementById("pl-override-" + track);
+  return (ov && ov.value) ? ov.value : comp.level;
+}
+function plTargetRecord(){
+  if(!plTarget) return null;
+  const parts = plTarget.split(":");
+  if(parts[0] === "student"){
+    const s = DB.students.find(x => String(x.id) === parts[1]);
+    return s ? { kind:"student", id:s.id, name:s.name, phone:s.parent_whatsapp, rec:s } : null;
+  }
+  const a = DB.applications.find(x => String(x.id) === parts[1]);
+  return a ? { kind:"app", id:a.id, name:a.child_name, phone:a.parent_whatsapp, rec:a } : null;
+}
+function plNextCard(track, comp){
+  const m = READY_MATERIALS.find(x => x.id === comp.nextId);
+  const title = track === "arabic" ? "النموذج اللي بعده — عربي" : "النموذج اللي بعده — حساب";
+  if(!m) return '<article class="mat-card"><b>' + title + '</b><p class="meta">دخّلي الدرجات وهيظهر الاقتراح هنا أوتوماتيك.</p></article>';
+  return '<article class="mat-card"><b>' + title + '</b>' +
+    '<p class="meta" style="margin-top:6px"><b>' + esc(m.title) + '</b></p>' +
+    '<p class="meta">نقطة البداية: ' + esc(comp.start) + '</p>' +
+    '<div class="mat-actions">' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-pl-mat="open" data-id="' + m.id + '">فتح النموذج</button>' +
+    '<button type="button" class="btn btn-wa btn-sm" data-pl-mat="whatsapp" data-id="' + m.id + '">إرساله لولي الأمر</button>' +
+    '<button type="button" class="btn btn-teal btn-sm" data-pl-mat="assign" data-id="' + m.id + '" data-track="' + track + '">تعيينه للطالب</button>' +
+    '</div></article>';
+}
+function plSummaryText(){
+  const a = plCompute("arabic"), m = plCompute("math"), r = plCompute("readiness");
+  const la = plEffective("arabic", a), lm = plEffective("math", m), lr = plEffective("readiness", r);
+  return {
+    arabic:a, math:m, readiness:r,
+    classification: "عربي: " + (PL_LEVEL[la] || "لسه ما اتحددش") + " · حساب: " + (PL_LEVEL[lm] || "لسه ما اتحددش") +
+      " · استعداد: " + (PL_READY[lr] || "لسه ما اتحددش"),
+    startArabic: $("#pl-start-arabic").value.trim() || a.start,
+    startMath: $("#pl-start-math").value.trim() || m.start
+  };
+}
+function renderPlacementResult(){
+  const a = plCompute("arabic"), m = plCompute("math"), r = plCompute("readiness");
+  if(!plStartDirty.arabic) $("#pl-start-arabic").value = a.start || "";
+  if(!plStartDirty.math) $("#pl-start-math").value = m.start || "";
+  const card = (title, comp, eff, labels) =>
+    '<div class="pl-result ' + (eff || "") + '"><p>' + title + (comp.pct !== null ? " — " + arNum(comp.pct) + "٪" : "") + '</p>' +
+    '<div class="pl-level">' + esc(labels[eff] || "دخّلي الدرجات") + '</div>' +
+    (comp.start ? '<p>نقطة البداية: <b>' + esc(comp.start) + '</b></p>' : "") +
+    (comp.gap ? '<p>أول مهارة محتاجة شغل: ' + esc(comp.gap.label) + '</p>' : "") +
+    (!comp.complete && comp.pct !== null ? '<p>نتيجة مبدئية — لسه فيه مهارات ما اتدخلتش.</p>' : "") + '</div>';
+  $("#pl-results").innerHTML =
+    card("تصنيف العربي", a, plEffective("arabic", a), PL_LEVEL) +
+    card("تصنيف الحساب", m, plEffective("math", m), PL_LEVEL) +
+    card("تصنيف الاستعداد باللعب", r, plEffective("readiness", r), PL_READY);
+  $("#pl-next").innerHTML = plNextCard("arabic", a) + plNextCard("math", m);
+}
+function plLoadRecord(){
+  const t = plTargetRecord();
+  plLoadedFor = plTarget;
+  plStartDirty = { arabic:false, math:false };
+  const saved = t && t.rec.placement_scores ? t.rec.placement_scores : null;
+  ["arabic", "math", "readiness"].forEach(track => {
+    PL_SKILLS[track].forEach(sk => {
+      const el = document.getElementById("pl-" + track + "-" + sk.key);
+      const v = saved && saved[track] ? saved[track][sk.key] : null;
+      el.value = (v === null || v === undefined) ? "" : v;
+    });
+    const ov = document.getElementById("pl-override-" + track);
+    if(ov) ov.value = saved && saved.overrides ? (saved.overrides[track] || "") : "";
+  });
+  $("#pl-note").value = saved && saved.note ? saved.note : "";
+  if(saved && saved.starts){
+    if(saved.starts.arabic){ $("#pl-start-arabic").value = saved.starts.arabic; plStartDirty.arabic = true; }
+    if(saved.starts.math){ $("#pl-start-math").value = saved.starts.math; plStartDirty.math = true; }
+  }
+  $("#pl-saved-note").textContent = t
+    ? (t.rec.placement_done_at
+        ? "آخر تحديد مستوى لـ " + t.name + ": " + fmtDateTime(t.rec.placement_done_at) +
+          (t.rec.placement_classification ? " — " + t.rec.placement_classification : "")
+        : "لسه مفيش تحديد مستوى محفوظ لـ " + t.name + " — ده أول اختبار ليه.")
+    : "اختاري طالب أو طلب تسجيل الأول.";
+  renderPlacementResult();
+}
+function renderPlacement(){
+  const sel = $("#pl-target");
+  if(!sel) return;
+  const opts = ['<option value="">— اختاري طالب أو طلب تسجيل —</option>'];
+  if(DB.applications.length) opts.push('<optgroup label="طلبات التسجيل">' +
+    DB.applications.filter(a => a.status !== "rejected").map(a =>
+      '<option value="app:' + a.id + '">' + esc(a.child_name) + " (طلب تسجيل)</option>").join("") + "</optgroup>");
+  if(DB.students.length) opts.push('<optgroup label="طلابي">' +
+    DB.students.map(s => '<option value="student:' + s.id + '">' + esc(s.name) + "</option>").join("") + "</optgroup>");
+  sel.innerHTML = opts.join("");
+  if(plTarget) sel.value = plTarget;
+  if(sel.value !== plTarget) plTarget = sel.value;
+  if(plLoadedFor !== plTarget) plLoadRecord(); else renderPlacementResult();
+}
+function openPlacement(target){
+  plTarget = target;
+  goTab("placement");
+  renderPlacement();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#pl-target").addEventListener("change", (e) => { plTarget = e.target.value; plLoadRecord(); });
+document.querySelector('[data-panel="placement"]').addEventListener("input", (e) => {
+  if(e.target.id === "pl-start-arabic") plStartDirty.arabic = true;
+  if(e.target.id === "pl-start-math") plStartDirty.math = true;
+  renderPlacementResult();
+});
+$("#pl-clear").addEventListener("click", () => {
+  ["arabic", "math", "readiness"].forEach(track => {
+    PL_SKILLS[track].forEach(sk => { document.getElementById("pl-" + track + "-" + sk.key).value = ""; });
+    document.getElementById("pl-override-" + track).value = "";
+  });
+  plStartDirty = { arabic:false, math:false };
+  renderPlacementResult();
+});
+async function plOpenMaterial(m){
+  if(!sb || !currentUser){ toast("ادخلي بحسابك الأول.", true); return null; }
+  try{ return await materialSignedUrl(m, 60 * 60 * 24 * 7); }
+  catch(err){ toast("الملف لسه بيترفع لمخزنك الخاص، جرّبي بعد شوية.", true); return null; }
+}
+$("#pl-pack-open").addEventListener("click", async () => {
+  const url = await plOpenMaterial(PL_PACK);
+  if(url) window.open(url, "_blank");
+});
+$("#pl-pack-wa").addEventListener("click", async () => {
+  const t = plTargetRecord();
+  if(!t || !t.phone){ toast("اختاري طالب أو طلب تسجيل عنده رقم واتساب لولي الأمر الأول.", true); return; }
+  const url = await plOpenMaterial(PL_PACK);
+  if(!url) return;
+  const text = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير.\n" +
+    "قبل ما نبدأ مع " + t.name + " هنعمل اختبار تحديد مستوى واستعداد بسيط باللعب، عشان نعرف نبدأ من الصفر ولا من النص ولا هو جاهز للأقوى.\n" +
+    "دي حزمة الاختبارات:\n" + url;
+  window.open(waLink(t.phone, text), "_blank");
+});
+$("#pl-next").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-pl-mat]"); if(!btn) return;
+  const m = READY_MATERIALS.find(x => x.id === btn.dataset.id); if(!m) return;
+  const t = plTargetRecord();
+  const action = btn.getAttribute("data-pl-mat");
+  btn.disabled = true;
+  try{
+    if(action === "open"){
+      const url = await plOpenMaterial(m);
+      if(url) window.open(url, "_blank");
+    }else if(action === "whatsapp"){
+      if(!t || !t.phone){ toast("اختاري طالب أو طلب تسجيل عنده رقم واتساب لولي الأمر الأول.", true); return; }
+      const url = await plOpenMaterial(m); if(!url) return;
+      const sum = plSummaryText();
+      const text = "السلام عليكم، مع حضرتك الأستاذة خلود أبو الخير.\n" +
+        "بعد اختبار تحديد مستوى " + t.name + ": " + sum.classification + ".\n" +
+        "هنبدأ من: عربي (" + sum.startArabic + ") وحساب (" + sum.startMath + ").\n" +
+        "وده النموذج اللي هنشتغل منه: «" + m.title + "»\n" + url;
+      window.open(waLink(t.phone, text), "_blank");
+      toast("واتساب ولي أمر " + t.name + " فتح بالنتيجة والنموذج جاهزين.");
+    }else if(action === "assign"){
+      if(!t || t.kind !== "student"){
+        toast("التعيين بيتم بعد قبول الطلب وتحويله لطالب من «طلبات التسجيل». دلوقتي تقدري تبعتي النموذج لولي الأمر واتساب.", true);
+        return;
+      }
+      if(!sb){ needSetup(); return; }
+      const now = new Date();
+      const iso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      const { error } = await sb.from("lessons").insert({
+        student_id: t.id, lesson_date: iso,
+        subject: btn.dataset.track === "math" ? "math" : "arabic",
+        attended: true, taught: m.title,
+        note: "نموذج مقترح أوتوماتيك بعد اختبار تحديد المستوى"
+      });
+      if(error) throw error;
+      toast("اتعيّن «" + m.title + "» لـ " + t.name + " وهيظهر لولي الأمر في «أخد إيه النهاردة» ✓");
+      await loadAll();
+    }
+  }catch(err){ toast(dbError(err, "حصلت مشكلة، جرّبي تاني بعد شوية."), true); }
+  finally{ btn.disabled = false; }
+});
+$("#pl-save").addEventListener("click", async () => {
+  const t = plTargetRecord();
+  if(!t){ toast("اختاري طالب أو طلب تسجيل الأول.", true); return; }
+  if(!sb){ needSetup(); return; }
+  const sum = plSummaryText();
+  if(sum.arabic.pct === null && sum.math.pct === null && sum.readiness.pct === null){
+    toast("دخّلي درجة واحدة على الأقل قبل الحفظ.", true); return;
+  }
+  const scores = {
+    arabic: sum.arabic.scores, math: sum.math.scores, readiness: sum.readiness.scores,
+    overrides: {
+      arabic: $("#pl-override-arabic").value, math: $("#pl-override-math").value,
+      readiness: $("#pl-override-readiness").value
+    },
+    starts: { arabic: sum.startArabic, math: sum.startMath },
+    note: $("#pl-note").value.trim()
+  };
+  const nextMats = [sum.arabic.nextId, sum.math.nextId].filter(Boolean).map(id => {
+    const m = READY_MATERIALS.find(x => x.id === id);
+    return m ? { id: m.id, title: m.title } : { id: id };
+  });
+  const row = {
+    placement_result: sum.classification + ($("#pl-note").value.trim() ? " — " + $("#pl-note").value.trim() : ""),
+    placement_level: "عربي: " + sum.startArabic + " | حساب: " + sum.startMath,
+    placement_done_at: new Date().toISOString(),
+    placement_scores: scores,
+    placement_classification: sum.classification,
+    placement_start_arabic: sum.startArabic,
+    placement_start_math: sum.startMath,
+    placement_readiness: PL_READY[plEffective("readiness", sum.readiness)] || null,
+    placement_next_materials: nextMats
+  };
+  const optional = Object.keys(row);
+  const btn = $("#pl-save"); btn.disabled = true;
+  try{
+    let res;
+    if(t.kind === "app"){
+      res = await updateWithFallback("applications",
+        Object.assign({ child_name: t.rec.child_name }, row), t.id, optional);
+    }else{
+      res = await updateWithFallback("students",
+        Object.assign({ name: t.rec.name }, row), t.id, optional);
+    }
+    if(res.error) throw res.error;
+    toast("اتحفظ تحديد مستوى " + t.name + ": " + sum.classification);
+    plLoadedFor = null;
+    await loadAll();
+  }catch(err){ toast(dbError(err, "الحفظ ما تمّش، جرّبي تاني."), true); }
+  finally{ btn.disabled = false; }
 });
 
 /* ---------- أوراق العمل ---------- */
