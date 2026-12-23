@@ -324,6 +324,59 @@ section{padding:64px 0 8px}
 .book-card p{color:var(--muted);font-size:.94rem;margin:6px 0 18px}
 .book-card .btn{width:100%;justify-content:center}
 .book-note{font-size:.84rem;color:#8a6420;background:var(--amber-soft);border:1px dashed var(--amber);border-radius:12px;padding:8px 12px;margin-top:14px;font-weight:600}
+.wa-contact{
+  display:inline-flex;align-items:center;gap:14px;margin-top:28px;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);
+  border-radius:18px;padding:14px 22px;transition:background .18s ease;
+}
+.wa-contact:hover{background:rgba(255,255,255,.20)}
+.wa-contact svg{width:30px;height:30px;flex:0 0 auto;color:#7fe3b1}
+.wa-contact-label{display:block;font-size:.86rem;font-weight:600;color:#cfd8cf;line-height:1.5}
+.wa-contact-number{
+  display:block;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;
+  font-size:1.4rem;color:#fff;letter-spacing:.05em;line-height:1.4;text-align:end;
+}
+
+
+/* ---------- mastery + rituals ---------- */
+.mastery{margin-top:12px;font-size:.9rem;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:12px;padding:8px 14px;display:inline-block}
+.ritual-note{color:var(--muted);max-width:680px;margin:-14px 0 22px}
+.step .ritual-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--cs,var(--teal-soft));color:var(--c,var(--teal));margin-bottom:12px}
+.step .ritual-ic svg{width:26px;height:26px}
+
+/* ---------- acceptance ---------- */
+.accept{display:grid;gap:16px}
+@media(min-width:700px){.accept{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.accept{grid-template-columns:repeat(5,1fr)}}
+.accept-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);position:relative}
+.accept-card .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:12px}
+.accept-card:nth-child(even) .n{background:var(--coral)}
+.accept-card h3{font-size:1.02rem;color:var(--teal-2);margin-bottom:5px}
+.accept-card p{color:var(--muted);font-size:.93rem}
+
+/* ---------- registration form ---------- */
+.reg-form{display:grid;gap:14px;text-align:start;margin-top:18px}
+.reg-form label{font-weight:700;color:var(--teal-2);font-size:.95rem;display:grid;gap:6px}
+.reg-form input[type="text"],.reg-form input[type="tel"],.reg-form input[type="number"]{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;
+  padding:13px 16px;font-family:inherit;font-size:1rem;color:var(--ink);min-height:52px;
+}
+.reg-form input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:grid;place-items:center;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;color:var(--muted);transition:.18s}
+.choice input:checked + span{background:var(--teal);border-color:var(--teal);color:#fff}
+.choice input:focus-visible + span{outline:2px solid var(--amber);outline-offset:2px}
+.form-note{font-size:.86rem;color:var(--muted)}
+.msg-preview{display:none;text-align:start;background:var(--teal-soft);border:1.5px dashed var(--teal);border-radius:16px;padding:16px 18px;margin-top:16px}
+.msg-preview.show{display:block}
+.msg-preview b{color:var(--teal-2);font-family:"Noto Kufi Arabic",sans-serif}
+.msg-preview pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;color:var(--ink);margin:8px 0 14px;line-height:1.8}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-2)}
+.msg-actions{display:flex;flex-wrap:wrap;gap:10px}
+.msg-actions .btn{padding:11px 22px;min-height:48px;font-size:.95rem}
 
 /* ---------- faq ---------- */
 .faq{display:grid;gap:12px;max-width:820px}
@@ -379,8 +432,8 @@ footer .motto{margin:2px 0 10px}
       <div class="name">الأستاذة خلود أبو الخير</div>
       <div class="sub">تأسيس لغة عربية وحساب من الصفر</div>
     </div>
-    <span class="preview-pill">نسخة معاينة</span>
-    <a class="top-cta" href="#booking">احجزي حصة تعريفية</a>
+    <span class="preview-pill">التسجيل مفتوح</span>
+    <a class="top-cta" href="#register">سجّلي اهتمامك</a>
   </div>
 </header>
 
@@ -396,9 +449,9 @@ footer .motto{margin:2px 0 10px}
         <small>شعار منهجها في العربي والحساب</small>
       </p>
       <div class="hero-actions">
-        <a class="btn btn-coral" href="#booking">
+        <a class="btn btn-coral" href="#register">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          احجزي حصة تعريفية لطفلك
+          سجّلي اهتمامك بحصة تعريفية
         </a>
         <a class="btn btn-ghost" href="#curriculum">شوفي خريطة المنهج</a>
       </div>
@@ -470,37 +523,91 @@ footer .motto{margin:2px 0 10px}
         <article class="level">
           <div class="num">١</div>
           <div>
-            <span class="tag">المستوى التمهيدي</span>
+            <span class="tag">قبل الحروف</span>
             <h3>الكلام واليد</h3>
-            <p>كلام وتعبير شفوي ومفردات من حياة الطفل، سماع أصوات الحروف وتمييزها، وتجهيز اليد ومسكة القلم الصحيحة وخطوط ما قبل الحروف من اليمين لليسار.</p>
+            <p>بنبدأ من الطفل نفسه، مش من الحرف: كلام وتعبير شفوي ومفردات من حياته اليومية، سماع أصوات الحروف وتمييزها، وتجهيز اليد ومسكة القلم الصحيحة وخطوط ما قبل الكتابة من اليمين لليسار.</p>
             <ul><li>تعبير شفوي</li><li>تمييز الأصوات</li><li>مسكة القلم</li><li>خطوط وقوس ودائرة</li></ul>
+            <span class="mastery">علامة الإتقان: يمسك القلم صح ويميز أصواتًا يسمعها</span>
           </div>
         </article>
         <article class="level">
           <div class="num">٢</div>
           <div>
-            <span class="tag">المستوى الأول</span>
+            <span class="tag">الحروف</span>
             <h3>الحروف والأصوات</h3>
-            <p>كل حرف بصوته من مخرجه الصحيح، وشكله في أول الكلمة ووسطها وآخرها، والفرق بين الحروف المتشابهة في الرسم بالنقط، ثم الحركات القصيرة وقراءة كلمات ثلاثية.</p>
-            <ul><li>أصوات من مخارجها</li><li>أشكال الحرف</li><li>فتحة وكسرة وضمة</li><li>كلمات ثلاثية</li></ul>
+            <p>كل حرف بصوته من مخرجه الصحيح الأول، وبعدين شكله في أول الكلمة ووسطها وآخرها، والفرق بين الحروف المتشابهة في الرسم بالنقط، بأمثلة من يوم الطفل.</p>
+            <ul><li>أصوات من مخارجها</li><li>أشكال الحرف</li><li>حروف متشابهة</li><li>كلمات من حياته</li></ul>
+            <span class="mastery">علامة الإتقان: ينطق الحرف ويميز شكله في أي موضع</span>
           </div>
         </article>
         <article class="level">
           <div class="num">٣</div>
           <div>
-            <span class="tag">المستوى الثاني</span>
-            <h3>القراءة</h3>
-            <p>المدود الثلاثة والفرق بين الحركة القصيرة والمد، والسكون، والتنوين بأنواعه، والشدة، واللام الشمسية والقمرية، وقراءة جمل قصيرة بطلاقة متدرجة.</p>
-            <ul><li>المدود</li><li>السكون والشدة</li><li>التنوين</li><li>قراءة جمل</li></ul>
+            <span class="tag">ما بعد الحروف</span>
+            <h3>الحركات القصيرة</h3>
+            <p>الفتحة والكسرة والضمة على الحروف، وتركيب الأصوات لكلمات ثلاثية مشكولة يقرأها بنفسه: كَـتَـبَ، لَـعِـبَ، قُـرِئَ… القراءة الحقيقية بتبدأ هنا.</p>
+            <ul><li>فتحة وكسرة وضمة</li><li>كلمات ثلاثية مشكولة</li><li>تركيب الأصوات</li></ul>
+            <span class="mastery">علامة الإتقان: يقرأ كلمة ثلاثية مشكولة من غير وقوف</span>
           </div>
         </article>
         <article class="level">
           <div class="num">٤</div>
           <div>
-            <span class="tag">المستوى الثالث</span>
+            <span class="tag">ما بعد الحروف</span>
+            <h3>المدود</h3>
+            <p>المد بالألف والياء والواو، والفرق اللي بيتلخبط فيه أطفال كتير بين الحركة القصيرة والمد الطويل، بسماع ونطق وكلمات من حياته: باب، عيد، نور.</p>
+            <ul><li>مد الألف</li><li>مد الياء</li><li>مد الواو</li><li>قصير × طويل</li></ul>
+            <span class="mastery">علامة الإتقان: يميز المد من الحركة القصيرة سماعًا وقراءة</span>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٥</div>
+          <div>
+            <span class="tag">ما بعد الحروف</span>
+            <h3>السكون</h3>
+            <p>الحرف الساكن ووقفته القصيرة، وقراءة كلمات فيها سكون من غير ما يزوّد حركة من عنده: مَدْرَسَة، مَكْتَب، شَمْس.</p>
+            <ul><li>الحرف الساكن</li><li>مقاطع مغلقة</li><li>كلمات بالسكون</li></ul>
+            <span class="mastery">علامة الإتقان: يقرأ كلمة فيها سكون من غير حركة زائدة</span>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٦</div>
+          <div>
+            <span class="tag">ما بعد الحروف</span>
+            <h3>التنوين</h3>
+            <p>تنوين الفتح والضم والكسر: صوته «ن» خفيفة في آخر الكلمة وشكله على الحرف، وقراءة كلمات منونة وكتابتها صح.</p>
+            <ul><li>تنوين فتح</li><li>تنوين ضم</li><li>تنوين كسر</li></ul>
+            <span class="mastery">علامة الإتقان: يقرأ التنوين بأنواعه ويميزه عن النون</span>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٧</div>
+          <div>
+            <span class="tag">ما بعد الحروف</span>
+            <h3>الشدة واللام الشمسية والقمرية</h3>
+            <p>الحرف المشدد حرفين في حرف واحد، واللام اللي بتتنطق واللي بتستخبى ورا الشدة: الشَّمْس والقَمَر، بتمييز سماعي قبل القاعدة.</p>
+            <ul><li>الشدة</li><li>لام شمسية</li><li>لام قمرية</li></ul>
+            <span class="mastery">علامة الإتقان: يقرأ كلمة مشددة ويميز اللامين</span>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٨</div>
+          <div>
+            <span class="tag">القراءة المتصلة</span>
+            <h3>قراءة جمل ونصوص قصيرة</h3>
+            <p>من الكلمة للجملة للقصة القصيرة المشكولة، بفهم مش تسميع: يقرأ ويجاوب، ويحكي اللي فهمه بكلامه.</p>
+            <ul><li>جمل مشكولة</li><li>قصص قصيرة</li><li>أسئلة فهم</li></ul>
+            <span class="mastery">علامة الإتقان: يقرأ نصًا قصيرًا ويفهم معناه</span>
+          </div>
+        </article>
+        <article class="level">
+          <div class="num">٩</div>
+          <div>
+            <span class="tag">الكتابة</span>
             <h3>الإملاء والكتابة</h3>
-            <p>إملاء منظور ثم غير منظور، وكتابة كلمات وجمل على السطر بخط سليم، وتعبير بسيط من عنده، لحد ما يقرأ ويكتب بثقة.</p>
-            <ul><li>إملاء</li><li>كتابة على السطر</li><li>خط سليم</li><li>تعبير بسيط</li></ul>
+            <p>إملاء منظور ثم غير منظور، وكتابة كلمات وجمل على السطر بخط سليم، وتعبير بسيط من عنده، واستعداد هادي لنحو التأسيس: اسم وفعل وحرف، مذكر ومؤنث، مفرد وجمع.</p>
+            <ul><li>إملاء منظور وغير منظور</li><li>كتابة على السطر</li><li>تعبير بسيط</li><li>استعداد نحو</li></ul>
+            <span class="mastery">علامة الإتقان: يكتب جملة إملاءً على السطر بخط سليم</span>
           </div>
         </article>
       </div>
@@ -561,14 +668,14 @@ footer .motto{margin:2px 0 10px}
   <section id="lesson">
     <div class="sec-head reveal">
       <span class="eyebrow">الحصة شكلها إيه؟</span>
-      <h2>حصة فردية مركزة، من أول دقيقة لآخرها</h2>
-      <p>لأن الدرس طالب طالب، الحصة كلها على مقاس طفلك: سرعته، ونقطة وقوفه، وطريقة استيعابه.</p>
+      <h2>حصة فردية مركزة، بطقوس ثابتة يحفظها طفلك</h2>
+      <p>لأن الدرس طالب طالب، الحصة كلها على مقاس طفلك: سرعته، ونقطة وقوفه، وطريقة استيعابه. وكل درس ماشي بنفس الإيقاع اللي هيحبه ويتوقعه:</p>
     </div>
     <div class="steps">
-      <article class="step reveal"><div class="n">١</div><h3>مراجعة سريعة</h3><p>نبدأ بتثبيت اللي اتاخد قبل كده، عشان الجديد يتبني على أساس ثابت.</p></article>
-      <article class="step reveal"><div class="n">٢</div><h3>جديد بالحواس</h3><p>المهارة الجديدة تتقدم بالسمع واللمس والحركة قبل الورقة والقلم.</p></article>
-      <article class="step reveal"><div class="n">٣</div><h3>تدريب ولعبة</h3><p>تدريب متنوع ولعبة تعليمية تثبّت المهارة من غير ملل ولا ضغط.</p></article>
-      <article class="step reveal"><div class="n">٤</div><h3>واجب صغير</h3><p>واجب خفيف ومحدد يراجع اللي اتاخد، من غير ما يبقى عبء على البيت.</p></article>
+      <article class="step reveal" style="--c:var(--teal);--cs:var(--teal-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></div><h3>١ — اسمع وانطق</h3><p>الصوت الأول من مخرجه الصحيح: يسمعه من الأستاذة خلود ويردده، قبل ما يشوف شكله.</p></article>
+      <article class="step reveal" style="--c:var(--coral);--cs:var(--coral-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>٢ — شوف وميّز</h3><p>يشوف الشكل ويميزه عن اللي شبهه، بالنقط وبالموضع في الكلمة، بألوان منهجها.</p></article>
+      <article class="step reveal" style="--c:#c07f1d;--cs:var(--amber-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.1 4.9L19.5 9l-4 3.7 1.1 5.3L12 15.4 7.4 18 8.5 12.7 4.5 9l5.4-1.1z"/></svg></div><h3>٣ — العب وطبّق</h3><p>لعبة وتدريب من حياة الطفل يثبّتوا المهارة، ونجوم على قد إتقانه، من غير ملل ولا ضغط.</p></article>
+      <article class="step reveal" style="--c:var(--teal);--cs:var(--teal-soft)"><div class="ritual-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>٤ — واجب البطل</h3><p>واجب صغير ومحدد يراجع اللي اتاخد، بتوقيعها ونجومه، من غير ما يبقى عبء على البيت.</p></article>
     </div>
     <div class="modes">
       <article class="mode online reveal">
@@ -675,33 +782,82 @@ footer .motto{margin:2px 0 10px}
     </div>
   </section>
 
-  <!-- 6) Subscription & booking -->
-  <section id="booking">
+  <!-- 6) How acceptance works -->
+  <section id="acceptance">
+    <div class="sec-head reveal">
+      <span class="eyebrow">إزاي بيتم القبول؟</span>
+      <h2>من أول رسالة لحد أول حصة، خطوات واضحة</h2>
+      <p>مفيش التزام من أول لحظة. بنتعرف على طفلك ومستواه الأول، وبعدها القرار ليكي على بينة.</p>
+    </div>
+    <div class="accept">
+      <article class="accept-card reveal"><div class="n">١</div><h3>تسجيل الاهتمام</h3><p>املي نموذج التسجيل تحت: اسم الطفل وسنه وتفضيلك أونلاين ولا أوفلاين ورقم واتسابك، وابعتي الرسالة الجاهزة.</p></article>
+      <article class="accept-card reveal"><div class="n">٢</div><h3>اختبار تحديد مستوى</h3><p>حصة تعريفية تشوف فيها الأستاذة خلود طفلك واقف فين بالظبط في العربي والحساب، كل مادة لوحدها.</p></article>
+      <article class="accept-card reveal"><div class="n">٣</div><h3>قرار أونلاين ولا أوفلاين</h3><p>على حسب مستوى الطفل وظروف البيت، بتتفقوا على الشكل الأنسب له والمواعيد الثابتة.</p></article>
+      <article class="accept-card reveal"><div class="n">٤</div><h3>بداية الاشتراك الشهري</h3><p>خطة على مقاسه بمراحل منهجها تبدأ من نقطته هو، ودروس فردية طالب طالب.</p></article>
+      <article class="accept-card reveal"><div class="n">٥</div><h3>متابعة كل حصة</h3><p>بعد كل حصة تعرفي «النهاردة أخد كذا» والواجب المطلوب، وكل شهر تقرير كامل بتقدمه في المادتين.</p></article>
+    </div>
+  </section>
+
+  <!-- 7) Registration -->
+  <section id="register">
     <div class="booking reveal">
       <div class="booking-in">
         <div>
-          <h2>الاشتراك والحجز</h2>
-          <p class="lead">اشتراك شهري بدروس فردية، والبداية حصة تعريفية نتعرف فيها على طفلك ونحدد مستواه، وبعدها خطة على مقاسه في العربي والحساب.</p>
+          <h2>التسجيل مفتوح</h2>
+          <p class="lead">سجّلي اهتمامك بحصة تعريفية لطفلك، والأستاذة خلود تتواصل معاكي على واتساب بالمواعيد المتاحة وخطوة تحديد المستوى.</p>
           <div class="start-steps">
-            <div class="start-step"><div class="n">١</div><div><b>رسالة واتساب</b><p>ابعتيلها اسم الطفل وسنه، وهي ترد عليكي بالمواعيد المتاحة.</p></div></div>
-            <div class="start-step"><div class="n">٢</div><div><b>تحديد مستوى الطفل</b><p>في الحصة التعريفية تشوف هو واقف فين بالظبط في العربي والحساب.</p></div></div>
-            <div class="start-step"><div class="n">٣</div><div><b>خطة على مقاسه</b><p>خطة بمراحل منهجها تبدأ من نقطته هو، ومتابعة وتقرير كل شهر.</p></div></div>
+            <div class="start-step"><div class="n">١</div><div><b>املي النموذج</b><p>اسم الطفل وسنه وتفضيلك أونلاين ولا أوفلاين ورقم واتسابك.</p></div></div>
+            <div class="start-step"><div class="n">٢</div><div><b>ابعتي على واتساب على طول</b><p>زرار التسجيل بيفتح واتساب الأستاذة خلود مباشرة برسالة جاهزة فيها بيانات طفلك، دوسي إرسال وخلاص.</p></div></div>
+            <div class="start-step"><div class="n">٣</div><div><b>استني ردها</b><p>هي ترد عليكي بموعد الحصة التعريفية وتحديد مستوى طفلك.</p></div></div>
           </div>
+          <a class="wa-contact" href="https://wa.me/201156413318" target="_blank" rel="noopener" aria-label="مراسلة الأستاذة خلود أبو الخير على واتساب">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span>
+              <span class="wa-contact-label">واتساب الأستاذة خلود للتسجيل والاستفسار</span>
+              <span class="wa-contact-number" dir="ltr">01156413318</span>
+            </span>
+          </a>
         </div>
         <div class="book-card">
-          <div class="price-note">اشتراك شهري</div>
-          <p>تفاصيل الاشتراك وعدد الحصص تُضاف لاحقًا قبل النشر، والبداية دايمًا بحصة تعريفية.</p>
-          <button class="btn btn-coral" id="bookBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-            احجزي حصة تعريفية على واتساب
-          </button>
-          <div class="book-note">رقم الواتساب هيتضاف هنا قبل النشر</div>
+          <div class="price-note">نموذج تسجيل اهتمام</div>
+          <p>اشتراك شهري بدروس فردية — تفاصيله وعدد الحصص تتفقوا عليها بعد تحديد المستوى.</p>
+          <form class="reg-form" id="regForm" novalidate>
+            <label>اسم الطفل
+              <input type="text" id="childName" name="childName" autocomplete="off" placeholder="مثال: يوسف أحمد" required>
+            </label>
+            <label>سن الطفل
+              <input type="number" id="childAge" name="childAge" min="3" max="12" inputmode="numeric" placeholder="مثال: ٥" required>
+            </label>
+            <div>
+              <span style="font-weight:700;color:var(--teal-2);font-size:.95rem;display:block;margin-bottom:6px">تفضلي الحصص إزاي؟</span>
+              <div class="choice" role="radiogroup" aria-label="أونلاين أو أوفلاين">
+                <label><input type="radio" name="mode" value="أونلاين" checked><span>أونلاين</span></label>
+                <label><input type="radio" name="mode" value="أوفلاين"><span>أوفلاين</span></label>
+              </div>
+            </div>
+            <label>رقم واتساب ولي الأمر
+              <input type="tel" id="parentPhone" name="parentPhone" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+            </label>
+            <button class="btn btn-coral" type="submit" style="justify-content:center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+              ابعتي التسجيل على واتساب الأستاذة خلود
+            </button>
+            <p class="form-note">النموذج ما بيخزّنش أي بيانات في أي مكان — بيفتح واتساب على جهازك برسالة جاهزة، وإنتي اللي تدوسي إرسال بنفسك.</p>
+          </form>
+          <div class="msg-preview" id="msgPreview" aria-live="polite">
+            <b>رسالتك جاهزة للإرسال:</b>
+            <pre id="msgText"></pre>
+            <div class="msg-actions">
+              <a class="btn btn-teal" id="waLink" href="#" target="_blank" rel="noopener" hidden>افتحي واتساب وابعتى</a>
+              <button class="btn btn-teal" id="copyBtn" type="button">انسخي الرسالة</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7) FAQ -->
+  <!-- 8) FAQ -->
   <section id="faq">
     <div class="sec-head reveal">
       <span class="eyebrow">أسئلة بتتسأل كتير</span>
@@ -729,15 +885,15 @@ footer .motto{margin:2px 0 10px}
 
 </main>
 
-<!-- 8) Closing -->
+<!-- 9) Closing -->
 <footer>
   <div class="wrap foot-in">
     <div class="foot-mono" aria-hidden="true">خ</div>
     <h2>مع الأستاذة خلود أبو الخير</h2>
     <p class="motto">«الصوت قبل الشكل… والكمية قبل الرمز»</p>
     <p style="color:#cfd8cf;max-width:520px">تأسيس لغة عربية وحساب من الصفر، دروس فردية أونلاين وأوفلاين، ومتابعة توصلك كل شهر.</p>
-    <a class="btn btn-coral" href="#booking" style="margin-top:16px">احجزي حصة تعريفية لطفلك</a>
-    <p class="foot-small">نسخة معاينة — رقم الواتساب وتفاصيل الاشتراك تُضاف قبل النشر</p>
+    <a class="btn btn-coral" href="#register" style="margin-top:16px">سجّلي اهتمامك بحصة تعريفية</a>
+    <p class="foot-small">التسجيل مفتوح — دروس فردية أونلاين وأوفلاين، ومتابعة توصلك كل شهر</p>
   </div>
 </footer>
 
@@ -756,13 +912,54 @@ footer .motto{margin:2px 0 10px}
   tabAr.addEventListener('click',function(){select(false)});
   tabMath.addEventListener('click',function(){select(true)});
 
-  // Booking button: number not added yet (preview)
+// Registration interest form: opens WhatsApp to the teacher with a ready
+  // message built on-device from the form. Nothing is stored anywhere.
+  var TEACHER_WHATSAPP = '201156413318';
   var toast=document.getElementById('toast'), timer=null;
-  document.getElementById('bookBtn').addEventListener('click',function(){
-    toast.textContent='دي نسخة معاينة — رقم واتساب الأستاذة خلود هيتضاف هنا قبل النشر.';
+  function showToast(text){
+    toast.textContent=text;
     toast.classList.add('show');
     clearTimeout(timer);
-    timer=setTimeout(function(){toast.classList.remove('show')},3600);
+    timer=setTimeout(function(){toast.classList.remove('show')},3800);
+  }
+  var regForm=document.getElementById('regForm');
+  regForm.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('childName').value.trim();
+    var age=document.getElementById('childAge').value.trim();
+    var phone=document.getElementById('parentPhone').value.trim();
+    var modeEl=regForm.querySelector('input[name="mode"]:checked');
+    var mode=modeEl?modeEl.value:'أونلاين';
+    if(!name||!age||!phone){
+      showToast('من فضلك كمّلي اسم الطفل وسنه ورقم واتسابك عشان نجهز الرسالة.');
+      return;
+    }
+    var msg='السلام عليكم أستاذة خلود،\n'
+      +'أنا ولي أمر الطفل/ة: '+name+'\n'
+      +'السن: '+age+' سنوات\n'
+      +'أفضل الحصص: '+mode+'\n'
+      +'رقم واتساب ولي الأمر: '+phone+'\n'
+      +'حابين نسجل اهتمامنا بحصة تعريفية وتحديد مستوى في العربي والحساب. شكرًا لحضرتك.';
+    document.getElementById('msgText').textContent=msg;
+    var preview=document.getElementById('msgPreview');
+    preview.classList.add('show');
+    var waUrl='https://wa.me/'+TEACHER_WHATSAPP+'?text='+encodeURIComponent(msg);
+    var waLink=document.getElementById('waLink');
+    waLink.href=waUrl;
+    waLink.hidden=false;
+    // Open WhatsApp directly; the preview below stays as a fallback
+    // (with the same link and a copy button) if the popup is blocked.
+    window.open(waUrl,'_blank','noopener');
+    preview.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var text=document.getElementById('msgText').textContent;
+    function done(){showToast('اتنسخت الرسالة — الصقيها في واتساب وابعتها للأستاذة خلود.');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){showToast('انسخي الرسالة يدويًا من المربع اللي فوق.');});
+    }else{
+      showToast('انسخي الرسالة يدويًا من المربع اللي فوق.');
+    }
   });
 
   // Reveal on scroll
